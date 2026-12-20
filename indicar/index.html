@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indique a PapayaNews e ganhe Premium · PapayaNews</title>
+<meta name="description" content="Programa de indicação da PapayaNews: compartilhe seu link pessoal, traga novos leitores e ganhe meses de Premium e o Garimpo Pro. 3 indicações já valem 1 mês grátis.">
+<link rel="canonical" href="https://thepapayanews.com/indicar">
+<link rel="icon" type="image/png" href="/logo-mamao.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thepapayanews.com/indicar">
+<meta property="og:title" content="Indique a PapayaNews e ganhe Premium">
+<meta property="og:description" content="Traga 3 leitores e ganhe 1 mês de Premium. Com 10, o Garimpo Pro é seu. Com 25, um ano inteiro de Premium.">
+<meta property="og:image" content="https://thepapayanews.com/mascotes.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#FF7300; --orange-dark:#E05F00; --black:#111111; --ink:#1c1c1c;
+    --gray:#5c5c5c; --line:#e8e4de; --bg:#fffdf9; --card:#ffffff; --soft:#FFF4E8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;background:rgba(255,253,249,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:10}
+  .bar{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}
+  .logo{font-weight:900;font-size:24px;letter-spacing:-.5px;text-decoration:none;display:inline-flex;align-items:center;gap:9px;color:var(--black)}
+  .logo span{color:var(--orange)}
+  .logo-mark{height:36px;width:auto;display:block}
+  .foot-mark{height:20px;width:auto;vertical-align:-5px;margin-right:7px}
+  .flogo{font-weight:900;color:var(--black)}
+  .flogo em{font-style:normal;color:var(--orange)}
+  nav{display:flex;gap:22px;font-size:15px;font-weight:600}
+  nav a{text-decoration:none;color:var(--ink)}
+  nav a:hover{color:var(--orange-dark)}
+  .btn{display:inline-block;background:var(--orange);color:#fff;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:999px;font-size:15px;border:2px solid var(--orange);transition:.15s}
+  .btn:hover{background:var(--orange-dark);border-color:var(--orange-dark)}
+  .btn.ghost{background:transparent;color:var(--black);border-color:var(--black)}
+  .btn.ghost:hover{background:var(--black);color:#fff}
+  .btn.small{padding:8px 16px;font-size:14px}
+  .hero{padding:56px 0 40px;border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+  .kicker{color:var(--orange-dark);font-weight:800;text-transform:uppercase;letter-spacing:1.5px;font-size:13px;margin-bottom:14px}
+  h1{font-family:"Playfair Display",Georgia,serif;font-size:42px;line-height:1.1;letter-spacing:-.5px;font-weight:900;color:var(--black)}
+  h1 em{font-style:normal;color:var(--orange)}
+  .hero p.lead{margin:18px 0 22px;font-size:19px;color:var(--gray);max-width:34em}
+  .hero .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px}
+  .hero img{width:100%;border-radius:20px;border:1px solid var(--line);display:block}
+  .proof{margin-top:14px;font-size:15px;color:var(--ink)}
+  .proof b{color:var(--black)}
+  section{padding:52px 0}
+  section h2{font-family:"Playfair Display",Georgia,serif;font-size:30px;font-weight:800;letter-spacing:-.3px;color:var(--black);margin-bottom:8px}
+  section .sub{color:var(--gray);font-size:17px;margin-bottom:28px;max-width:46em}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px}
+  .card .tag{align-self:flex-start;background:var(--soft);color:var(--orange-dark);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:1px;padding:4px 10px;border-radius:999px}
+  .card .tag.premium{background:var(--black);color:#fff}
+  .card h3{font-size:20px;font-weight:800;color:var(--black)}
+  .card p{color:var(--gray);font-size:15px;flex:1}
+  .card a.more{font-weight:700;color:var(--orange-dark);text-decoration:none}
+  .card a.more:hover{text-decoration:underline}
+  .step-num{font-size:34px;font-weight:900;color:var(--orange-dark)}
+  .tier-num{font-size:40px;font-weight:900;color:var(--black);line-height:1}
+  .tier-num small{font-size:16px;color:var(--gray);font-weight:700}
+  .tier-reward{font-size:19px;font-weight:800;color:var(--black)}
+  .rules{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .rules ul{list-style:none;display:flex;flex-direction:column;gap:10px;max-width:52em}
+  .rules li{font-size:15.5px;color:var(--ink)}
+  .rules li b{color:var(--black)}
+  .final-cta{text-align:center}
+  footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--gray);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  @media (max-width:820px){
+    .hero-grid{grid-template-columns:1fr}
+    .cards{grid-template-columns:1fr}
+    h1{font-size:32px}
+    .bar{flex-wrap:wrap;flex-direction:row;align-items:center;padding:10px 0 4px;gap:10px}
+    .logo{font-size:21px}
+    .logo-mark{height:30px}
+    nav{order:3;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:15px;font-size:13.5px;padding:4px 2px 8px;white-space:nowrap;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 93%,transparent);mask-image:linear-gradient(to right,#000 93%,transparent)}
+    nav::-webkit-scrollbar{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="/"><img class="logo-mark" src="logo-mamao.png" alt="Mamão, símbolo da PapayaNews"><span class="wm">Papaya<span>News</span></span></a>
+    <nav>
+      <a href="/#frentes">Frentes</a>
+      <a href="/#comecar">Edições</a>
+      <a href="/selecao">Seleção</a>
+      <a href="/#podcast">Podcast</a>
+      <a href="/#lojinha">Lojinha</a>
+      <a href="/#sobre">Sobre</a>
+    </nav>
+    <a class="btn small" href="https://thepapayanews.substack.com/subscribe" target="_blank" rel="noopener">Assinar grátis</a>
+  </div>
+</header>
+
+<div class="hero" id="topo">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker">Programa de indicação</div>
+      <h1>Indique a PapayaNews e ganhe <em>Premium</em>.</h1>
+      <p class="lead">Você já lê. Agora, cada pessoa que assinar pelo seu link pessoal conta para você: com 3 indicações, você ganha 1 mês de Premium — com AI Venture, China Dispatch e o Garimpo Pro. Sem sorteio: bateu a meta, ganhou.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://thepapayanews.substack.com/leaderboard" target="_blank" rel="noopener">Pegar meu link de indicação →</a>
+        <a class="btn ghost" href="#recompensas">Ver as recompensas</a>
+      </div>
+      <p class="proof">Ainda não assina? <b><a href="https://thepapayanews.substack.com/subscribe" target="_blank" rel="noopener" style="color:var(--orange-dark)">Assine grátis primeiro</a></b> — seu link de indicação é criado na hora.</p>
+    </div>
+    <div>
+      <img src="/mascotes-cena.jpg" alt="Pixel, o gato laranja de headset de realidade virtual, lendo o jornal, e Bento, o shih tzu de coroa dourada, com uma lupa sobre uma pilha de papéis — os mascotes da PapayaNews na redação" width="880" height="495">
+    </div>
+  </div>
+</div>
+
+<section id="como-funciona">
+  <div class="wrap">
+    <h2>Como funciona</h2>
+    <p class="sub">Três passos, nenhum formulário nosso: o programa roda dentro do Substack, que conta as indicações e credita as recompensas.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="step-num">1</div>
+        <h3>Pegue seu link</h3>
+        <p>Todo assinante tem um link pessoal de indicação. Ele fica na página de indicações da PapayaNews no Substack, junto com o seu progresso e o ranking de leitores.</p>
+        <a class="more" href="https://thepapayanews.substack.com/leaderboard" target="_blank" rel="noopener">Abrir minha página de indicações →</a>
+      </div>
+      <div class="card">
+        <div class="step-num">2</div>
+        <h3>Compartilhe</h3>
+        <p>Mande o link no WhatsApp, nas redes ou por e-mail para quem trabalha com tecnologia e decide sobre IA. Assinatura gratuita feita pelo seu link já conta como indicação.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">3</div>
+        <h3>Ganhe</h3>
+        <p>A cada marco atingido, o Substack credita sua recompensa e avisa você por e-mail. As recompensas somam: quem chega ao último marco acumulou todas as anteriores.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="recompensas" style="padding-top:0">
+  <div class="wrap">
+    <h2>As recompensas</h2>
+    <p class="sub">O Premium custa R$ 15/mês e inclui a AI Venture (quarta), a China Dispatch (sexta), o Garimpo Pro e o material Premium mensal.</p>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">Marco 1</span>
+        <div class="tier-num">3 <small>indicações</small></div>
+        <div class="tier-reward">1 mês de Premium grátis</div>
+        <p>Três colegas que assinarem pelo seu link e você já lê um mês inteiro de AI Venture e China Dispatch sem pagar nada.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Marco 2</span>
+        <div class="tier-num">10 <small>indicações</small></div>
+        <div class="tier-reward">3 meses de Premium + Garimpo Pro</div>
+        <p>Além dos 3 meses creditados pelo Substack, nós enviamos o Garimpo Pro para o seu e-mail: 120 ferramentas, repositórios, modelos e cursos de IA verificados (vale R$ 29,90).</p>
+      </div>
+      <div class="card">
+        <span class="tag premium">Marco 3</span>
+        <div class="tier-num">25 <small>indicações</small></div>
+        <div class="tier-reward">12 meses de Premium grátis</div>
+        <p>Um ano inteiro de Premium. Somando os três marcos, são 16 meses de Premium e o Garimpo Pro — para quem vira embaixador da PapayaNews.</p>
+      </div>
+    </div>
+    <div class="cta-row" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px">
+      <a class="btn" href="https://thepapayanews.substack.com/leaderboard" target="_blank" rel="noopener">Começar agora: pegar meu link →</a>
+    </div>
+  </div>
+</section>
+
+<section class="rules" id="regras">
+  <div class="wrap">
+    <h2>Regras claras</h2>
+    <p class="sub">Sem letra miúda escondida: é isto aqui.</p>
+    <ul>
+      <li><b>Quem pode:</b> qualquer assinante da PapayaNews, gratuito ou Premium. Se ainda não assina, <a href="https://thepapayanews.substack.com/subscribe" target="_blank" rel="noopener" style="color:var(--orange-dark);font-weight:700">assine grátis</a> e seu link é criado.</li>
+      <li><b>O que conta:</b> uma assinatura nova (gratuita ou paga) feita pelo seu link pessoal ou pelos botões de compartilhar das edições.</li>
+      <li><b>Como você recebe:</b> os meses de Premium são creditados automaticamente pelo Substack, que avisa você por e-mail a cada marco. O Garimpo Pro do marco de 10 indicações é enviado por nós para o seu e-mail de assinante em até 5 dias úteis.</li>
+      <li><b>As recompensas somam:</b> os meses dos marcos 1, 2 e 3 se acumulam — 1 + 3 + 12 = 16 meses de Premium no total.</li>
+      <li><b>O que não conta:</b> assinaturas duplicadas, falsas ou feitas por você mesmo com outro e-mail. Indicação é para trazer leitor de verdade.</li>
+      <li><b>Seu progresso:</b> fica sempre visível na <a href="https://thepapayanews.substack.com/leaderboard" target="_blank" rel="noopener" style="color:var(--orange-dark);font-weight:700">página de indicações no Substack</a>, com o seu link e a sua posição no ranking de leitores.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="wrap">
+    <h2>Quem você conhece que decide sobre IA?</h2>
+    <p class="sub" style="margin:0 auto 22px">Um link, três colegas, um mês de Premium. O próximo passo é copiar o seu link e mandar para a primeira pessoa.</p>
+    <a class="btn" href="https://thepapayanews.substack.com/leaderboard" target="_blank" rel="noopener">Pegar meu link de indicação →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><img class="foot-mark" src="logo-mamao.png" alt="Mamão, símbolo da PapayaNews"><span class="flogo"><span class="wm">Papaya<em>News</em></span></span></div>
+    <div class="foot-channels" style="margin-top:10px;font-size:14px;line-height:1.9">
+      <a href="https://thepapayanews.com" style="color:var(--orange-dark);font-weight:700;text-decoration:none">Site</a> ·
+      <a href="https://thepapayanews.substack.com" target="_blank" rel="noopener" style="color:var(--orange-dark);font-weight:700;text-decoration:none">Substack</a> ·
+      <a href="https://www.instagram.com/papayanews2025" target="_blank" rel="noopener" style="color:var(--orange-dark);font-weight:700;text-decoration:none">Instagram</a> ·
+      <a href="https://www.threads.com/@papayanews2025" target="_blank" rel="noopener" style="color:var(--orange-dark);font-weight:700;text-decoration:none">Threads</a> ·
+      <a href="https://www.linkedin.com/company/papaya-news-ai/" target="_blank" rel="noopener" style="color:var(--orange-dark);font-weight:700;text-decoration:none">LinkedIn</a> ·
+      <a href="https://open.spotify.com/show/0HSRUOzS1BqeVwc2KEwnZQ" target="_blank" rel="noopener" style="color:var(--orange-dark);font-weight:700;text-decoration:none">Spotify</a> ·
+      <a href="https://chat.whatsapp.com/JZvYGiKcFuJGQWofQ2LKdB" target="_blank" rel="noopener" style="color:var(--orange-dark);font-weight:700;text-decoration:none">Comunidade no WhatsApp</a>
+    </div>
+    <div style="margin-top:10px"><b>Igor Castroviejo</b> · PapayaNews · The Collective AI · São Paulo</div>
+  </div>
+</footer>
+
+</body>
+</html>

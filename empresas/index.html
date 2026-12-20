@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PapayaNews para Empresas · IA para o time inteiro · PapayaNews</title>
+<meta name="description" content="Ofereça a PapayaNews Premium aos funcionários da sua empresa como benefício e capacitação em IA: toda semana, o que realmente mudou em IA e o que fazer com isso no Brasil. Piloto gratuito de 60 dias.">
+<link rel="canonical" href="https://thepapayanews.com/empresas">
+<link rel="icon" type="image/png" href="/empresas/assets/logo-mamao.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thepapayanews.com/empresas">
+<meta property="og:title" content="PapayaNews para a sua empresa">
+<meta property="og:description" content="IA para o time inteiro, como benefício: edição de domingo, AI Venture, China Dispatch, Seleção e Garimpo Pro para os seus funcionários. Piloto gratuito de 60 dias.">
+<meta property="og:image" content="https://thepapayanews.com/empresas/assets/mascotes.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#FF7300; --orange-dark:#E05F00; --black:#111111; --ink:#1c1c1c;
+    --gray:#5c5c5c; --line:#e8e4de; --bg:#fffdf9; --card:#ffffff; --soft:#FFF4E8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;background:rgba(255,253,249,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:10}
+  .bar{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}
+  .logo{font-weight:900;font-size:24px;letter-spacing:-.5px;text-decoration:none;display:inline-flex;align-items:center;gap:9px;color:var(--black)}
+  .logo span{color:var(--orange)}
+  .logo-mark{height:36px;width:auto;display:block}
+  .foot-mark{height:20px;width:auto;vertical-align:-5px;margin-right:7px}
+  .flogo{font-weight:900;color:var(--black)}
+  .flogo em{font-style:normal;color:var(--orange)}
+  nav{display:flex;gap:22px;font-size:15px;font-weight:600}
+  nav a{text-decoration:none;color:var(--ink)}
+  nav a:hover{color:var(--orange-dark)}
+  .btn{display:inline-block;background:var(--orange);color:#fff;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:999px;font-size:15px;border:2px solid var(--orange);transition:.15s}
+  .btn:hover{background:var(--orange-dark);border-color:var(--orange-dark)}
+  .btn.ghost{background:transparent;color:var(--black);border-color:var(--black)}
+  .btn.ghost:hover{background:var(--black);color:#fff}
+  .btn.small{padding:8px 16px;font-size:14px}
+  .hero{padding:56px 0 40px;border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+  .kicker{color:var(--orange-dark);font-weight:800;text-transform:uppercase;letter-spacing:1.5px;font-size:13px;margin-bottom:14px}
+  h1{font-family:"Playfair Display",Georgia,serif;font-size:42px;line-height:1.1;letter-spacing:-.5px;font-weight:900;color:var(--black)}
+  h1 em{font-style:normal;color:var(--orange)}
+  .hero p.lead{margin:18px 0 22px;font-size:19px;color:var(--gray);max-width:34em}
+  .hero .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px}
+  .hero img{width:100%;border-radius:20px;border:1px solid var(--line);display:block}
+  .proof{margin-top:14px;font-size:15px;color:var(--ink)}
+  .proof b{color:var(--black)}
+  section{padding:52px 0}
+  section h2{font-family:"Playfair Display",Georgia,serif;font-size:30px;font-weight:800;letter-spacing:-.3px;color:var(--black);margin-bottom:8px}
+  section .sub{color:var(--gray);font-size:17px;margin-bottom:28px;max-width:46em}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px}
+  .card .tag{align-self:flex-start;background:var(--soft);color:var(--orange-dark);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:1px;padding:4px 10px;border-radius:999px}
+  .card .tag.premium{background:var(--black);color:#fff}
+  .card h3{font-size:20px;font-weight:800;color:var(--black)}
+  .card p{color:var(--gray);font-size:15px;flex:1}
+  .card a.more{font-weight:700;color:var(--orange-dark);text-decoration:none}
+  .card a.more:hover{text-decoration:underline}
+  .step-num{font-size:34px;font-weight:900;color:var(--orange-dark)}
+  .steps{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .pilot{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .pilot .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:6px}
+  .faq{display:flex;flex-direction:column;gap:14px;max-width:52em}
+  .faq .q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+  .faq .q h3{font-size:18px;font-weight:800;color:var(--black);margin-bottom:6px}
+  .faq .q p{color:var(--gray);font-size:15.5px}
+  .final-cta{text-align:center}
+  .embedbox{max-width:520px;margin:22px auto 0}
+  .embedbox iframe{width:100%;height:150px;border:0;border-radius:10px;display:block}
+  .socials{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+  .socials a{font-weight:700;font-size:14px;text-decoration:none;border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:999px}
+  .socials a:hover{color:var(--orange-dark);border-color:var(--orange)}
+  footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--gray);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  @media (max-width:820px){
+    .hero-grid{grid-template-columns:1fr}
+    .cards{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    h1{font-size:32px}
+    .bar{flex-wrap:wrap;flex-direction:row;align-items:center;padding:10px 0 4px;gap:10px}
+    .logo{font-size:21px}
+    .logo-mark{height:30px}
+    nav{order:3;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:15px;font-size:13.5px;padding:4px 2px 8px;white-space:nowrap;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 93%,transparent);mask-image:linear-gradient(to right,#000 93%,transparent)}
+    nav::-webkit-scrollbar{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="/"><img class="logo-mark" src="logo-mamao.png" alt="Mamão, símbolo da PapayaNews"><span class="wm">Papaya<span>News</span></span></a>
+    <nav>
+      <a href="/#frentes">Frentes</a>
+      <a href="/#comecar">Edições</a>
+      <a href="/selecao">Seleção</a>
+      <a href="/#podcast">Podcast</a>
+      <a href="/#lojinha">Lojinha</a>
+      <a href="/#sobre">Sobre</a>
+    </nav>
+    <a class="btn small" href="https://thepapayanews.substack.com/subscribe" target="_blank" rel="noopener">Assinar grátis</a>
+  </div>
+</header>
+
+<div class="hero" id="topo">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker">Para empresas</div>
+      <h1>PapayaNews para a <em>sua empresa</em>.</h1>
+      <p class="lead">Toda semana, o que realmente mudou em IA e o que fazer com isso no Brasil — para o time inteiro, sem hype. A PapayaNews Premium como benefício e capacitação contínua para os seus funcionários.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf5MylvDzCMligCv6tnDIAqOg1W_ipPWQq2g5VvQ5AjIgPiow/viewform" target="_blank" rel="noopener">Quero o piloto gratuito de 60 dias →</a>
+        <a class="btn ghost" href="#como-funciona">Como funciona</a>
+      </div>
+      <p class="proof">Pensado para empresas de <b>até 500 funcionários</b>, com contratação direta pela liderança — sem burocracia de grande corporação.</p>
+    </div>
+    <div>
+      <img src="/empresas/assets/mascotes.jpg" alt="Pixel, o gato laranja de headset de realidade virtual, lendo o jornal, e Bento, o shih tzu de coroa dourada, com uma lupa sobre uma pilha de papéis — os mascotes da PapayaNews na redação" width="880" height="495">
+    </div>
+  </div>
+</div>
+
+<section id="o-que-recebe">
+  <div class="wrap">
+    <h2>O que o seu time recebe</h2>
+    <p class="sub">Tudo o que a PapayaNews publica, completo, para cada funcionário cadastrado — o mesmo conteúdo que profissionais de tecnologia e negócios já leem toda semana.</p>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">Domingo</span>
+        <h3>A edição de domingo</h3>
+        <p>Os movimentos das big techs, o capital, a China, a pesquisa e as ferramentas da semana — com fonte, data e a leitura do que muda para quem decide no Brasil.</p>
+      </div>
+      <div class="card">
+        <span class="tag premium">Premium · Quarta</span>
+        <h3>AI Venture completa</h3>
+        <p>Startups e teses de investimento em IA avaliadas com nota e critério, e o que elas ensinam para quem quer construir ou replicar no Brasil.</p>
+      </div>
+      <div class="card">
+        <span class="tag premium">Premium · Sexta</span>
+        <h3>China Dispatch completa</h3>
+        <p>A IA chinesa explicada em ensaio com citações e um caso brasileiro concreto: o que Pequim faz hoje e o que isso significa para a sua empresa amanhã.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Semanal</span>
+        <h3>Seleção PapayaNews</h3>
+        <p>A curadoria semanal do que vale testar no Hugging Face e no GitHub — modelos, repositórios e ferramentas com caso de uso no Brasil e nota honesta.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Incluso</span>
+        <h3>Garimpo Pro</h3>
+        <p>120 ferramentas, repositórios, modelos e cursos de IA verificados, organizados para o time consultar quando precisar — não uma lista genérica de internet.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Para gestores</span>
+        <h3>Auditoria de IA em 10 Minutos</h3>
+        <p>A ferramenta da PapayaNews para quem decide: diagnóstico rápido e a auditoria da decisão de IA com a nossa régua — fato antes de promessa, piloto antes de escala.</p>
+        <a class="more" href="https://thepapayanews.com/auditoria">Conhecer a auditoria →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="como-funciona" style="padding-top:0">
+  <div class="wrap">
+    <h2>Como funciona</h2>
+    <p class="sub">Começa com um piloto de verdade, com um time só — e só vira plano se o time ler e a liderança enxergar valor.</p>
+    <div class="steps">
+      <div class="card">
+        <div class="step-num">1</div>
+        <h3>Conversa rápida</h3>
+        <p>Você preenche o formulário de interesse e a gente conversa: quantas pessoas, quais áreas e o que a empresa quer que o time acompanhe em IA.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">2</div>
+        <h3>Piloto gratuito de 60 dias</h3>
+        <p>Um time da sua empresa recebe a PapayaNews Premium completa por 60 dias, sem custo e sem compromisso de continuar.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">3</div>
+        <h3>Cadastro simples dos e-mails</h3>
+        <p>Sem instalar nada e sem senha nova: cadastramos os e-mails corporativos do time e o conteúdo Premium chega direto na caixa de entrada de cada um.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">4</div>
+        <h3>Relatório e conversa</h3>
+        <p>No fim do piloto, você recebe um relatório de leitura do time e a gente conversa sobre o plano anual para a empresa inteira — com os números na mesa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faixas" style="padding-top:0">
+  <div class="wrap">
+    <h2>Faixas por tamanho de empresa</h2>
+    <p class="sub">O conteúdo é o mesmo para todo mundo. O que muda entre as faixas é o nível de acompanhamento da liderança.</p>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">Até 50 funcionários</span>
+        <h3>Equipes</h3>
+        <p>PapayaNews Premium completa para todos os funcionários cadastrados: edição de domingo, AI Venture, China Dispatch, Seleção e Garimpo Pro, com a Auditoria de IA para os gestores.</p>
+      </div>
+      <div class="card">
+        <span class="tag">51 a 200 funcionários</span>
+        <h3>Empresas</h3>
+        <p>Tudo da faixa Equipes, mais um <b>briefing mensal</b> para a liderança: o que mudou em IA no mês, o que merece atenção e o que pode esperar — em uma página.</p>
+      </div>
+      <div class="card">
+        <span class="tag">201 a 500 funcionários</span>
+        <h3>Empresas em crescimento</h3>
+        <p>Tudo da faixa Empresas, mais uma <b>sessão ao vivo</b> com a sua liderança para discutir os temas do período e tirar dúvidas do time sobre IA aplicada ao negócio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pilot" id="piloto">
+  <div class="wrap">
+    <h2>Comece pelo piloto: 60 dias, grátis</h2>
+    <p class="sub">Sem custo, sem compromisso e sem letra miúda: um time, 60 dias de PapayaNews Premium e um relatório de leitura no fim. Se não fizer sentido para a sua empresa, não continua — simples assim.</p>
+    <div class="cta-row">
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf5MylvDzCMligCv6tnDIAqOg1W_ipPWQq2g5VvQ5AjIgPiow/viewform" target="_blank" rel="noopener">Preencher o formulário de interesse →</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <p class="sub">O essencial, sem rodeio. Outra dúvida? Pergunte pelo formulário de interesse.</p>
+    <div class="faq">
+      <div class="q">
+        <h3>Precisa instalar algum aplicativo?</h3>
+        <p>Não. A PapayaNews chega por e-mail, direto na caixa de entrada de cada funcionário — o mesmo formato que os nossos leitores já usam. Nada para instalar, nenhuma senha nova para gerenciar.</p>
+      </div>
+      <div class="q">
+        <h3>Como os funcionários acessam o conteúdo Premium?</h3>
+        <p>Pelo cadastro dos e-mails corporativos: você nos passa a lista do time (ou do piloto) e cada e-mail cadastrado passa a receber as frentes Premium completas — AI Venture e China Dispatch incluídas.</p>
+      </div>
+      <div class="q">
+        <h3>Emite nota fiscal e contrato?</h3>
+        <p>Sim — a contratação é formal, com nota e contrato. Os detalhes são combinados na conversa depois do formulário de interesse, de acordo com o tamanho e a necessidade da sua empresa.</p>
+      </div>
+      <div class="q">
+        <h3>Posso cancelar?</h3>
+        <p>Os planos são anuais, com condições claras apresentadas na proposta antes de qualquer assinatura — inclusive as de cancelamento. E o piloto de 60 dias é gratuito e sem compromisso: se não fizer sentido, não continua.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta" style="padding-top:0">
+  <div class="wrap">
+    <h2>Seu time por dentro da IA, toda semana</h2>
+    <p class="sub" style="margin:0 auto">Comece pelo piloto gratuito de 60 dias — ou assine a PapayaNews grátis para conhecer o conteúdo antes de levar para a empresa.</p>
+    <div class="embedbox">
+      <iframe src="https://thepapayanews.substack.com/embed" title="Assinar a PapayaNews" loading="lazy"></iframe>
+    </div>
+    <div class="socials">
+      <a href="https://chat.whatsapp.com/JZvYGiKcFuJGQWofQ2LKdB" target="_blank" rel="noopener">Comunidade no WhatsApp</a>
+      <a href="https://www.instagram.com/papayanews2025" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.threads.com/@papayanews2025" target="_blank" rel="noopener">Threads</a>
+      <a href="https://www.linkedin.com/company/papaya-news-ai/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://thepapayanews.substack.com" target="_blank" rel="noopener">Substack</a>
+      <a href="https://open.spotify.com/show/0HSRUOzS1BqeVwc2KEwnZQ" target="_blank" rel="noopener">Podcast no Spotify</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><img class="foot-mark" src="logo-mamao.png" alt="Mamão, símbolo da PapayaNews"><span class="flogo"><span class="wm">Papaya<em>News</em></span></span></div>
+    <div class="foot-channels" style="margin-top:10px;font-size:14px;line-height:1.9">
+      <a href="https://thepapayanews.com" style="color:var(--orange-dark);font-weight:700;text-decoration:none">Site</a> ·
+      <a href="https://thepapayanews.substack.com" target="_blank" rel="noopener" style="color:var(--orange-dark);font-weight:700;text-decoration:none">Substack</a> ·
+      <a href="https://www.instagram.com/papayanews2025" target="_blank" rel="noopener" style="color:var(--orange-dark);font-weight:700;text-decoration:none">Instagram</a> ·
+      <a href="https://www.threads.com/@papayanews2025" target="_blank" rel="noopener" style="color:var(--orange-dark);font-weight:700;text-decoration:none">Threads</a> ·
+      <a href="https://www.linkedin.com/company/papaya-news-ai/" target="_blank" rel="noopener" style="color:var(--orange-dark);font-weight:700;text-decoration:none">LinkedIn</a> ·
+      <a href="https://open.spotify.com/show/0HSRUOzS1BqeVwc2KEwnZQ" target="_blank" rel="noopener" style="color:var(--orange-dark);font-weight:700;text-decoration:none">Spotify</a> ·
+      <a href="https://chat.whatsapp.com/JZvYGiKcFuJGQWofQ2LKdB" target="_blank" rel="noopener" style="color:var(--orange-dark);font-weight:700;text-decoration:none">Comunidade no WhatsApp</a>
+    </div>
+    <div style="margin-top:10px"><b>Igor Castroviejo</b> · PapayaNews · The Collective AI · São Paulo</div>
+  </div>
+</footer>
+
+</body>
+</html>

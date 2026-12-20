@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/png" href="/logo-mamao.png" />
+    <title>Como montar seu editor de vídeos dentro do Muse · PapayaNews</title>
+    <meta name="description" content="A documentação completa do episódio de Muse na prática: o painel, o agente e o motor do Editor PapayaNews — três camadas, quatro passos e a ficha real da ferramenta, para você montar o seu dentro do Muse." />
+    <link rel="canonical" href="https://thepapayanews.com/editor" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://thepapayanews.com/editor" />
+    <meta property="og:title" content="Como montar seu editor de vídeos dentro do Muse" />
+    <meta property="og:description" content="Painel para organizar, agente para executar, ferramentas para renderizar: o guia passo a passo do Editor PapayaNews, com a ficha real da ferramenta." />
+    <meta property="og:image" content="https://thepapayanews.com/editor/assets/mascotes.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Archivo:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root {
+        --paper: #fffdf9;
+        --ink: #16130f;
+        --muted: #5c564d;
+        --line: #e3ded6;
+        --orange: #ff7300;
+        --orange-ink: #d95f00;
+        --panel: #fff4ea;
+        --panel-line: #ffd9b8;
+        --nota-head: #16130f;
+        --nota-head-text: #ffffff;
+        --chip-bg: #f4f1ec;
+        --toc-bg: #faf8f5;
+        --shadow: 0 1px 2px rgba(22,19,15,.06), 0 10px 30px rgba(22,19,15,.07);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #131110;
+          --ink: #f3efe9;
+          --muted: #a89f93;
+          --line: #322d28;
+          --orange: #ff7300;
+          --orange-ink: #ff8c2e;
+          --panel: #2a1c0e;
+          --panel-line: #5a3a17;
+          --nota-head: #ff7300;
+          --nota-head-text: #16130f;
+          --chip-bg: #221e1a;
+          --toc-bg: #1a1714;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.35);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+        font-size: 1.075rem;
+        line-height: 1.68;
+        -webkit-font-smoothing: antialiased;
+      }
+      img { max-width: 100%; display: block; }
+      a { color: var(--orange-ink); }
+      .sans { font-family: "Archivo", system-ui, sans-serif; }
+
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+      .reading { max-width: 720px; margin: 0 auto; }
+
+      /* ---------- Masthead ---------- */
+      .masthead { border-bottom: 3px double var(--ink); padding: 22px 0 14px; }
+      .masthead-top {
+        display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      }
+      .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); min-height: 44px; }
+      .brand img { width: 30px; height: 50px; object-fit: contain; }
+      .wordmark {
+        font-family: "Archivo", system-ui, sans-serif; font-weight: 800;
+        font-size: clamp(2rem, 6vw, 3rem); letter-spacing: -0.03em; line-height: 1;
+      }
+      .wordmark .news { color: var(--orange); }
+      .masthead-meta {
+        font-family: "Archivo", system-ui, sans-serif; font-size: .78rem; font-weight: 600;
+        color: var(--muted); text-align: right; line-height: 1.5;
+      }
+      .masthead-meta strong { color: var(--ink); }
+      .masthead-rule {
+        margin-top: 14px; border-top: 1px solid var(--line); padding-top: 8px;
+        display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+        font-family: "Archivo", system-ui, sans-serif; font-size: .74rem; font-weight: 600;
+        letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+      }
+
+      /* ---------- Cover ---------- */
+      .cover { padding: 40px 0 8px; text-align: center; }
+      .cover .series {
+        font-family: "Archivo", system-ui, sans-serif; font-weight: 700; font-size: .82rem;
+        letter-spacing: .22em; text-transform: uppercase; color: var(--orange-ink);
+      }
+      .cover h1 {
+        font-family: "Playfair Display", Georgia, serif; font-weight: 900;
+        font-size: clamp(2.7rem, 8.5vw, 5.2rem); line-height: 1.02; letter-spacing: -0.01em;
+        margin: 14px 0 6px;
+      }
+      .cover h1 em { font-style: italic; color: var(--orange); }
+      .cover .deck {
+        font-size: clamp(1.15rem, 2.6vw, 1.45rem); line-height: 1.45; color: var(--muted);
+        max-width: 640px; margin: 10px auto 0; font-style: italic;
+      }
+      .cover-photo {
+        margin: 34px auto 0; max-width: 1060px;
+        border: 1px solid var(--line); box-shadow: var(--shadow);
+      }
+      .cover-photo img { width: 100%; aspect-ratio: 1240 / 560; object-fit: cover; object-position: 50% 50%; }
+      .cover-photo figcaption {
+        font-family: "Archivo", system-ui, sans-serif; font-size: .74rem; color: var(--muted);
+        text-align: left; padding: 8px 12px; border-top: 1px solid var(--line); background: var(--toc-bg);
+      }
+      .cover-intro { text-align: left; margin-top: 36px; }
+      .cover-intro p { margin: 0 0 1em; font-size: 1.14rem; }
+      .dropcap::first-letter {
+        font-family: "Playfair Display", Georgia, serif; font-weight: 900; color: var(--orange);
+        float: left; font-size: 3.6em; line-height: .82; padding: 6px 12px 0 0;
+      }
+      .curadoria {
+        font-family: "Archivo", system-ui, sans-serif; font-size: .82rem; font-weight: 600; color: var(--muted);
+        border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+        padding: 10px 0; margin-top: 22px; text-align: center;
+      }
+
+      /* ---------- Sumário ---------- */
+      .toc { margin: 40px 0 8px; background: var(--toc-bg); border: 1px solid var(--line); padding: 22px 22px 10px; }
+      .toc h2 {
+        font-family: "Archivo", system-ui, sans-serif; font-size: .8rem; font-weight: 800;
+        letter-spacing: .2em; text-transform: uppercase; margin: 0 0 8px; color: var(--ink);
+      }
+      .toc a {
+        display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--ink);
+        padding: 12px 6px; min-height: 52px; border-top: 1px solid var(--line);
+      }
+      .toc a:first-of-type { border-top: none; }
+      .toc .n {
+        font-family: "Playfair Display", Georgia, serif; font-weight: 900; font-size: 1.5rem;
+        color: var(--orange); width: 2ch; flex: none; text-align: center;
+      }
+      .toc img { width: 40px; height: 40px; border-radius: 9px; border: 1px solid var(--line); object-fit: cover; flex: none; background: #fff; }
+      .toc .t { font-family: "Archivo", system-ui, sans-serif; font-weight: 700; font-size: .98rem; line-height: 1.3; }
+      .toc .t small { display: block; font-weight: 500; color: var(--muted); font-size: .82rem; margin-top: 2px; }
+      .toc .arrow { margin-left: auto; color: var(--orange); font-weight: 800; flex: none; }
+
+      /* ---------- Matérias ---------- */
+      article.materia { padding: 56px 0 8px; border-top: 3px double var(--line); margin-top: 48px; }
+      .materia-head { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; align-items: start; }
+      .materia-num {
+        font-family: "Playfair Display", Georgia, serif; font-weight: 900;
+        font-size: clamp(4.2rem, 13vw, 7.5rem); line-height: .85; color: var(--orange);
+        grid-row: span 2;
+      }
+      .materia-id { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+      .materia-id img {
+        width: 64px; height: 64px; border-radius: 14px; border: 1px solid var(--line);
+        object-fit: cover; background: #fff; box-shadow: var(--shadow);
+      }
+      .materia-id .org { font-family: "Archivo", system-ui, sans-serif; }
+      .materia-id .org strong { display: block; font-size: 1.02rem; font-weight: 800; line-height: 1.25; }
+      .materia-id .org span { font-size: .8rem; font-weight: 600; color: var(--muted); }
+      .materia h2 {
+        font-family: "Playfair Display", Georgia, serif; font-weight: 800;
+        font-size: clamp(1.75rem, 4.6vw, 2.7rem); line-height: 1.14; margin: 10px 0 0; grid-column: 2;
+      }
+      @media (max-width: 560px) {
+        .materia-head { grid-template-columns: 1fr; }
+        .materia-num { font-size: 3.6rem; grid-row: auto; }
+        .materia h2 { grid-column: 1; }
+      }
+
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 4px; padding: 0; list-style: none; }
+      .chips li {
+        font-family: "Archivo", system-ui, sans-serif; font-size: .78rem; font-weight: 700;
+        background: var(--chip-bg); border: 1px solid var(--line); border-radius: 999px;
+        padding: 6px 12px; line-height: 1.35;
+      }
+      .chips li b { color: var(--orange-ink); font-weight: 800; }
+
+      .bloco { margin-top: 26px; }
+      .bloco h3 {
+        font-family: "Archivo", system-ui, sans-serif; font-size: .8rem; font-weight: 800;
+        letter-spacing: .18em; text-transform: uppercase; color: var(--orange-ink); margin: 0 0 8px;
+      }
+      .bloco p { margin: 0 0 1em; }
+      .bloco p:last-child { margin-bottom: 0; }
+      .lead { font-size: 1.16rem; }
+
+      .pullquote {
+        font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 600;
+        font-size: clamp(1.4rem, 3.6vw, 1.9rem); line-height: 1.3; text-align: center;
+        margin: 38px auto; max-width: 600px; color: var(--ink);
+      }
+      .pullquote::before { content: "“"; display: block; color: var(--orange); font-size: 2.2em; line-height: .5; margin-bottom: 14px; font-style: normal; }
+
+      .brasil {
+        background: var(--panel); border: 1px solid var(--panel-line); border-radius: 14px;
+        padding: 22px 24px; margin-top: 30px;
+      }
+      .brasil h3 { color: var(--orange-ink); }
+      .brasil p { margin: 0; }
+
+      .nota { border: 2px solid var(--ink); border-radius: 4px; margin-top: 30px; overflow: hidden; }
+      .nota-head {
+        background: var(--nota-head); color: var(--nota-head-text);
+        font-family: "Archivo", system-ui, sans-serif; font-weight: 800; font-size: .82rem;
+        letter-spacing: .16em; text-transform: uppercase; padding: 10px 20px;
+        display: flex; align-items: center; gap: 10px;
+      }
+      .nota-head img { width: 15px; height: 25px; object-fit: contain; }
+      .nota-body { padding: 18px 22px 20px; }
+      .nota-body p { margin: 0; }
+
+      .fonte {
+        font-family: "Archivo", system-ui, sans-serif; font-size: .78rem; color: var(--muted);
+        margin-top: 22px; line-height: 1.55;
+      }
+      .fonte strong { color: var(--ink); }
+
+      .btn-projeto {
+        display: inline-flex; align-items: center; gap: 10px; margin-top: 16px;
+        background: var(--ink); color: var(--paper); text-decoration: none;
+        font-family: "Archivo", system-ui, sans-serif; font-weight: 700; font-size: .95rem;
+        padding: 12px 22px; border-radius: 999px; min-height: 48px;
+      }
+      .btn-projeto .arr { color: var(--orange); font-weight: 800; }
+
+      /* ---------- Fechamento ---------- */
+      .fechamento { border-top: 3px double var(--ink); margin-top: 64px; padding: 48px 0 10px; }
+      .fechamento h2 {
+        font-family: "Playfair Display", Georgia, serif; font-weight: 900;
+        font-size: clamp(2rem, 5.5vw, 3.2rem); line-height: 1.1; margin: 0 0 20px; text-align: center;
+      }
+      .fechamento h2 em { color: var(--orange); font-style: italic; }
+      .fechamento p { font-size: 1.13rem; }
+      .pergunta {
+        font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 600;
+        font-size: clamp(1.3rem, 3.4vw, 1.7rem); line-height: 1.35; text-align: center;
+        max-width: 620px; margin: 36px auto;
+      }
+      .fechamento-photo { margin: 8px auto 0; max-width: 720px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+      .fechamento-photo img { width: 100%; aspect-ratio: 1240 / 560; object-fit: cover; object-position: 50% 50%; }
+      .assinatura { text-align: center; margin-top: 40px; }
+      .assinatura .brand { justify-content: center; }
+      .assinatura .wordmark { font-size: 1.7rem; }
+      .assinatura .brand img { width: 22px; height: 37px; }
+      .assinatura p {
+        font-family: "Archivo", system-ui, sans-serif; font-size: .88rem; font-weight: 600;
+        color: var(--muted); margin: 12px 0 0; line-height: 1.6;
+      }
+      .assinatura p strong { color: var(--ink); }
+      .cta {
+        display: inline-flex; align-items: center; gap: 10px; margin-top: 22px;
+        background: var(--orange); color: #16130f; text-decoration: none;
+        font-family: "Archivo", system-ui, sans-serif; font-weight: 800; font-size: 1rem;
+        padding: 14px 28px; border-radius: 999px; min-height: 52px;
+      }
+      .colofao {
+        border-top: 1px solid var(--line); margin-top: 44px; padding: 16px 0 30px;
+        font-family: "Archivo", system-ui, sans-serif; font-size: .76rem; color: var(--muted);
+        display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      /* ---------- Funil PapayaNews ---------- */
+      .funil{max-width:720px;margin:34px auto;background:var(--panel);border:1px solid var(--panel-line);border-radius:16px;padding:22px 24px;text-align:left;}
+      .funil h3{font-size:20px;margin:0 0 6px;}
+      .funil p{color:var(--muted);font-size:15px;margin:0 0 12px;}
+      .funil .embedbox{background:#fff;border-radius:12px;padding:6px;}
+      .funil .embedbox iframe{width:100%;height:150px;border:0;border-radius:8px;display:block;}
+      .share-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:28px auto 4px;max-width:720px;}
+      .share-row a{border:1.5px solid var(--ink);color:var(--ink);border-radius:999px;padding:9px 18px;font-weight:700;text-decoration:none;font-size:14.5px;}
+      .share-row a:hover{background:var(--orange);border-color:var(--orange);color:#fff;}
+      .funil-final{max-width:720px;margin:26px auto 0;text-align:center;}
+      .funil-final p{font-size:16px;}
+      .funil-final .btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px;}
+      .funil-final a.btn-solid{background:var(--orange);border:2px solid var(--orange);color:#fff;border-radius:999px;padding:11px 22px;font-weight:700;text-decoration:none;font-size:15px;}
+      .funil-final a.btn-ghost2{background:transparent;border:2px solid var(--ink);color:var(--ink);border-radius:999px;padding:11px 22px;font-weight:700;text-decoration:none;font-size:15px;}
+    
+      /* ---------- Guia do Editor (extras) ---------- */
+      .camadas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+      .camada { border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+      .camada .n { font-family: "Playfair Display", Georgia, serif; font-weight: 900; font-size: 2rem; color: var(--orange); line-height: 1; }
+      .camada h3 { font-family: "Archivo", system-ui, sans-serif; font-size: 1rem; font-weight: 800; margin: 8px 0 6px; color: var(--ink); }
+      .camada p { font-size: .97rem; margin: 0; }
+      @media (max-width: 820px) { .camadas { grid-template-columns: 1fr; } }
+      .pipeline { list-style: none; margin: 26px 0 0; padding: 0; }
+      .pipeline li { display: flex; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+      .pipeline li:first-child { border-top: none; }
+      .pipeline .pn { font-family: "Playfair Display", Georgia, serif; font-weight: 900; font-size: 1.6rem; color: var(--orange); width: 2ch; flex: none; text-align: center; line-height: 1.1; }
+      .pipeline .pt strong { display: block; font-family: "Archivo", system-ui, sans-serif; font-size: 1rem; font-weight: 800; }
+      .pipeline .pt span { font-size: 1rem; }
+      .ficha { margin: 26px 0 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+      .ficha > div { display: grid; grid-template-columns: 190px 1fr; gap: 4px 18px; padding: 14px 22px; border-top: 1px solid var(--line); }
+      .ficha > div:first-child { border-top: none; }
+      .ficha dt { font-family: "Archivo", system-ui, sans-serif; font-weight: 800; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--orange-ink); padding-top: 4px; }
+      .ficha dd { margin: 0; font-size: 1rem; }
+      @media (max-width: 640px) { .ficha > div { grid-template-columns: 1fr; } }
+      .lista { margin: 10px 0 0; padding-left: 1.25em; }
+      .lista li { margin-bottom: .55em; }
+      /* ---------- Barra e rodapé padrão PapayaNews ---------- */
+      .pn-topbar{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--line);}
+      .pn-topbar .pn-in{max-width:1060px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+      .pn-topbar .pn-logo{font-family:"Archivo",system-ui,sans-serif;font-weight:900;font-size:21px;letter-spacing:-.5px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;color:var(--ink);}
+      .pn-topbar .pn-logo span{color:var(--orange);}
+      .pn-topbar .pn-logo img{height:30px;width:auto;display:block;}
+      .pn-topbar nav{display:flex;gap:20px;font-family:"Archivo",system-ui,sans-serif;font-size:14.5px;font-weight:600;}
+      .pn-topbar nav a{text-decoration:none;color:var(--ink);}
+      .pn-topbar nav a:hover{color:var(--orange);}
+      .pn-topbar .pn-btn{display:inline-block;background:var(--orange);color:#fff;font-family:"Archivo",system-ui,sans-serif;font-weight:700;text-decoration:none;padding:8px 16px;border-radius:999px;font-size:14px;border:2px solid var(--orange);white-space:nowrap;}
+      @media (max-width:820px){
+        .pn-topbar .pn-in{padding:8px 20px 2px;gap:8px;}
+        .pn-topbar nav{order:3;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;gap:14px;font-size:13.5px;padding:2px 2px 8px;white-space:nowrap;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 93%,transparent);mask-image:linear-gradient(to right,#000 93%,transparent);}
+        .pn-topbar nav::-webkit-scrollbar{display:none;}
+      }
+      .pn-footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 38px;font-family:"Archivo",system-ui,sans-serif;font-size:14px;color:var(--muted);}
+      .pn-footer .pn-in{max-width:1060px;margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start;}
+      .pn-footer .flogo{font-weight:900;color:var(--ink);font-size:16px;display:inline-flex;align-items:center;gap:7px;}
+      .pn-footer .flogo em{font-style:normal;color:var(--orange);}
+      .pn-footer .flogo img{height:20px;width:auto;}
+      .pn-footer .channels{line-height:1.9;}
+      .pn-footer .channels a{color:var(--orange);font-weight:700;text-decoration:none;}
+
+    </style>
+  </head>
+  <body>
+    <div class="pn-topbar"><div class="pn-in">
+      <a class="pn-logo" href="/"><img src="/logo-mamao.png" alt="Mamão, símbolo da PapayaNews" /><span class="wm">Papaya<span>News</span></span></a>
+      <nav>
+        <a href="/#frentes">Frentes</a>
+        <a href="/#comecar">Edições</a>
+        <a href="/selecao">Seleção</a>
+        <a href="/#podcast">Podcast</a>
+        <a href="/#lojinha">Lojinha</a>
+        <a href="/#sobre">Sobre</a>
+      </nav>
+      <a class="pn-btn" href="https://thepapayanews.substack.com/subscribe" target="_blank" rel="noopener">Assinar grátis</a>
+    </div></div>
+
+    <!-- ================= MASTHEAD ================= -->
+    <header class="masthead">
+      <div class="wrap">
+        <div class="masthead-top">
+          <a class="brand" href="https://thepapayanews.com" target="_blank" rel="noopener">
+            <img src="/editor/assets/logo-mamao.png" alt="Fruta oficial da PapayaNews: mamão laranja com sementes e folhinha verde" />
+            <span class="wordmark">Papaya<span class="news">News</span></span>
+          </a>
+          <div class="masthead-meta">
+            <strong>Documentação</strong> · Muse na prática<br />
+            Editor PapayaNews · 17 de dezembro de 2026
+          </div>
+        </div>
+        <div class="masthead-rule">
+          <span>Muse na prática</span>
+          <span>Documentação do episódio</span>
+          <span>Editor PapayaNews</span>
+          <span>17 de dezembro de 2026</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= CAPA ================= -->
+    <section class="cover">
+      <div class="wrap">
+        <p class="series">Muse na prática · Documentação do episódio</p>
+        <h1>Como montar seu editor de vídeos <em>dentro do Muse</em></h1>
+        <p class="deck">O guia completo do episódio: o painel, o agente e o motor por trás do Editor PapayaNews — e o passo a passo para você montar o seu.</p>
+
+        <figure class="cover-photo" style="margin-left:0;margin-right:0;">
+          <img src="/editor/assets/mascotes.jpg" alt="Pixel, o gato laranja de headset de realidade virtual, e Bento, o shih tzu de coroa dourada — os mascotes da PapayaNews" />
+        </figure>
+
+        <div class="reading cover-intro">
+          <p class="dropcap">Você comentou EDITOR no episódio e esta é a documentação prometida: tudo o que fizemos para transformar o Muse numa estação de edição de vídeos curtos — sem instalar nenhum aplicativo, sem comprar ferramenta de edição e sem escrever código de aplicativo. O que existe aqui é arquitetura: um painel que organiza, um agente que executa e ferramentas que renderizam. Este guia abre as três camadas, mostra a ficha real do nosso editor e lista os erros para você não repetir.</p>
+          <p class="curadoria">Documentação PapayaNews · Escrita a partir da construção real do Editor PapayaNews, em dezembro de 2026</p>
+        </div>
+
+        <nav class="toc reading" style="max-width:720px;text-align:left;" aria-label="Neste guia">
+          <h2>Neste guia</h2>
+          <a href="#conceito">
+            <span class="n">1</span>
+            <span class="t">O conceito: três camadas<small>Painel para organizar, agente para executar, ferramentas para renderizar</small></span>
+            <span class="arrow">→</span>
+          </a>
+          <a href="#painel">
+            <span class="n">2</span>
+            <span class="t">Passo 1 · Desenhe o painel<small>As telas do fluxo e o que cada campo decide</small></span>
+            <span class="arrow">→</span>
+          </a>
+          <a href="#estilos">
+            <span class="n">3</span>
+            <span class="t">Passo 2 · Estilos são receitas<small>Parâmetros fixos que o agente aplica sempre igual</small></span>
+            <span class="arrow">→</span>
+          </a>
+          <a href="#pipeline">
+            <span class="n">4</span>
+            <span class="t">Passo 3 · O pipeline em 7 etapas<small>Do briefing à entrega, com ajustes por trecho</small></span>
+            <span class="arrow">→</span>
+          </a>
+          <a href="#vozes">
+            <span class="n">5</span>
+            <span class="t">Passo 4 · Vozes e apresentadores<small>No nosso caso, Pixel e Bento; no seu, quem você definir — com consistência</small></span>
+            <span class="arrow">→</span>
+          </a>
+          <a href="#ficha">
+            <span class="n">6</span>
+            <span class="t">A ficha real do nosso Editor<small>O que roda por trás, sem maquiagem</small></span>
+            <span class="arrow">→</span>
+          </a>
+          <a href="#erros">
+            <span class="n">7</span>
+            <span class="t">Erros comuns<small>E o que isto não é</small></span>
+            <span class="arrow">→</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <main class="wrap">
+
+      <div class="funil">
+        <h3>Receba os próximos guias no seu e-mail — grátis</h3>
+        <p>A série Muse na prática mostra, com bastidores reais, como construir ferramentas com IA. Assine a PapayaNews e receba cada episódio e cada documentação nova.</p>
+        <div class="embedbox"><iframe src="https://thepapayanews.substack.com/embed" title="Assinar a PapayaNews" loading="lazy"></iframe></div>
+      </div>
+
+      <!-- ================= 1 · CONCEITO ================= -->
+      <article class="materia" id="conceito">
+        <div class="reading" style="max-width:1060px;">
+          <div class="materia-head">
+            <div class="materia-num">1</div>
+            <div class="materia-id">
+              <div class="org"><strong>O conceito</strong><span>Antes de qualquer tela, o desenho do sistema</span></div>
+            </div>
+            <h2>Três camadas: painel, agente e ferramentas</h2>
+          </div>
+        </div>
+        <div class="reading">
+          <p class="lead">Nada aqui é um prompt mágico — e nada aqui é um aplicativo externo. O Editor PapayaNews é a soma de três camadas que já existiam separadas e que, juntas, viram uma estação de edição dentro do Muse.</p>
+
+          <div class="camadas">
+            <div class="camada">
+              <div class="n">A</div>
+              <h3>Painel para organizar</h3>
+              <p>Um aplicativo dentro do Muse com o fluxo da edição: criar o projeto, escolher o estilo, preencher o briefing, acompanhar o andamento e pedir ajustes. É a camada que você enxerga e toca.</p>
+            </div>
+            <div class="camada">
+              <div class="n">B</div>
+              <h3>Agente para executar</h3>
+              <p>Quando você clica em criar, um agente assume o projeto e trabalha em segundo plano, etapa por etapa, sem travar a sua conversa. Ele lê o briefing, chama as ferramentas e atualiza o andamento no painel.</p>
+            </div>
+            <div class="camada">
+              <div class="n">C</div>
+              <h3>Ferramentas para renderizar</h3>
+              <p>O trabalho pesado é de ferramentas comuns, chamadas pelo agente: transcrição automática com o tempo de cada palavra, composição programática do vídeo e a legenda karaokê gerada a partir desses tempos.</p>
+            </div>
+          </div>
+
+          <div class="bloco">
+            <h3>Por que separar</h3>
+            <p>Porque cada camada falha de um jeito diferente — e você conserta só a que falhou. Painel confuso se redesenha; receita errada se ajusta; motor inadequado se troca. Quem tenta resolver tudo num prompt só não sabe onde quebrou quando quebra — e quebra.</p>
+          </div>
+
+          <div class="nota">
+            <div class="nota-head"><img src="/editor/assets/logo-mamao.png" alt="" /> Nota PapayaNews</div>
+            <div class="nota-body">
+              <p>Nossa leitura: a maioria das pessoas usa o Muse como uma caixa de texto — pergunta, resposta, fim. O salto está em tratá-lo como ambiente de trabalho: dar a ele um painel para organizar o processo, receitas para repetir o padrão e ferramentas para executar. Foi esse salto que transformou um chat num editor de vídeos.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================= 2 · PAINEL ================= -->
+      <article class="materia" id="painel">
+        <div class="reading" style="max-width:1060px;">
+          <div class="materia-head">
+            <div class="materia-num">2</div>
+            <div class="materia-id">
+              <div class="org"><strong>Passo 1</strong><span>A parte que você desenha uma vez e usa para sempre</span></div>
+            </div>
+            <h2>Desenhe o painel</h2>
+          </div>
+        </div>
+        <div class="reading">
+          <p class="lead">O painel do Editor PapayaNews tem três telas. Você não precisa copiar as nossas — precisa entender o que cada uma resolve.</p>
+
+          <div class="bloco">
+            <h3>As telas</h3>
+            <p><strong>Nova edição</strong> — um assistente em quatro etapas: 1. Estilo, 2. Identidade, 3. Briefing, 4. Revisar. No fim, um único botão: “Criar e começar edição”. <strong>Meus projetos</strong> — a lista de edições com título, estilo e status, para você saber o que está em produção e o que já foi entregue. <strong>Página do projeto</strong> — o andamento nas sete etapas do pipeline, o link do vídeo final quando ele fica pronto e a seção de ajustes por trecho.</p>
+          </div>
+
+          <div class="bloco">
+            <h3>O que cada campo decide</h3>
+            <ul class="lista">
+              <li><strong>Estilo</strong> — qual receita de edição será aplicada (passo 2).</li>
+              <li><strong>Paleta e formato de legenda</strong> — a identidade visual do vídeo.</li>
+              <li><strong>Assinatura (@)</strong> — o que aparece no rodapé de cada vídeo.</li>
+              <li><strong>Título e roteiro</strong> — o conteúdo: é o roteiro que será narrado e legendado.</li>
+              <li><strong>Quem narra</strong> — qual voz, ou quais vozes, leem o roteiro (passo 4).</li>
+              <li><strong>CTA</strong> — o cartão final: palavra de comentário, link na bio ou nenhum.</li>
+              <li><strong>Velocidade da fala</strong> — o ritmo do vídeo final; nós usamos 1,10×.</li>
+            </ul>
+          </div>
+
+          <div class="bloco">
+            <h3>A regra de ouro</h3>
+            <p>Tudo o que se repete vira campo; tudo o que muda a cada vídeo vira briefing. Se você digita a mesma coisa em todo projeto, ela está no lugar errado — devia ser um padrão do painel, não um texto que você reescreve.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================= 3 · ESTILOS ================= -->
+      <article class="materia" id="estilos">
+        <div class="reading" style="max-width:1060px;">
+          <div class="materia-head">
+            <div class="materia-num">3</div>
+            <div class="materia-id">
+              <div class="org"><strong>Passo 2</strong><span>Identidade não se improvisa a cada episódio</span></div>
+            </div>
+            <h2>Estilos são receitas, não inspirações</h2>
+          </div>
+        </div>
+        <div class="reading">
+          <p class="lead">Um estilo, aqui, é um conjunto fechado de parâmetros que o agente aplica sempre igual. O nosso editor trabalha com quatro:</p>
+          <ul class="chips">
+            <li><b>Mascotes apresentando</b> · cena + narração + karaokê</li>
+            <li><b>Motion 2D</b> · cartões gráficos animados</li>
+            <li><b>Mascotes + tela</b> · mascote ao lado da gravação</li>
+            <li><b>Legenda + elementos</b> · tela com sobreposições</li>
+          </ul>
+
+          <div class="bloco">
+            <h3>O que entra na receita</h3>
+            <p>Paleta de cores (a nossa é preto e creme com laranja #FF7300), formato de legenda — karaokê palavra a palavra, palavra-chave gigante ou caixa atrás do texto —, posição e estilo da assinatura, modelo do cartão final e velocidade padrão da fala. Definido uma vez, o agente não “interpreta” o estilo: ele o executa.</p>
+          </div>
+
+          <div class="nota">
+            <div class="nota-head"><img src="/editor/assets/logo-mamao.png" alt="" /> Nota PapayaNews</div>
+            <div class="nota-body">
+              <p>Nossa leitura: consistência é o que faz uma série ser reconhecida no feed em dois segundos. A criatividade mora no roteiro e no tema de cada episódio — não em reinventar a moldura toda semana. Receita fixa não limita o conteúdo; ela libera você para gastar energia onde o público percebe diferença.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================= 4 · PIPELINE ================= -->
+      <article class="materia" id="pipeline">
+        <div class="reading" style="max-width:1060px;">
+          <div class="materia-head">
+            <div class="materia-num">4</div>
+            <div class="materia-id">
+              <div class="org"><strong>Passo 3</strong><span>O trabalho acontece aqui — e você acompanha</span></div>
+            </div>
+            <h2>O pipeline em 7 etapas</h2>
+          </div>
+        </div>
+        <div class="reading">
+          <p class="lead">Criar o projeto é apertar um botão. A edição de verdade roda num pipeline de sete etapas, sempre na mesma ordem, e o painel mostra em qual delas o seu vídeo está.</p>
+
+          <ol class="pipeline">
+            <li><span class="pn">1</span><span class="pt"><strong>Recebido</strong><span>O projeto entra com o briefing completo: estilo, identidade, roteiro, CTA e velocidade.</span></span></li>
+            <li><span class="pn">2</span><span class="pt"><strong>Transcrição</strong><span>A narração é transcrita com o tempo exato de cada palavra. É daí que nasce a legenda karaokê.</span></span></li>
+            <li><span class="pn">3</span><span class="pt"><strong>Composição / motion</strong><span>Cenas, cartões e elementos gráficos são montados sobre a narração, seguindo a receita do estilo.</span></span></li>
+            <li><span class="pn">4</span><span class="pt"><strong>Prévia</strong><span>Você confere o vídeo antes do render final. É nesta etapa que se pega o erro barato.</span></span></li>
+            <li><span class="pn">5</span><span class="pt"><strong>Render</strong><span>O vídeo é gerado na resolução final — no nosso caso, 1080×1920, o formato dos Reels.</span></span></li>
+            <li><span class="pn">6</span><span class="pt"><strong>Mixagem de áudio</strong><span>A voz é tratada e nivelada para o vídeo soar igual em qualquer episódio.</span></span></li>
+            <li><span class="pn">7</span><span class="pt"><strong>Entrega</strong><span>O arquivo final fica registrado na página do projeto, pronto para baixar e publicar.</span></span></li>
+          </ol>
+
+          <div class="bloco">
+            <h3>Como pedir um ajuste</h3>
+            <p>Não gostou de um trecho? Você não recomeça o vídeo: marca o trecho — segundo de início, segundo de fim e o que precisa mudar (“troca a cor da legenda neste trecho”) — e o agente aplica o ajuste e re-renderiza. Ajuste bom é ajuste com endereço: trecho, problema e pedido. Foi assim, aliás, que este episódio nasceu duas vezes: a primeira versão tinha uma cena só; o ajuste pediu o walkthrough pelas fases — e a segunda versão é a que você assistiu.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================= 5 · VOZES ================= -->
+      <article class="materia" id="vozes">
+        <div class="reading" style="max-width:1060px;">
+          <div class="materia-head">
+            <div class="materia-num">5</div>
+            <div class="materia-id">
+              <div class="org"><strong>Passo 4</strong><span>Quem apresenta define a série</span></div>
+            </div>
+            <h2>Vozes e apresentadores: consistência</h2>
+          </div>
+        </div>
+        <div class="reading">
+          <p class="lead">Quem apresenta os nossos vídeos são os mascotes da PapayaNews: Pixel, o gato laranja de headset de realidade virtual — o cético —, e Bento, o shih tzu de coroa dourada — o entusiasmado. Cada um tem uma voz fixa, a mesma do nosso podcast, e os roteiros são escritos como diálogo entre os dois.</p>
+
+          <div class="bloco">
+            <h3>O princípio</h3>
+            <p>No seu caso, o apresentador pode ser você mesmo gravando, uma voz sintética que você escolher ou um personagem. A ferramenta muda; a regra, não: defina uma vez e repita. Voz que muda a cada vídeo quebra a identidade da série — e identidade é o que faz o público reconhecer o seu vídeo antes mesmo de ler a legenda.</p>
+          </div>
+
+          <div class="bloco">
+            <h3>E o roteiro?</h3>
+            <p>Continua sendo seu. O editor garante execução — transcrição, legenda, ritmo, padrão visual. Quem decide o que o vídeo diz, em que ordem e com que gancho é o roteiro. Voltamos a isso nos erros comuns, porque é o erro mais caro de todos.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================= 6 · FICHA REAL ================= -->
+      <article class="materia" id="ficha">
+        <div class="reading" style="max-width:1060px;">
+          <div class="materia-head">
+            <div class="materia-num">6</div>
+            <div class="materia-id">
+              <div class="org"><strong>Transparência</strong><span>Sem bastidor maquiado</span></div>
+            </div>
+            <h2>A ficha real do nosso Editor</h2>
+          </div>
+        </div>
+        <div class="reading">
+          <p class="lead">Guias de ferramenta costumam esconder o que roda por trás. Este faz o contrário: é exatamente isto que produz os nossos vídeos.</p>
+
+          <dl class="ficha">
+            <div><dt>Painel</dt><dd>Aplicativo dentro do Muse, em estilo revista — o mesmo padrão visual desta página —, com nova edição em 4 etapas, pipeline de 7 etapas e ajustes por trecho.</dd></div>
+            <div><dt>Transcrição</dt><dd>Whisper rodando localmente, com o tempo de cada palavra — é o que alimenta a legenda karaokê.</dd></div>
+            <div><dt>Composição</dt><dd>Programática: cenas com zoom lento, legenda karaokê com a palavra falada destacada em laranja, assinatura PapayaNews no rodapé e cartão final com o CTA do episódio.</dd></div>
+            <div><dt>Vozes</dt><dd>Duas vozes fixas de síntese de fala, uma para cada mascote — as mesmas vozes do podcast PapayaNews.</dd></div>
+            <div><dt>Primeiro episódio</dt><dd>“Muse na prática: construí um editor de vídeos dentro do Muse” — 72 segundos, um walkthrough pelas fases do painel, produzido inteiro por este fluxo.</dd></div>
+            <div><dt>Publicação</dt><dd>O vídeo sai do Editor pronto. Publicar no Instagram e no Threads é um passo separado — e o selo de conteúdo gerado por IA é aplicado no aplicativo, como manda a plataforma.</dd></div>
+          </dl>
+
+          <div class="brasil bloco" style="margin-top:30px;">
+            <h3>Limites honestos</h3>
+            <p>O modelo de transcrição que usamos é leve e erra palavras — principalmente nomes próprios. Por isso, no nosso fluxo, a legenda gerada é conferida contra o roteiro antes do render final. Automação boa não é a que dispensa revisão: é a que deixa a revisão barata.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================= 7 · ERROS ================= -->
+      <article class="materia" id="erros">
+        <div class="reading" style="max-width:1060px;">
+          <div class="materia-head">
+            <div class="materia-num">7</div>
+            <div class="materia-id">
+              <div class="org"><strong>Para fechar</strong><span>O que aprendemos errando primeiro</span></div>
+            </div>
+            <h2>Erros comuns — e o que isto não é</h2>
+          </div>
+        </div>
+        <div class="reading">
+          <ul class="lista">
+            <li><strong>Achar que é um prompt.</strong> Não é. Um prompt sozinho não guarda projeto, não acompanha etapa, não registra ajuste. O que funciona é o conjunto: painel, receitas e pipeline.</li>
+            <li><strong>Pular a prévia.</strong> A prévia existe porque erro em vídeo custa caro depois de publicado. Confira antes do render — e confira o arquivo final antes de postar.</li>
+            <li><strong>Terceirizar o roteiro.</strong> O editor não substitui o roteiro: é ele que decide se o vídeo é bom. O agente executa; o argumento é humano — ou, no mínimo, aprovado por um humano.</li>
+            <li><strong>Trocar a identidade a cada episódio.</strong> Paleta, legenda e voz são um contrato com o público. Mude o tema, não a moldura.</li>
+            <li><strong>Esperar um aplicativo.</strong> Não há nada para instalar nem assinar: o editor mora dentro do Muse, como um painel que você pede para construir — e vai ajustando com o uso.</li>
+          </ul>
+
+          <p class="pullquote">Painel para organizar, agente para executar, ferramenta para renderizar.</p>
+
+          <div class="nota">
+            <div class="nota-head"><img src="/editor/assets/logo-mamao.png" alt="" /> Nota PapayaNews</div>
+            <div class="nota-body">
+              <p>Nossa leitura: a ferramenta é o de menos. O que este guia realmente ensina é um jeito de trabalhar com IA — transformar um processo repetitivo num sistema, com entrada definida, etapas visíveis e revisão no lugar certo. Editor de vídeos é só o exemplo desta semana; o próximo processo pode ser o seu.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================= FECHAMENTO ================= -->
+      <section class="fechamento">
+        <div class="reading">
+          <h2>Agora é <em>a sua vez</em></h2>
+          <p>Comece pelo painel mais simples que resolve: uma tela de nova edição, a lista de projetos e o pipeline completo com uma receita só. Depois itere pedindo ajustes — foi assim que este episódio ganhou a segunda versão, e é assim que o nosso editor melhora a cada semana de uso.</p>
+          <p class="pergunta">Qual processo repetitivo do seu trabalho viraria um painel desses? Conta para a gente — os melhores viram tema dos próximos episódios de Muse na prática.</p>
+        </div>
+
+        <figure class="fechamento-photo">
+          <img src="/editor/assets/mascotes.jpg" alt="Pixel, o gato laranja de headset de realidade virtual, e Bento, o shih tzu de coroa dourada — os mascotes da PapayaNews" />
+        </figure>
+
+        <div class="assinatura">
+          <a class="brand" href="https://thepapayanews.com" target="_blank" rel="noopener">
+            <img src="/editor/assets/logo-mamao.png" alt="Fruta oficial da PapayaNews" />
+            <span class="wordmark">Papaya<span class="news">News</span></span>
+          </a>
+          <p><strong>Igor Castroviejo</strong> · PapayaNews · The Collective AI · São Paulo</p>
+          <a class="cta" href="https://thepapayanews.substack.com/subscribe" target="_blank" rel="noopener">Assinar a PapayaNews <span>→</span></a>
+        </div>
+
+        <div class="share-row">
+          <a href="https://wa.me/?text=Como%20montar%20seu%20editor%20de%20v%C3%ADdeos%20dentro%20do%20Muse%20%E2%80%94%20a%20documenta%C3%A7%C3%A3o%20completa%20da%20PapayaNews%3A%20https%3A%2F%2Fthepapayanews.com%2Feditor" target="_blank" rel="noopener">Compartilhar no WhatsApp</a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fthepapayanews.com%2Feditor" target="_blank" rel="noopener">Compartilhar no LinkedIn</a>
+          <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthepapayanews.com%2Feditor&amp;text=Como%20montar%20seu%20editor%20de%20v%C3%ADdeos%20dentro%20do%20Muse%20%E2%80%94%20documenta%C3%A7%C3%A3o%20da%20PapayaNews" target="_blank" rel="noopener">Compartilhar no X</a>
+        </div>
+
+        <div class="funil-final">
+          <p><strong>Leitura aberta, para sempre:</strong> esta documentação fica neste site, sem cadastro. Para receber os próximos episódios e guias de Muse na prática no e-mail, assine grátis — e entre para a comunidade no WhatsApp.</p>
+          <div class="btns">
+            <a class="btn-solid" href="https://thepapayanews.substack.com/subscribe" target="_blank" rel="noopener">Assinar grátis</a>
+            <a class="btn-ghost2" href="https://chat.whatsapp.com/JZvYGiKcFuJGQWofQ2LKdB" target="_blank" rel="noopener">Comunidade no WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="colofao">
+          <span>Muse na prática · Documentação do episódio — Editor PapayaNews</span>
+          <span>Publicado em 17 de dezembro de 2026</span>
+        </div>
+      </section>
+
+    </main>
+    <footer class="pn-footer"><div class="pn-in">
+      <div><span class="flogo"><img src="/logo-mamao.png" alt="Mamão, símbolo da PapayaNews" /><span class="wm">Papaya<em>News</em></span></span></div>
+      <div class="channels">
+        <a href="https://thepapayanews.com">Site</a> ·
+        <a href="https://thepapayanews.substack.com" target="_blank" rel="noopener">Substack</a> ·
+        <a href="https://www.instagram.com/papayanews2025" target="_blank" rel="noopener">Instagram</a> ·
+        <a href="https://www.threads.com/@papayanews2025" target="_blank" rel="noopener">Threads</a> ·
+        <a href="https://www.linkedin.com/company/papaya-news-ai/" target="_blank" rel="noopener">LinkedIn</a> ·
+        <a href="https://open.spotify.com/show/0HSRUOzS1BqeVwc2KEwnZQ" target="_blank" rel="noopener">Spotify</a> ·
+        <a href="https://chat.whatsapp.com/JZvYGiKcFuJGQWofQ2LKdB" target="_blank" rel="noopener">Comunidade no WhatsApp</a>
+      </div>
+      <div><strong>Igor Castroviejo</strong> · PapayaNews · The Collective AI · São Paulo</div>
+    </div></footer>
+  </body>
+</html>

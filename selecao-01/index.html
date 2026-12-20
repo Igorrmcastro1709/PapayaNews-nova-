@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/png" href="/logo-mamao.png" />
+    <title>Seleção PapayaNews · Edição 01 — Hugging Face + GitHub</title>
+    <meta name="description" content="Cinco projetos abertos verificados: Chronos-2 (Amazon), Inkling-2-Mini (Thinking Machines), Hindsight, LangBot e Weave Router — o que são, um caso de uso no Brasil e o ponto fraco de cada um." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://thepapayanews.com/selecao-01" />
+    <meta property="og:title" content="Seleção PapayaNews · Edição 01 — Hugging Face + GitHub" />
+    <meta property="og:description" content="Cinco projetos abertos verificados, com caso de uso no Brasil e ponto fraco de cada um. Leitura aberta, para sempre." />
+    <meta property="og:image" content="https://thepapayanews.com/selecao-01/assets/capa-selecao.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Archivo:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root {
+        --paper: #fffdf9;
+        --ink: #16130f;
+        --muted: #5c564d;
+        --line: #e3ded6;
+        --orange: #ff7300;
+        --orange-ink: #d95f00;
+        --panel: #fff4ea;
+        --panel-line: #ffd9b8;
+        --nota-head: #16130f;
+        --nota-head-text: #ffffff;
+        --chip-bg: #f4f1ec;
+        --toc-bg: #faf8f5;
+        --shadow: 0 1px 2px rgba(22,19,15,.06), 0 10px 30px rgba(22,19,15,.07);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #131110;
+          --ink: #f3efe9;
+          --muted: #a89f93;
+          --line: #322d28;
+          --orange: #ff7300;
+          --orange-ink: #ff8c2e;
+          --panel: #2a1c0e;
+          --panel-line: #5a3a17;
+          --nota-head: #ff7300;
+          --nota-head-text: #16130f;
+          --chip-bg: #221e1a;
+          --toc-bg: #1a1714;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.35);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+        font-size: 1.075rem;
+        line-height: 1.68;
+        -webkit-font-smoothing: antialiased;
+      }
+      img { max-width: 100%; display: block; }
+      a { color: var(--orange-ink); }
+      .sans { font-family: "Archivo", system-ui, sans-serif; }
+
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+      .reading { max-width: 720px; margin: 0 auto; }
+
+      /* ---------- Masthead ---------- */
+      .masthead { border-bottom: 3px double var(--ink); padding: 22px 0 14px; }
+      .masthead-top {
+        display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      }
+      .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); min-height: 44px; }
+      .brand img { width: 30px; height: 50px; object-fit: contain; }
+      .wordmark {
+        font-family: "Archivo", system-ui, sans-serif; font-weight: 800;
+        font-size: clamp(2rem, 6vw, 3rem); letter-spacing: -0.03em; line-height: 1;
+      }
+      .wordmark .news { color: var(--orange); }
+      .masthead-meta {
+        font-family: "Archivo", system-ui, sans-serif; font-size: .78rem; font-weight: 600;
+        color: var(--muted); text-align: right; line-height: 1.5;
+      }
+      .masthead-meta strong { color: var(--ink); }
+      .masthead-rule {
+        margin-top: 14px; border-top: 1px solid var(--line); padding-top: 8px;
+        display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+        font-family: "Archivo", system-ui, sans-serif; font-size: .74rem; font-weight: 600;
+        letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+      }
+
+      /* ---------- Cover ---------- */
+      .cover { padding: 40px 0 8px; text-align: center; }
+      .cover .series {
+        font-family: "Archivo", system-ui, sans-serif; font-weight: 700; font-size: .82rem;
+        letter-spacing: .22em; text-transform: uppercase; color: var(--orange-ink);
+      }
+      .cover h1 {
+        font-family: "Playfair Display", Georgia, serif; font-weight: 900;
+        font-size: clamp(2.7rem, 8.5vw, 5.2rem); line-height: 1.02; letter-spacing: -0.01em;
+        margin: 14px 0 6px;
+      }
+      .cover h1 em { font-style: italic; color: var(--orange); }
+      .cover .deck {
+        font-size: clamp(1.15rem, 2.6vw, 1.45rem); line-height: 1.45; color: var(--muted);
+        max-width: 640px; margin: 10px auto 0; font-style: italic;
+      }
+      .cover-photo {
+        margin: 34px auto 0; max-width: 1060px;
+        border: 1px solid var(--line); box-shadow: var(--shadow);
+      }
+      .cover-photo img { width: 100%; aspect-ratio: 1240 / 560; object-fit: cover; object-position: 50% 50%; }
+      .badge-marca{display:inline-flex;align-items:center;justify-content:center;background:#FF9900;color:#111;font-family:"Archivo",system-ui,sans-serif;font-weight:900;line-height:1;flex:none;border:1px solid var(--line);}
+      .toc .badge-marca{width:40px;height:40px;border-radius:9px;font-size:22px;}
+      .materia-id .badge-marca{width:52px;height:52px;border-radius:12px;font-size:30px;}
+      .cover-photo figcaption {
+        font-family: "Archivo", system-ui, sans-serif; font-size: .74rem; color: var(--muted);
+        text-align: left; padding: 8px 12px; border-top: 1px solid var(--line); background: var(--toc-bg);
+      }
+      .cover-intro { text-align: left; margin-top: 36px; }
+      .cover-intro p { margin: 0 0 1em; font-size: 1.14rem; }
+      .dropcap::first-letter {
+        font-family: "Playfair Display", Georgia, serif; font-weight: 900; color: var(--orange);
+        float: left; font-size: 3.6em; line-height: .82; padding: 6px 12px 0 0;
+      }
+      .curadoria {
+        font-family: "Archivo", system-ui, sans-serif; font-size: .82rem; font-weight: 600; color: var(--muted);
+        border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+        padding: 10px 0; margin-top: 22px; text-align: center;
+      }
+
+      /* ---------- Sumário ---------- */
+      .toc { margin: 40px 0 8px; background: var(--toc-bg); border: 1px solid var(--line); padding: 22px 22px 10px; }
+      .toc h2 {
+        font-family: "Archivo", system-ui, sans-serif; font-size: .8rem; font-weight: 800;
+        letter-spacing: .2em; text-transform: uppercase; margin: 0 0 8px; color: var(--ink);
+      }
+      .toc a {
+        display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--ink);
+        padding: 12px 6px; min-height: 52px; border-top: 1px solid var(--line);
+      }
+      .toc a:first-of-type { border-top: none; }
+      .toc .n {
+        font-family: "Playfair Display", Georgia, serif; font-weight: 900; font-size: 1.5rem;
+        color: var(--orange); width: 2ch; flex: none; text-align: center;
+      }
+      .toc img { width: 40px; height: 40px; border-radius: 9px; border: 1px solid var(--line); object-fit: cover; flex: none; background: #fff; }
+      .toc .t { font-family: "Archivo", system-ui, sans-serif; font-weight: 700; font-size: .98rem; line-height: 1.3; }
+      .toc .t small { display: block; font-weight: 500; color: var(--muted); font-size: .82rem; margin-top: 2px; }
+      .toc .arrow { margin-left: auto; color: var(--orange); font-weight: 800; flex: none; }
+
+      /* ---------- Matérias ---------- */
+      article.materia { padding: 56px 0 8px; border-top: 3px double var(--line); margin-top: 48px; }
+      .materia-head { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; align-items: start; }
+      .materia-num {
+        font-family: "Playfair Display", Georgia, serif; font-weight: 900;
+        font-size: clamp(4.2rem, 13vw, 7.5rem); line-height: .85; color: var(--orange);
+        grid-row: span 2;
+      }
+      .materia-id { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+      .materia-id img {
+        width: 64px; height: 64px; border-radius: 14px; border: 1px solid var(--line);
+        object-fit: cover; background: #fff; box-shadow: var(--shadow);
+      }
+      .materia-id .org { font-family: "Archivo", system-ui, sans-serif; }
+      .materia-id .org strong { display: block; font-size: 1.02rem; font-weight: 800; line-height: 1.25; }
+      .materia-id .org span { font-size: .8rem; font-weight: 600; color: var(--muted); }
+      .materia h2 {
+        font-family: "Playfair Display", Georgia, serif; font-weight: 800;
+        font-size: clamp(1.75rem, 4.6vw, 2.7rem); line-height: 1.14; margin: 10px 0 0; grid-column: 2;
+      }
+      @media (max-width: 560px) {
+        .materia-head { grid-template-columns: 1fr; }
+        .materia-num { font-size: 3.6rem; grid-row: auto; }
+        .materia h2 { grid-column: 1; }
+      }
+
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 4px; padding: 0; list-style: none; }
+      .chips li {
+        font-family: "Archivo", system-ui, sans-serif; font-size: .78rem; font-weight: 700;
+        background: var(--chip-bg); border: 1px solid var(--line); border-radius: 999px;
+        padding: 6px 12px; line-height: 1.35;
+      }
+      .chips li b { color: var(--orange-ink); font-weight: 800; }
+
+      .bloco { margin-top: 26px; }
+      .bloco h3 {
+        font-family: "Archivo", system-ui, sans-serif; font-size: .8rem; font-weight: 800;
+        letter-spacing: .18em; text-transform: uppercase; color: var(--orange-ink); margin: 0 0 8px;
+      }
+      .bloco p { margin: 0 0 1em; }
+      .bloco p:last-child { margin-bottom: 0; }
+      .lead { font-size: 1.16rem; }
+
+      .pullquote {
+        font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 600;
+        font-size: clamp(1.4rem, 3.6vw, 1.9rem); line-height: 1.3; text-align: center;
+        margin: 38px auto; max-width: 600px; color: var(--ink);
+      }
+      .pullquote::before { content: "“"; display: block; color: var(--orange); font-size: 2.2em; line-height: .5; margin-bottom: 14px; font-style: normal; }
+
+      .brasil {
+        background: var(--panel); border: 1px solid var(--panel-line); border-radius: 14px;
+        padding: 22px 24px; margin-top: 30px;
+      }
+      .brasil h3 { color: var(--orange-ink); }
+      .brasil p { margin: 0; }
+
+      .nota { border: 2px solid var(--ink); border-radius: 4px; margin-top: 30px; overflow: hidden; }
+      .nota-head {
+        background: var(--nota-head); color: var(--nota-head-text);
+        font-family: "Archivo", system-ui, sans-serif; font-weight: 800; font-size: .82rem;
+        letter-spacing: .16em; text-transform: uppercase; padding: 10px 20px;
+        display: flex; align-items: center; gap: 10px;
+      }
+      .nota-head img { width: 15px; height: 25px; object-fit: contain; }
+      .nota-body { padding: 18px 22px 20px; }
+      .nota-body p { margin: 0; }
+
+      .fonte {
+        font-family: "Archivo", system-ui, sans-serif; font-size: .78rem; color: var(--muted);
+        margin-top: 22px; line-height: 1.55;
+      }
+      .fonte strong { color: var(--ink); }
+
+      .btn-projeto {
+        display: inline-flex; align-items: center; gap: 10px; margin-top: 16px;
+        background: var(--ink); color: var(--paper); text-decoration: none;
+        font-family: "Archivo", system-ui, sans-serif; font-weight: 700; font-size: .95rem;
+        padding: 12px 22px; border-radius: 999px; min-height: 48px;
+      }
+      .btn-projeto .arr { color: var(--orange); font-weight: 800; }
+
+      /* ---------- Fechamento ---------- */
+      .fechamento { border-top: 3px double var(--ink); margin-top: 64px; padding: 48px 0 10px; }
+      .fechamento h2 {
+        font-family: "Playfair Display", Georgia, serif; font-weight: 900;
+        font-size: clamp(2rem, 5.5vw, 3.2rem); line-height: 1.1; margin: 0 0 20px; text-align: center;
+      }
+      .fechamento h2 em { color: var(--orange); font-style: italic; }
+      .fechamento p { font-size: 1.13rem; }
+      .pergunta {
+        font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 600;
+        font-size: clamp(1.3rem, 3.4vw, 1.7rem); line-height: 1.35; text-align: center;
+        max-width: 620px; margin: 36px auto;
+      }
+      .fechamento-photo { margin: 8px auto 0; max-width: 720px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+      .fechamento-photo img { width: 100%; aspect-ratio: 1240 / 560; object-fit: cover; object-position: 50% 50%; }
+      .assinatura { text-align: center; margin-top: 40px; }
+      .assinatura .brand { justify-content: center; }
+      .assinatura .wordmark { font-size: 1.7rem; }
+      .assinatura .brand img { width: 22px; height: 37px; }
+      .assinatura p {
+        font-family: "Archivo", system-ui, sans-serif; font-size: .88rem; font-weight: 600;
+        color: var(--muted); margin: 12px 0 0; line-height: 1.6;
+      }
+      .assinatura p strong { color: var(--ink); }
+      .cta {
+        display: inline-flex; align-items: center; gap: 10px; margin-top: 22px;
+        background: var(--orange); color: #16130f; text-decoration: none;
+        font-family: "Archivo", system-ui, sans-serif; font-weight: 800; font-size: 1rem;
+        padding: 14px 28px; border-radius: 999px; min-height: 52px;
+      }
+      .colofao {
+        border-top: 1px solid var(--line); margin-top: 44px; padding: 16px 0 30px;
+        font-family: "Archivo", system-ui, sans-serif; font-size: .76rem; color: var(--muted);
+        display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      /* ---------- Funil PapayaNews ---------- */
+      .funil{max-width:720px;margin:34px auto;background:var(--panel);border:1px solid var(--panel-line);border-radius:16px;padding:22px 24px;text-align:left;}
+      .funil h3{font-size:20px;margin:0 0 6px;}
+      .funil p{color:var(--muted);font-size:15px;margin:0 0 12px;}
+      .funil .embedbox{background:#fff;border-radius:12px;padding:6px;}
+      .funil .embedbox iframe{width:100%;height:150px;border:0;border-radius:8px;display:block;}
+      .share-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:28px auto 4px;max-width:720px;}
+      .share-row a{border:1.5px solid var(--ink);color:var(--ink);border-radius:999px;padding:9px 18px;font-weight:700;text-decoration:none;font-size:14.5px;}
+      .share-row a:hover{background:var(--orange);border-color:var(--orange);color:#fff;}
+      .funil-final{max-width:720px;margin:26px auto 0;text-align:center;}
+      .funil-final p{font-size:16px;}
+      .funil-final .btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px;}
+      .funil-final a.btn-solid{background:var(--orange);border:2px solid var(--orange);color:#fff;border-radius:999px;padding:11px 22px;font-weight:700;text-decoration:none;font-size:15px;}
+      .funil-final a.btn-ghost2{background:transparent;border:2px solid var(--ink);color:var(--ink);border-radius:999px;padding:11px 22px;font-weight:700;text-decoration:none;font-size:15px;}
+      /* ---------- Barra e rodapé padrão PapayaNews ---------- */
+      .pn-topbar{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--line);}
+      .pn-topbar .pn-in{max-width:1060px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+      .pn-topbar .pn-logo{font-family:"Archivo",system-ui,sans-serif;font-weight:900;font-size:21px;letter-spacing:-.5px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;color:var(--ink);}
+      .pn-topbar .pn-logo span{color:var(--orange);}
+      .pn-topbar .pn-logo img{height:30px;width:auto;display:block;}
+      .pn-topbar nav{display:flex;gap:20px;font-family:"Archivo",system-ui,sans-serif;font-size:14.5px;font-weight:600;}
+      .pn-topbar nav a{text-decoration:none;color:var(--ink);}
+      .pn-topbar nav a:hover{color:var(--orange);}
+      .pn-topbar .pn-btn{display:inline-block;background:var(--orange);color:#fff;font-family:"Archivo",system-ui,sans-serif;font-weight:700;text-decoration:none;padding:8px 16px;border-radius:999px;font-size:14px;border:2px solid var(--orange);white-space:nowrap;}
+      @media (max-width:820px){
+        .pn-topbar .pn-in{padding:8px 20px 2px;gap:8px;}
+        .pn-topbar nav{order:3;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;gap:14px;font-size:13.5px;padding:2px 2px 8px;white-space:nowrap;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 93%,transparent);mask-image:linear-gradient(to right,#000 93%,transparent);}
+        .pn-topbar nav::-webkit-scrollbar{display:none;}
+      }
+      .pn-footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 38px;font-family:"Archivo",system-ui,sans-serif;font-size:14px;color:var(--muted);}
+      .pn-footer .pn-in{max-width:1060px;margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start;}
+      .pn-footer .flogo{font-weight:900;color:var(--ink);font-size:16px;display:inline-flex;align-items:center;gap:7px;}
+      .pn-footer .flogo em{font-style:normal;color:var(--orange);}
+      .pn-footer .flogo img{height:20px;width:auto;}
+      .pn-footer .channels{line-height:1.9;}
+      .pn-footer .channels a{color:var(--orange);font-weight:700;text-decoration:none;}
+
+    </style>
+  </head>
+  <body>
+    <div class="pn-topbar"><div class="pn-in">
+      <a class="pn-logo" href="/"><img src="/logo-mamao.png" alt="Mamão, símbolo da PapayaNews" /><span class="wm">Papaya<span>News</span></span></a>
+      <nav>
+        <a href="/#frentes">Frentes</a>
+        <a href="/#comecar">Edições</a>
+        <a href="/selecao">Seleção</a>
+        <a href="/#podcast">Podcast</a>
+        <a href="/#lojinha">Lojinha</a>
+        <a href="/#sobre">Sobre</a>
+      </nav>
+      <a class="pn-btn" href="https://thepapayanews.substack.com/subscribe" target="_blank" rel="noopener">Assinar grátis</a>
+    </div></div>
+
+    <!-- ================= MASTHEAD ================= -->
+    <header class="masthead">
+      <div class="wrap">
+        <div class="masthead-top">
+          <a class="brand" href="https://thepapayanews.com" target="_blank" rel="noopener">
+            <img src="/selecao-01/assets/logo-mamao.png" alt="Fruta oficial da PapayaNews: mamão laranja com sementes e folhinha verde" />
+            <span class="wordmark">Papaya<span class="news">News</span></span>
+          </a>
+          <div class="masthead-meta">
+            <strong>Edição 01</strong> · 15 de dezembro de 2026<br />
+            Curadoria PapayaNews · Fontes e datas verificadas em 12 de dezembro de 2026
+          </div>
+        </div>
+        <div class="masthead-rule">
+          <span>Seleção PapayaNews</span>
+          <span>Hugging Face + GitHub</span>
+          <span>Edição 01</span>
+          <span>Fontes verificadas em 12 de dezembro de 2026</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= CAPA ================= -->
+    <section class="cover">
+      <div class="wrap">
+        <p class="series">Edição 01</p>
+        <h1>Seleção PapayaNews<br /><em>Hugging Face + GitHub</em></h1>
+        <p class="deck">Cinco projetos abertos verificados, com contexto, explicação e um caso de uso testável no Brasil.</p>
+
+        <figure class="cover-photo" style="margin-left:0;margin-right:0;">
+          <img src="/selecao-01/assets/capa-selecao.jpg" alt="Pixel, o gato laranja de headset, lendo um jornal, e Bento, o shih tzu de coroa dourada, com uma lupa sobre uma pilha de papéis — os mascotes da PapayaNews na redação" />
+        </figure>
+
+        <div class="reading cover-intro">
+          <p class="dropcap">Nesta edição: previsão de demanda sem treinar modelo, um assistente multimodal para rodar dentro de casa, memória que aprende para agentes, agentes dentro dos apps de conversa e um roteador para cortar a fatura dos agentes de código.</p>
+          <p class="curadoria">Curadoria PapayaNews · Fontes e datas verificadas em 12 de dezembro de 2026</p>
+        </div>
+
+        <nav class="toc reading" style="max-width:720px;text-align:left;" aria-label="Nesta edição">
+          <h2>Nesta edição</h2>
+          <a href="#chronos-2">
+            <span class="n">1</span>
+            <span class="badge-marca" role="img" aria-label="Amazon">a</span>
+            <span class="t">Chronos-2<small>Amazon · Previsão de séries temporais sem treinar modelo</small></span>
+            <span class="arrow">→</span>
+          </a>
+          <a href="#inkling-2-mini">
+            <span class="n">2</span>
+            <img src="/selecao-01/assets/thinkingmachines.png" alt="Logo da Thinking Machines Lab" />
+            <span class="t">Inkling-2-Mini<small>Thinking Machines Lab · Multimodal aberto para rodar em infraestrutura própria</small></span>
+            <span class="arrow">→</span>
+          </a>
+          <a href="#hindsight">
+            <span class="n">3</span>
+            <img src="/selecao-01/assets/hindsight.png" alt="Logo da Hindsight AI" />
+            <span class="t">Hindsight<small>Hindsight AI · Memória que aprende para agentes</small></span>
+            <span class="arrow">→</span>
+          </a>
+          <a href="#langbot">
+            <span class="n">4</span>
+            <img src="/selecao-01/assets/langbot.png" alt="Logo do LangBot" />
+            <span class="t">LangBot<small>Agentes dentro dos apps de conversa</small></span>
+            <span class="arrow">→</span>
+          </a>
+          <a href="#weave-router">
+            <span class="n">5</span>
+            <img src="/selecao-01/assets/weave.png" alt="Logo da Weave" />
+            <span class="t">Weave Router<small>Weave · Um porteiro para cortar a fatura dos agentes de código</small></span>
+            <span class="arrow">→</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <main class="wrap">
+
+      <div class="funil">
+        <h3>Receba a próxima seleção no seu e-mail — grátis</h3>
+        <p>Toda terça, cinco projetos abertos verificados, com caso de uso no Brasil e o ponto fraco de cada um. Sem hype, sem spam.</p>
+        <div class="embedbox"><iframe src="https://thepapayanews.substack.com/embed" title="Assinar a PapayaNews" loading="lazy"></iframe></div>
+      </div>
+
+      <!-- ================= 1 · CHRONOS-2 ================= -->
+      <article class="materia" id="chronos-2">
+        <div class="reading" style="max-width:1060px;">
+          <div class="materia-head">
+            <div class="materia-num">1</div>
+            <div class="materia-id">
+              <span class="badge-marca" role="img" aria-label="Amazon">a</span>
+              <div class="org"><strong>Amazon</strong><span>Publicado no Hugging Face</span></div>
+            </div>
+            <h2>Chronos-2 — previsão de séries temporais sem treinar modelo</h2>
+          </div>
+        </div>
+        <div class="reading">
+          <ul class="chips">
+            <li>Licença <b>Apache-2.0</b></li>
+            <li><b>Gratuito</b></li>
+            <li><b>120 milhões</b> de parâmetros</li>
+            <li><b>8,03 milhões</b> de downloads no último mês</li>
+            <li>Roda em <b>CPU e GPU</b></li>
+            <li>Paper: <b>arXiv 2510.15821</b></li>
+          </ul>
+
+          <div class="bloco">
+            <h3>O que é</h3>
+            <p class="lead">Modelo de fundação da Amazon para previsão de séries temporais, publicado no Hugging Face. Tem 120 milhões de parâmetros e faz previsão zero-shot — você entrega o histórico e ele projeta o futuro, sem treinar nada. Licença Apache-2.0, gratuito. Roda em CPU e GPU.</p>
+          </div>
+
+          <div class="bloco">
+            <h3>Contexto</h3>
+            <p>Previsão de demanda, de consumo de energia ou de fluxo de caixa costuma exigir um projeto de ciência de dados por série. A aposta dos modelos de fundação é tratar série temporal como “língua”: um único modelo pré-treinado serve para séries que ele nunca viu. O Chronos-2 foi baixado 8,03 milhões de vezes no último mês, segundo a listagem do Hugging Face — é hoje a referência aberta mais adotada nessa categoria. O paper técnico é o arXiv 2510.15821.</p>
+          </div>
+
+          <div class="bloco">
+            <h3>Como funciona</h3>
+            <p>Ele aceita três tipos de problema — univariado (uma série só), multivariado (várias séries relacionadas) e com covariáveis (variáveis externas que ajudam a explicar a série, como preço, promoção ou feriado). Na prática: uma planilha ou DataFrame com o histórico entra, uma projeção com intervalos sai.</p>
+          </div>
+
+          <div class="brasil bloco" style="margin-top:30px;">
+            <h3>Caso de uso no Brasil</h3>
+            <p>Uma distribuidora ou rede de varejo prevendo a demanda por loja na virada do ano. O teste é barato: pegue 12 meses de vendas por loja, rode o modelo e compare a projeção com o que sua planilha atual acertou no mesmo período do ano passado.</p>
+          </div>
+
+          <p class="pullquote">A sazonalidade brasileira é traiçoeira — Carnaval, 13º salário, Dia das Mães.</p>
+
+          <div class="nota">
+            <div class="nota-head"><img src="/selecao-01/assets/logo-mamao.png" alt="" /> Nota PapayaNews</div>
+            <div class="nota-body">
+              <p>É o item mais “executivo” da edição — resolve um problema de gestor, não de laboratório. O ponto fraco: zero-shot não dispensa validação com os seus dados. A sazonalidade brasileira é traiçoeira — Carnaval, 13º salário, Dia das Mães — e precisa ser testada como covariável antes de qualquer decisão de compra ou estoque baseada na projeção.</p>
+            </div>
+          </div>
+
+          <p class="fonte"><strong>Fonte:</strong> página do modelo no Hugging Face · atualizada em 5 jun 2026 · verificado em 12 dez 2026.</p>
+          <a class="btn-projeto" href="https://huggingface.co/amazon/chronos-2" target="_blank" rel="noopener">Ver o Chronos-2 no Hugging Face <span class="arr">→</span></a>
+        </div>
+      </article>
+
+      <!-- ================= 2 · INKLING-2-MINI ================= -->
+      <article class="materia" id="inkling-2-mini">
+        <div class="reading" style="max-width:1060px;">
+          <div class="materia-head">
+            <div class="materia-num">2</div>
+            <div class="materia-id">
+              <img src="/selecao-01/assets/thinkingmachines.png" alt="Logo da Thinking Machines Lab" />
+              <div class="org"><strong>Thinking Machines Lab</strong><span>Publicado no Hugging Face em 20 nov 2026</span></div>
+            </div>
+            <h2>Inkling-2-Mini — multimodal aberto para rodar em infraestrutura própria</h2>
+          </div>
+        </div>
+        <div class="reading">
+          <ul class="chips">
+            <li>Licença <b>Apache-2.0</b></li>
+            <li><b>Gratuito</b></li>
+            <li>MoE <b>26,4B</b> de parâmetros · <b>~5,4B</b> efetivos por token</li>
+            <li>Contexto de <b>1 milhão</b> de tokens</li>
+            <li>Checkpoint de <b>~20 GB</b></li>
+            <li><b>350.195</b> downloads · <b>4.030</b> likes</li>
+            <li>GPU <b>32 GB+</b> ou Apple Silicon <b>32 GB+</b></li>
+          </ul>
+
+          <div class="bloco">
+            <h3>O que é</h3>
+            <p class="lead">Modelo multimodal da Thinking Machines Lab, publicado no Hugging Face em 20 de novembro de 2026. Texto e imagem entram, texto sai. Arquitetura MoE com 26,4 bilhões de parâmetros no total e cerca de 5,4 bilhões efetivos por token, contexto de 1 milhão de tokens e checkpoint de ~20 GB. Licença Apache-2.0, gratuita — somada à política de uso aceitável da empresa, que vale a leitura. Roda em GPU com 32 GB ou mais, ou em Apple Silicon com 32 GB ou mais de memória.</p>
+          </div>
+
+          <div class="bloco">
+            <h3>Contexto</h3>
+            <p>A Thinking Machines é o laboratório que mais chama atenção entre os novos nomes de IA, e este é o primeiro modelo aberto da casa pensado para desenvolvedores: sistemas com agentes e uso de ferramentas, assistentes de código e RAG. Em menos de um mês, virou um dos modelos mais curtidos do Hugging Face.</p>
+          </div>
+
+          <div class="bloco">
+            <h3>Como funciona</h3>
+            <p>“MoE” significa que, para cada token, o modelo ativa só uma fração dos seus especialistas — por isso o custo de rodar é o de um modelo de ~5 bilhões, não o de um de 26. A parte visual lê imagens no mesmo fluxo do texto: contrato escaneado, foto de campo e pergunta entram na mesma conversa. O contexto de 1 milhão de tokens permite despejar processos inteiros sem fatiar o documento.</p>
+          </div>
+
+          <div class="brasil bloco" style="margin-top:30px;">
+            <h3>Caso de uso no Brasil</h3>
+            <p>Um assistente interno que lê contratos, notas fiscais e fotos de vistoria rodando em infraestrutura própria da empresa. O ganho aqui não é só custo: é governança. Dado sensível não sai para uma API externa — argumento que pesa em jurídico, saúde e serviços financeiros.</p>
+          </div>
+
+          <p class="pullquote">Dado sensível não sai para uma API externa.</p>
+
+          <div class="nota">
+            <div class="nota-head"><img src="/selecao-01/assets/logo-mamao.png" alt="" /> Nota PapayaNews</div>
+            <div class="nota-body">
+              <p>Tecnicamente, é o item mais interessante da semana. O ponto fraco é a idade: menos de um mês de vida, ecossistema jovem e pouca ferramenta pronta em volta. E o português é descrito como “multilíngue geral”, sem benchmark público em pt-BR. Quem for testar, teste com os seus documentos reais em português antes de prometer qualquer coisa internamente.</p>
+            </div>
+          </div>
+
+          <p class="fonte"><strong>Fonte:</strong> página do modelo no Hugging Face e digest de tendências de 7 dez 2026 (4.030 likes · 350.195 downloads) · verificado em 12 dez 2026.</p>
+          <a class="btn-projeto" href="https://huggingface.co/thinkingmachines/Inkling-2-Mini" target="_blank" rel="noopener">Ver o Inkling-2-Mini no Hugging Face <span class="arr">→</span></a>
+        </div>
+      </article>
+
+      <!-- ================= 3 · HINDSIGHT ================= -->
+      <div class="funil">
+        <h3>Está valendo a leitura? A próxima seleção chega na terça</h3>
+        <p>Assine grátis e receba cada edição no seu e-mail — a leitura no site continua aberta para sempre.</p>
+        <div class="embedbox"><iframe src="https://thepapayanews.substack.com/embed" title="Assinar a PapayaNews" loading="lazy"></iframe></div>
+      </div>
+
+      <article class="materia" id="hindsight">
+        <div class="reading" style="max-width:1060px;">
+          <div class="materia-head">
+            <div class="materia-num">3</div>
+            <div class="materia-id">
+              <img src="/selecao-01/assets/hindsight.png" alt="Logo da Hindsight AI" />
+              <div class="org"><strong>Hindsight AI</strong><span>Publicado no GitHub</span></div>
+            </div>
+            <h2>Hindsight — memória que aprende para agentes</h2>
+          </div>
+        </div>
+        <div class="reading">
+          <ul class="chips">
+            <li>Licença <b>MIT</b></li>
+            <li><b>Gratuito</b> na versão auto-hospedada</li>
+            <li><b>70.414</b> estrelas no GitHub</li>
+            <li><b>2.235</b> novas estrelas num único dia</li>
+            <li>Release <b>v1.3.2</b> · 10 dez 2026</li>
+            <li><b>Postgres + pgvector</b> · servidor MCP</li>
+          </ul>
+
+          <div class="bloco">
+            <h3>O que é</h3>
+            <p class="lead">Sistema de memória para agentes de IA, da Hindsight AI, publicado no GitHub. Licença MIT, gratuito na versão auto-hospedada. Criado em 30 de outubro de 2025, soma cerca de 70 mil estrelas — foram 70.414 no relatório de tendências do GitHub de 11 de dezembro, com 2.235 novas num único dia. A release mais recente é a v1.3.2, de 10 de dezembro de 2026.</p>
+          </div>
+
+          <div class="bloco">
+            <h3>Contexto</h3>
+            <p>O agente que atende bem numa conversa e esquece tudo na seguinte virou o gargalo silencioso dos projetos de atendimento com IA. Memória deixou de ser detalhe e virou camada de arquitetura — e este repositório é hoje o nome mais quente dessa camada.</p>
+          </div>
+
+          <div class="bloco">
+            <h3>Como funciona</h3>
+            <p>O Hindsight organiza a memória em três operações. Retain guarda o que aconteceu; recall recupera o que é relevante quando o agente precisa; reflect consolida — o sistema revisa o que guardou e forma conclusões, em vez de só acumular transcrições. Por baixo, Postgres com pgvector, servidor MCP e SDKs para conectar ao seu agente.</p>
+          </div>
+
+          <div class="brasil bloco" style="margin-top:30px;">
+            <h3>Caso de uso no Brasil</h3>
+            <p>Um agente de atendimento ou pós-venda que lembra do cliente entre conversas — o que ele comprou, o problema que teve, como prefere ser atendido. O teste: um piloto com uma base pequena e perguntas reais de retorno de cliente, medindo quantas vezes o agente acerta o contexto sem o cliente repetir a história.</p>
+          </div>
+
+          <p class="pullquote">Memória não é um banco de vetores com transcrições.</p>
+
+          <div class="nota">
+            <div class="nota-head"><img src="/selecao-01/assets/logo-mamao.png" alt="" /> Nota PapayaNews</div>
+            <div class="nota-body">
+              <p>A arquitetura em três operações é a ideia certa — memória não é um banco de vetores com transcrições. Dois pontos fracos sérios. Primeiro: memória de agente é dado pessoal, e no Brasil isso se chama LGPD — retenção, apagamento a pedido do cliente e controle de acesso precisam ser desenhados antes do piloto, não depois. Segundo: a consolidação da memória consome chamadas internas de modelo, ou seja, há custo de tokens escondido na operação. Meça o custo por conversa, não só a qualidade das respostas.</p>
+            </div>
+          </div>
+
+          <p class="fonte"><strong>Fonte:</strong> repositório no GitHub e relatório de tendências do GitHub de 11 dez 2026 · verificado em 12 dez 2026.</p>
+          <a class="btn-projeto" href="https://github.com/hindsightai/hindsight" target="_blank" rel="noopener">Ver o Hindsight no GitHub <span class="arr">→</span></a>
+        </div>
+      </article>
+
+      <!-- ================= 4 · LANGBOT ================= -->
+      <article class="materia" id="langbot">
+        <div class="reading" style="max-width:1060px;">
+          <div class="materia-head">
+            <div class="materia-num">4</div>
+            <div class="materia-id">
+              <img src="/selecao-01/assets/langbot.png" alt="Logo do LangBot" />
+              <div class="org"><strong>LangBot</strong><span>Publicado no GitHub</span></div>
+            </div>
+            <h2>LangBot — agentes dentro dos apps de conversa</h2>
+          </div>
+        </div>
+        <div class="reading">
+          <ul class="chips">
+            <li>Licença <b>Apache-2.0</b></li>
+            <li><b>Gratuito</b> na versão auto-hospedada</li>
+            <li>Nuvem paga <b>opcional</b></li>
+            <li><b>~22,7 mil</b> estrelas no GitHub</li>
+            <li><b>1.555</b> novas estrelas num único dia</li>
+            <li>Versão atual <b>v4.12.1</b> · 8 dez 2026</li>
+          </ul>
+
+          <div class="bloco">
+            <h3>O que é</h3>
+            <p class="lead">Plataforma aberta para colocar agentes de IA dentro de aplicativos de conversa, com fluxos, agentes, base de conhecimento e sistema de plugins. Licença Apache-2.0, gratuita na versão auto-hospedada; existe uma nuvem paga opcional. Cerca de 22,7 mil estrelas no GitHub (11 dez 2026, com 1.555 novas num único dia); a versão atual é a v4.12.1, de 8 de dezembro de 2026.</p>
+          </div>
+
+          <div class="bloco">
+            <h3>Contexto</h3>
+            <p>Muita empresa não precisa de um aplicativo novo — precisa que a IA trabalhe onde a conversa já acontece. O LangBot resolve a parte chata: conectar o agente ao app de mensagens, com orquestração, conhecimento e plugins num pacote só. Conecta modelos e ferramentas como OpenAI, Claude, Gemini, Ollama, Dify e n8n.</p>
+          </div>
+
+          <div class="bloco">
+            <h3>Como funciona</h3>
+            <p>Você hospeda a plataforma, conecta o app de conversa por um adaptador, liga o modelo e monta o comportamento com fluxos e uma base de conhecimento (os documentos dos quais o agente pode responder). Os adaptadores mantidos oficialmente cobrem Discord, Slack, Telegram, LINE e outros apps de conversa.</p>
+          </div>
+
+          <div class="brasil bloco" style="margin-top:30px;">
+            <h3>Caso de uso no Brasil</h3>
+            <p>Uma PME, uma comunidade ou uma operação de suporte colocando um agente de atendimento no Telegram ou no Discord esta semana, respondendo a partir da própria base de documentos. Para WhatsApp, o caminho existe — adaptador mantido pela comunidade sobre a API oficial Business Cloud — mas pede teste cuidadoso e plano B.</p>
+          </div>
+
+          <p class="pullquote">Muita empresa não precisa de um aplicativo novo — precisa que a IA trabalhe onde a conversa já acontece.</p>
+
+          <div class="nota">
+            <div class="nota-head"><img src="/selecao-01/assets/logo-mamao.png" alt="" /> Nota PapayaNews</div>
+            <div class="nota-body">
+              <p>É o item mais diretamente aplicável para quem tem operação pequena e pressa. O ponto fraco é justamente o Brasil: o canal número um do país, o WhatsApp, é o adaptador que NÃO é oficial — fica fora da cobertura de testes do projeto. Quem construir atendimento crítico em cima dele sem validar bem está assumindo um risco que o próprio projeto declara.</p>
+            </div>
+          </div>
+
+          <p class="fonte"><strong>Fonte:</strong> repositório no GitHub · verificado em 12 dez 2026.</p>
+          <a class="btn-projeto" href="https://github.com/langbot-app/LangBot" target="_blank" rel="noopener">Ver o LangBot no GitHub <span class="arr">→</span></a>
+        </div>
+      </article>
+
+      <!-- ================= 5 · WEAVE ROUTER ================= -->
+      <article class="materia" id="weave-router">
+        <div class="reading" style="max-width:1060px;">
+          <div class="materia-head">
+            <div class="materia-num">5</div>
+            <div class="materia-id">
+              <img src="/selecao-01/assets/weave.png" alt="Logo da Weave" />
+              <div class="org"><strong>Weave</strong><span>Publicado no GitHub · Escrito em Go</span></div>
+            </div>
+            <h2>Weave Router — um porteiro para cortar a fatura dos agentes de código</h2>
+          </div>
+        </div>
+        <div class="reading">
+          <ul class="chips">
+            <li>Licença <b>Apache-2.0</b> desde a v0.2.24</li>
+            <li><b>~5,9 mil</b> estrelas no GitHub</li>
+            <li>Escrito em <b>Go</b></li>
+            <li>Custo a <b>52%</b> do gasto no Terminal-Bench 4.0*</li>
+            <li>Execução <b>2,2×</b> mais rápida*</li>
+            <li><b>~54%</b> do custo no SWE-Atlas*</li>
+          </ul>
+
+          <div class="bloco">
+            <h3>O que é</h3>
+            <p class="lead">Roteador de modelos da Weave, publicado no GitHub e escrito em Go. Ele fica na frente de agentes de código — Claude Code, Codex, Copilot CLI, OpenCode e Pi — e manda cada tarefa ao modelo mais barato capaz de resolvê-la. Cerca de 5,9 mil estrelas (11 dez 2026). Licença Apache-2.0 a partir da versão 0.2.24; releases anteriores tinham outra licença, então confira a versão que você instalar.</p>
+          </div>
+
+          <div class="bloco">
+            <h3>Contexto</h3>
+            <p>Agente de código virou linha de custo real no orçamento de engenharia — e a fatura vem em dólar. A pergunta deixou de ser “qual é o melhor modelo?” e passou a ser “qual é o modelo certo para cada tarefa?”. Tarefa simples não precisa de modelo de fronteira; o roteador automatiza essa decisão.</p>
+          </div>
+
+          <div class="bloco">
+            <h3>Como funciona</h3>
+            <p>Em vez de fixar um modelo para a sessão inteira, o Router avalia cada tarefa e a direciona: o barato resolve o trivial, o caro entra só onde a dificuldade justifica. Nos benchmarks do próprio projeto, o custo por tarefa caiu para 52% do gasto usando só o GPT-6 Astra no Terminal-Bench 4.0, com execução 2,2× mais rápida; no SWE-Atlas, ficou em torno de 54% do custo.</p>
+          </div>
+
+          <div class="brasil bloco" style="margin-top:30px;">
+            <h3>Caso de uso no Brasil</h3>
+            <p>Um time de engenharia que já paga agente de código em dólar e quer cortar a fatura sem trocar de ferramenta nem renegociar contrato. O teste honesto: duas semanas com o roteador ligado, comparando custo por tarefa entregue e taxa de retrabalho com as duas semanas anteriores.</p>
+          </div>
+
+          <p class="pullquote">Adote medindo, não acreditando.</p>
+
+          <div class="nota">
+            <div class="nota-head"><img src="/selecao-01/assets/logo-mamao.png" alt="" /> Nota PapayaNews</div>
+            <div class="nota-body">
+              <p>A direção é inevitável — roteamento vai virar padrão. Mas atenção à régua: a faixa de “40–70% de economia” que circula por aí é promessa de marketing, não medição publicada. Os benchmarks são do próprio projeto, e revisões independentes mostram de 2 a 6 pontos a menos em qualidade frente aos modelos de fronteira — além de sessões em que o roteamento sai mais caro, por causa do custo de reconstruir o cache ao trocar de modelo. Adote medindo, não acreditando.</p>
+            </div>
+          </div>
+
+          <p class="fonte"><strong>Fonte:</strong> repositório no GitHub e benchmarks do próprio projeto · verificado em 12 dez 2026. &nbsp;*Benchmarks do próprio projeto.</p>
+          <a class="btn-projeto" href="https://github.com/weave-os/router" target="_blank" rel="noopener">Ver o Weave Router no GitHub <span class="arr">→</span></a>
+        </div>
+      </article>
+
+      <!-- ================= FECHAMENTO ================= -->
+      <section class="fechamento">
+        <div class="reading">
+          <h2>O padrão <em>desta seleção</em></h2>
+          <p>Juntando os cinco, a semana do ecossistema aberto não foi sobre um chatbot novo. Foi sobre colocar IA para trabalhar dentro da empresa: prever com os próprios dados, rodar modelo em infraestrutura própria, dar memória ao agente, atender onde o cliente já conversa e controlar o custo de cada tarefa. A fronteira anda rápido — mas quem captura valor agora é a camada de operação em volta dela.</p>
+          <p class="pergunta">E você: qual desses cinco testaria primeiro na sua operação — e qual ficaria de fora? Conta nos comentários.</p>
+        </div>
+
+        <figure class="fechamento-photo">
+          <img src="/selecao-01/assets/mascotes.jpg" alt="Pixel, o gato laranja de óculos de realidade virtual, e Bento, o shih tzu de coroa, os mascotes da PapayaNews" />
+        </figure>
+
+        <div class="assinatura">
+          <a class="brand" href="https://thepapayanews.com" target="_blank" rel="noopener">
+            <img src="/selecao-01/assets/logo-mamao.png" alt="Fruta oficial da PapayaNews" />
+            <span class="wordmark">Papaya<span class="news">News</span></span>
+          </a>
+          <p><strong>Igor Castroviejo</strong> · PapayaNews · The Collective AI · São Paulo</p>
+          <a class="cta" href="https://thepapayanews.com" target="_blank" rel="noopener">Ler a PapayaNews <span>→</span></a>
+        </div>
+
+        <div class="share-row">
+          <a href="https://wa.me/?text=Sele%C3%A7%C3%A3o%20PapayaNews%20%231%20%E2%80%94%205%20projetos%20abertos%20do%20Hugging%20Face%20e%20do%20GitHub%3A%20https%3A%2F%2Fthepapayanews.com%2Fselecao-01" target="_blank" rel="noopener">Compartilhar no WhatsApp</a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fthepapayanews.com%2Fselecao-01" target="_blank" rel="noopener">Compartilhar no LinkedIn</a>
+          <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthepapayanews.com%2Fselecao-01&amp;text=Sele%C3%A7%C3%A3o%20PapayaNews%20%231%20%E2%80%94%205%20projetos%20abertos%20verificados" target="_blank" rel="noopener">Compartilhar no X</a>
+        </div>
+
+        <div class="funil-final">
+          <p><strong>Leitura aberta, para sempre:</strong> todas as edições da Seleção ficam neste site, sem cadastro. Para receber a próxima no e-mail, assine grátis — e entre para a comunidade no WhatsApp.</p>
+          <div class="btns">
+            <a class="btn-solid" href="https://thepapayanews.substack.com/subscribe" target="_blank" rel="noopener">Assinar grátis</a>
+            <a class="btn-ghost2" href="https://chat.whatsapp.com/JZvYGiKcFuJGQWofQ2LKdB" target="_blank" rel="noopener">Comunidade no WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="colofao">
+          <span>Seleção PapayaNews · Edição 01 · 15 de dezembro de 2026</span>
+          <span>Fontes e números verificados em 12 de dezembro de 2026</span>
+        </div>
+      </section>
+
+    </main>
+    <footer class="pn-footer"><div class="pn-in">
+      <div><span class="flogo"><img src="/logo-mamao.png" alt="Mamão, símbolo da PapayaNews" /><span class="wm">Papaya<em>News</em></span></span></div>
+      <div class="channels">
+        <a href="https://thepapayanews.com">Site</a> ·
+        <a href="https://thepapayanews.substack.com" target="_blank" rel="noopener">Substack</a> ·
+        <a href="https://www.instagram.com/papayanews2025" target="_blank" rel="noopener">Instagram</a> ·
+        <a href="https://www.threads.com/@papayanews2025" target="_blank" rel="noopener">Threads</a> ·
+        <a href="https://www.linkedin.com/company/papaya-news-ai/" target="_blank" rel="noopener">LinkedIn</a> ·
+        <a href="https://open.spotify.com/show/0HSRUOzS1BqeVwc2KEwnZQ" target="_blank" rel="noopener">Spotify</a> ·
+        <a href="https://chat.whatsapp.com/JZvYGiKcFuJGQWofQ2LKdB" target="_blank" rel="noopener">Comunidade no WhatsApp</a>
+      </div>
+      <div><strong>Igor Castroviejo</strong> · PapayaNews · The Collective AI · São Paulo</div>
+    </div></footer>
+  </body>
+</html>

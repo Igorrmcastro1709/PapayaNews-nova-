@@ -1,0 +1,1214 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Auditoria de IA em 10 Minutos — PapayaNews</title>
+    <meta name="description" content="Decida sobre IA em 10 minutos: diagnóstico de 60 segundos, auditoria guiada em 5 blocos, matriz de payoffs, BATNA/ZOPA e um diário de previsões falsificáveis. Sem hype — PapayaNews." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://thepapayanews.com/auditoria" />
+    <meta property="og:title" content="Auditoria de IA em 10 Minutos — PapayaNews" />
+    <meta property="og:description" content="Decida sobre IA em 10 minutos: diagnóstico de 60 segundos, auditoria guiada em 5 blocos, matriz de payoffs, BATNA/ZOPA e um diário de previsões falsificáveis. Sem hype — PapayaNews." />
+    <meta property="og:image" content="https://thepapayanews.com/mascotes.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      :root{
+        --accent:#FF7300;
+        --accent-dark:#D95F00;
+        --bg:#FFFDF9;
+        --surface:#FFFFFF;
+        --surface-2:#F3F0EB;
+        --ink:#14120F;
+        --muted:#6B665E;
+        --line:#E5E0D8;
+        --good:#1E7A46;
+        --good-bg:#E7F4EC;
+        --warn:#9A6200;
+        --warn-bg:#FBF0DA;
+        --bad:#B3261E;
+        --bad-bg:#FBEAE8;
+        --accent-soft:#FFF1E4;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#121110;
+          --surface:#1C1A17;
+          --surface-2:#262320;
+          --ink:#F4F1EC;
+          --muted:#A79F94;
+          --line:#35312B;
+          --good:#5CC98A;
+          --good-bg:#17301F;
+          --warn:#E5B45C;
+          --warn-bg:#33270E;
+          --bad:#F08A84;
+          --bad-bg:#3A1B18;
+          --accent-soft:#2E1D0D;
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;
+        font-family:"Archivo",-apple-system,"Segoe UI",Roboto,sans-serif;
+        background:var(--bg);
+        color:var(--ink);
+        padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+        -webkit-font-smoothing:antialiased;
+      }
+      a{color:var(--accent-dark)}
+      @media (prefers-color-scheme: dark){ a{color:var(--accent)} }
+
+      /* ---------- Layout ---------- */
+      .layout{display:flex;min-height:100vh}
+      .sidebar{
+        position:fixed;inset:0 auto 0 0;width:264px;z-index:40;
+        background:var(--surface);border-right:1px solid var(--line);
+        display:flex;flex-direction:column;padding:22px 18px 18px;
+      }
+      .wordmark{font-size:26px;font-weight:900;letter-spacing:-.02em;line-height:1;text-decoration:none;color:var(--ink);display:inline-block}
+      .wordmark .news{color:var(--accent)}
+      .side-tag{margin:8px 0 0;font-size:12.5px;color:var(--muted);line-height:1.45}
+      .side-nav{margin-top:26px;display:flex;flex-direction:column;gap:4px}
+      .nav-item{
+        display:flex;align-items:flex-start;gap:10px;text-align:left;width:100%;
+        background:none;border:0;border-radius:10px;padding:10px 10px;cursor:pointer;
+        font:inherit;color:var(--ink);min-height:44px;
+      }
+      .nav-item:hover{background:var(--surface-2)}
+      .nav-item.active{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+      .nav-num{font-family:"Archivo",sans-serif;font-size:12px;font-weight:600;color:var(--accent);padding-top:3px}
+      .nav-txt{display:flex;flex-direction:column}
+      .nav-name{font-weight:700;font-size:14.5px;line-height:1.25}
+      .nav-sub{font-size:11.5px;color:var(--muted);margin-top:1px}
+      .side-foot{margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}
+      .side-foot p{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 10px}
+      .btn{
+        display:inline-flex;align-items:center;justify-content:center;gap:8px;
+        font:inherit;font-weight:700;font-size:14px;cursor:pointer;border-radius:10px;
+        border:1px solid var(--line);background:var(--surface);color:var(--ink);
+        padding:9px 16px;min-height:44px;text-decoration:none;
+      }
+      .btn:hover{border-color:var(--muted)}
+      .btn-accent{background:var(--accent);border-color:var(--accent);color:#fff}
+      .btn-accent:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+      .btn-ghost{background:transparent}
+      .btn-small{padding:6px 12px;min-height:38px;font-size:13px}
+      .btn-block{width:100%}
+
+      main{flex:1;margin-left:264px;min-width:0}
+      .wrap{max-width:880px;margin:0 auto;padding:34px 28px 70px}
+      .module{display:none}
+      .module.visible{display:block}
+      .kicker{font-family:"Archivo",sans-serif;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+      h1{font-size:clamp(28px,4.4vw,40px);font-weight:900;letter-spacing:-.02em;line-height:1.08;margin:0 0 10px}
+      h2{font-size:clamp(21px,3vw,27px);font-weight:800;letter-spacing:-.015em;line-height:1.15;margin:0 0 8px}
+      h3{font-size:16px;font-weight:800;margin:0 0 6px}
+      .lede{font-size:16.5px;color:var(--muted);line-height:1.55;margin:0 0 26px;max-width:640px}
+      .section-head{margin:38px 0 16px}
+      .section-head:first-child{margin-top:0}
+
+      /* ---------- Forms ---------- */
+      label.field{display:block;margin-bottom:16px}
+      .field-label{display:block;font-family:"Archivo",sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+      input[type="text"],input[type="number"],input[type="date"],select,textarea{
+        width:100%;font:inherit;font-size:15px;color:var(--ink);
+        background:var(--surface);border:1px solid var(--line);border-radius:10px;
+        padding:11px 13px;
+      }
+      textarea{resize:vertical;line-height:1.5;min-height:84px}
+      input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+      .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+      .card + .card{margin-top:14px}
+
+      /* ---------- Timer ---------- */
+      .timer-card{display:flex;flex-wrap:wrap;align-items:center;gap:18px;background:var(--ink);color:var(--bg);border-radius:14px;padding:20px 22px;margin-bottom:22px}
+      @media (prefers-color-scheme: dark){ .timer-card{background:var(--surface-2);color:var(--ink);border:1px solid var(--line)} }
+      .timer-display{font-family:"Archivo",sans-serif;font-size:52px;font-weight:600;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+      .timer-display.done{color:var(--accent)}
+      .timer-info{flex:1;min-width:200px}
+      .timer-info strong{display:block;font-size:15px;margin-bottom:3px}
+      .timer-info span{font-size:13px;opacity:.75;line-height:1.45;display:block}
+      .timer-btns{display:flex;gap:8px}
+      .timer-btns .btn{background:transparent;color:inherit;border-color:currentColor}
+      .timer-btns .btn-accent{background:var(--accent);border-color:var(--accent);color:#fff}
+
+      /* ---------- Audit blocks ---------- */
+      .block{border-left:4px solid var(--accent)}
+      .block-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin-bottom:6px}
+      .block-time{font-family:"Archivo",sans-serif;font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.05em}
+      .block-title{font-size:16.5px;font-weight:800}
+      .block-guide{font-size:14px;color:var(--muted);line-height:1.55;margin:0 0 12px}
+      .actions-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+      .feedback{font-size:13.5px;font-weight:600;color:var(--good);min-height:20px;margin-top:10px}
+      .audit-progress{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:14px}
+      .audit-progress-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+      .audit-progress-top strong{font-size:14px}
+      .audit-progress-top span{font-family:"Archivo",sans-serif;font-size:12.5px;font-weight:600;color:var(--accent)}
+      .progress-track{height:10px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin-top:10px}
+      .progress-fill{height:100%;width:0%;background:var(--accent);border-radius:999px;transition:width .3s ease}
+      .audit-progress small{display:block;margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.45}
+      .email-capture{background:var(--accent-soft);border:1px solid var(--accent);border-radius:14px;padding:22px;margin-top:22px}
+      .email-capture h3{font-size:19px;font-weight:900;letter-spacing:-.01em;line-height:1.25}
+      .email-capture p{font-size:14.5px;color:var(--muted);line-height:1.6;margin:8px 0 0}
+      .email-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+      .email-row input[type="email"]{flex:1;min-width:220px;font:inherit;font-size:15px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 13px;min-height:44px}
+      .email-row input[type="email"]:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+      .email-consent{font-size:12.5px !important;color:var(--muted)}
+      .funnel-note{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--surface-2);border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.5;margin-bottom:20px}
+      .funnel-note strong{color:var(--accent-dark)}
+      @media (prefers-color-scheme: dark){ .funnel-note strong{color:var(--accent)} }
+
+      /* ---------- Diagnostic ---------- */
+      .q-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+      .q-row:last-of-type{border-bottom:0}
+      .q-text{flex:1;min-width:230px;font-size:15px;font-weight:600;line-height:1.4}
+      .q-num{font-family:"Archivo",sans-serif;color:var(--accent);font-size:12px;font-weight:600;margin-right:6px}
+      .seg{display:flex;gap:6px}
+      .seg button{
+        font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;border-radius:999px;
+        border:1px solid var(--line);background:var(--surface);color:var(--muted);
+        padding:8px 16px;min-height:40px;min-width:64px;
+      }
+      .seg button:hover{border-color:var(--muted);color:var(--ink)}
+      .seg button.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+      .diag-result{background:var(--accent-soft);border:1px solid var(--accent);border-radius:14px;padding:20px;margin-top:20px}
+      .diag-result .field-label{color:var(--accent-dark)}
+      @media (prefers-color-scheme: dark){ .diag-result .field-label{color:var(--accent)} }
+      .diag-name{font-size:22px;font-weight:900;letter-spacing:-.01em;line-height:1.2}
+      .diag-approach{font-size:14px;font-weight:700;color:var(--ink);margin-top:4px}
+      .diag-why{font-size:14px;color:var(--muted);line-height:1.55;margin:8px 0 0}
+
+      .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+      .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+      .approach-card h3{font-size:16.5px}
+      .approach-card dl{margin:10px 0 0;font-size:13.5px;line-height:1.55}
+      .approach-card dt{font-family:"Archivo",sans-serif;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-top:10px}
+      .approach-card dd{margin:3px 0 0;color:var(--muted)}
+      .approach-card dd strong{color:var(--ink);font-weight:600}
+      .lever-num{font-family:"Archivo",sans-serif;font-size:26px;font-weight:600;color:var(--accent);line-height:1}
+      .lever-card p{font-size:14px;color:var(--muted);line-height:1.55;margin:6px 0 0}
+      .lever-card .ex{font-size:13px;color:var(--ink);background:var(--surface-2);border-radius:8px;padding:9px 11px;margin-top:10px;line-height:1.5}
+      .note-line{font-size:14.5px;line-height:1.6;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin-top:26px}
+      .note-line strong{color:var(--ink)}
+
+      /* ---------- Tools ---------- */
+      .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+      .tab-btn{font:inherit;font-weight:700;font-size:14px;cursor:pointer;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);padding:9px 18px;min-height:42px}
+      .tab-btn.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+      .tool-panel{display:none}
+      .tool-panel.visible{display:block}
+      .slider-row{margin:16px 0}
+      .slider-row label{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:700;margin-bottom:8px;gap:10px}
+      .slider-row label output{font-family:"Archivo",sans-serif;font-size:14px;color:var(--accent);font-weight:600;white-space:nowrap}
+      input[type="range"]{width:100%;accent-color:var(--accent);height:32px;cursor:pointer}
+      .presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+      .presets button{font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);padding:7px 14px;min-height:36px}
+      .presets button:hover{color:var(--ink);border-color:var(--muted)}
+      .results{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
+      .result-box{background:var(--surface-2);border-radius:12px;padding:14px}
+      .result-box .r-label{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);line-height:1.35}
+      .result-box .r-value{font-family:"Archivo",sans-serif;font-size:24px;font-weight:600;margin-top:5px;font-variant-numeric:tabular-nums}
+      .verdict{font-size:15px;line-height:1.6;margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--accent-soft)}
+      .verdict strong{font-weight:800}
+
+      .matrix-wrap{overflow-x:auto}
+      table.matrix{border-collapse:separate;border-spacing:6px;width:100%;min-width:430px}
+      table.matrix th{font-size:12.5px;font-weight:700;color:var(--muted);padding:4px;text-align:center}
+      table.matrix th.row-h{text-align:right;padding-right:10px;color:var(--ink);font-size:13.5px}
+      .cell{background:var(--surface-2);border-radius:10px;padding:10px;text-align:center}
+      .cell .cell-vals{display:flex;align-items:center;justify-content:center;gap:6px}
+      .cell input{width:56px;text-align:center;font-family:"Archivo",sans-serif;font-size:16px;font-weight:600;padding:7px 4px;border-radius:8px}
+      .cell .sep{color:var(--muted);font-weight:700}
+      .cell small{display:block;margin-top:6px;font-size:11px;color:var(--muted)}
+      .cell.hl{outline:2px solid var(--accent)}
+
+      .zopa-bar{position:relative;height:64px;border-radius:12px;overflow:visible;margin:26px 0 8px;display:flex}
+      .zopa-seg{height:100%;position:relative}
+      .zopa-seg:first-child{border-radius:12px 0 0 12px}
+      .zopa-seg:last-child{border-radius:0 12px 12px 0}
+      .z-batna{background:var(--bad-bg)}
+      .z-mid{background:var(--good-bg)}
+      .z-top{background:var(--warn-bg)}
+      .zopa-labels{display:flex;font-size:11.5px;color:var(--muted);line-height:1.4;margin-bottom:6px}
+      .zopa-labels div{padding-right:8px}
+      .zopa-marker{position:absolute;top:-10px;bottom:-10px;width:3px;background:var(--ink);border-radius:2px;z-index:3}
+      .zopa-scale{display:flex;justify-content:space-between;font-family:"Archivo",sans-serif;font-size:11px;color:var(--muted)}
+
+      /* ---------- Principles / errors / glossary ---------- */
+      .principle-card .p-num{font-family:"Archivo",sans-serif;font-size:12px;font-weight:600;color:var(--accent)}
+      .principle-card p{font-size:14px;color:var(--muted);line-height:1.55;margin:5px 0 0}
+      details.acc{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-bottom:10px}
+      details.acc summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 18px;list-style:none;display:flex;gap:10px;align-items:baseline;min-height:48px}
+      details.acc summary::-webkit-details-marker{display:none}
+      details.acc summary .n{font-family:"Archivo",sans-serif;font-size:12px;color:var(--accent);font-weight:600;flex-shrink:0}
+      details.acc .acc-body{padding:0 18px 16px 44px;font-size:14px;color:var(--muted);line-height:1.6}
+      details.acc .acc-body strong{color:var(--ink)}
+
+      /* ---------- Diary ---------- */
+      .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+      .stat-box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+      .stat-box .s-value{font-family:"Archivo",sans-serif;font-size:30px;font-weight:600}
+      .stat-box .s-label{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-top:4px;line-height:1.4}
+      .entry{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:18px;margin-bottom:12px}
+      .entry-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+      .entry-title{font-size:16.5px;font-weight:800;line-height:1.3}
+      .badge{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:5px 11px;white-space:nowrap}
+      .badge-pending{background:var(--surface-2);color:var(--muted)}
+      .badge-ok{background:var(--good-bg);color:var(--good)}
+      .badge-no{background:var(--bad-bg);color:var(--bad)}
+      .badge-ex{background:var(--warn-bg);color:var(--warn)}
+      .entry p{font-size:14.5px;line-height:1.6;margin:9px 0 0}
+      .entry p .lbl{font-weight:700}
+      .entry-meta{font-size:12.5px;color:var(--muted);margin-top:8px}
+      .entry-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+      .entry-actions button{font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;border-radius:999px;border:1px solid var(--line);background:var(--surface);padding:7px 13px;min-height:38px}
+      .entry-actions button:hover{border-color:var(--muted)}
+      .diary-form{display:none}
+      .diary-form.open{display:block}
+      .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+      .empty-note{font-size:14px;color:var(--muted);line-height:1.6}
+
+      .brand-fruit{height:30px;width:auto;vertical-align:-8px;margin-right:8px}
+      .foot-fruit{height:22px;width:auto;vertical-align:-6px;margin-right:7px}
+      footer.site{border-top:1px solid var(--line);margin-top:56px;padding-top:24px}
+      footer.site .wordmark{font-size:21px}
+      footer.site p{font-size:13.5px;color:var(--muted);line-height:1.6;margin:10px 0 0}
+      footer.site .foot-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+      footer.site .foot-channels{font-size:13.5px;line-height:1.9;margin-top:16px;color:var(--muted)}
+      footer.site .foot-channels a{color:var(--accent);font-weight:700;text-decoration:none}
+      footer.site .assinatura{font-size:13.5px;color:var(--ink);margin-top:10px}
+
+      .toast{
+        position:fixed;left:50%;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);
+        transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);
+        font-size:14px;font-weight:700;padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;
+        transition:opacity .25s,transform .25s;z-index:99;max-width:92vw;text-align:center;
+      }
+      .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+      /* ---------- Mobile ---------- */
+      .mobile-top{display:none}
+      @media (max-width:860px){
+        .sidebar{position:static;width:100%;border-right:0;border-bottom:1px solid var(--line);padding:16px 16px 12px}
+        .layout{flex-direction:column}
+        main{margin-left:0}
+        .wrap{padding:24px 18px 60px}
+        .side-tag{display:none}
+        .side-foot{display:none}
+        .side-nav{flex-direction:row;flex-wrap:wrap;margin-top:14px}
+        .nav-item{flex:0 0 auto;width:auto;align-items:center;padding:9px 12px}
+        .nav-item.active{box-shadow:inset 0 -3px 0 var(--accent)}
+        .nav-sub{display:none}
+        .grid-2,.grid-3,.stats{grid-template-columns:1fr}
+        .form-grid{grid-template-columns:1fr}
+        .timer-display{font-size:42px}
+        details.acc .acc-body{padding-left:18px}
+      }
+      @media (prefers-reduced-motion: reduce){
+        html{scroll-behavior:auto}
+        .toast{transition:none}
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div>
+          <a class="wordmark" href="/" id="brandHome"><img class="brand-fruit" src="/logo-mamao.png" alt="Mamão, símbolo da PapayaNews"><span class="wm">Papaya<span class="news">News</span></span></a>
+          <p class="side-tag">Ferramentas práticas de IA para quem decide no Brasil — sem hype, com conta feita.</p>
+        </div>
+        <nav class="side-nav" aria-label="Módulos">
+          <button class="nav-item active" data-module="2"><span class="nav-num">01</span><span class="nav-txt"><span class="nav-name">Diagnóstico &amp; Alavancas</span><span class="nav-sub">Passo 1 · 60 segundos — comece aqui</span></span></button>
+          <button class="nav-item" data-module="1"><span class="nav-num">02</span><span class="nav-txt"><span class="nav-name">Auditoria de 10 Min</span><span class="nav-sub">Passo 2 · A decisão em profundidade</span></span></button>
+          <button class="nav-item" data-module="3"><span class="nav-num">03</span><span class="nav-txt"><span class="nav-name">Ferramentas Visuais</span><span class="nav-sub">Matriz, negociação e cenários</span></span></button>
+          <button class="nav-item" data-module="4"><span class="nav-num">04</span><span class="nav-txt"><span class="nav-name">Régua, Erros &amp; Glossário</span><span class="nav-sub">Fato antes de promessa</span></span></button>
+          <button class="nav-item" data-module="5"><span class="nav-num">05</span><span class="nav-txt"><span class="nav-name">Diário de Previsões</span><span class="nav-sub">Previsão falsificável, aprendizado real</span></span></button>
+        </nav>
+        <div class="side-foot">
+          <p>Receba toda semana o que realmente mudou em IA — e o que fazer com isso no Brasil.</p>
+          <a class="btn btn-accent btn-block" href="https://thepapayanews.substack.com/subscribe" target="_blank" rel="noopener">Assinar a PapayaNews</a>
+        </div>
+      </aside>
+
+      <main>
+        <div class="wrap">
+
+          <!-- ================= MÓDULO 01 · PASSO 2: AUDITORIA ================= -->
+          <section class="module" id="module-1">
+            <p class="kicker">Passo 2 · Auditoria completa</p>
+            <h1>Auditoria de IA em 10 Minutos</h1>
+            <p class="lede">Guia de campo para gestores decidirem sobre IA sem cair na demo do fornecedor. Pegue uma decisão real — comprar, construir, pilotar ou esperar — e passe pelos cinco blocos com o cronômetro ligado. No fim, você sai com um piloto reversível e uma previsão que pode ser testada.</p>
+            <div class="funnel-note"><strong>Funil PapayaNews:</strong><span><strong>Passo 1</strong> Diagnóstico (60 segundos) → <strong>Passo 2</strong> Auditoria (10 minutos). Se você já fez o Diagnóstico, a abordagem e o contexto abaixo já vêm pré-preenchidos — revise e edite à vontade.</span></div>
+
+            <div class="timer-card">
+              <div class="timer-display" id="timerDisplay">10:00</div>
+              <div class="timer-info">
+                <strong>Cronômetro da auditoria</strong>
+                <span>Dez minutos forcejam a decisão: se um bloco travar, anote a dúvida e avance. A incerteza registrada vale mais que a certeza inventada.</span>
+              </div>
+              <div class="timer-btns">
+                <button class="btn btn-accent" id="timerToggle">Iniciar</button>
+                <button class="btn" id="timerReset">Zerar</button>
+              </div>
+            </div>
+
+            <div class="audit-progress" aria-live="polite">
+              <div class="audit-progress-top"><strong>Progresso da auditoria</strong><span id="progressText">0 de 5 blocos · 0%</span></div>
+              <div class="progress-track" role="progressbar" aria-label="Progresso da auditoria" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progressBarWrap"><div class="progress-fill" id="progressFill"></div></div>
+              <small>Cada bloco preenchido conta 1 de 5: Processo e donos · Dados e incertezas · Economia e horizonte · Alternativa e pior cenário · Piloto &amp; previsão.</small>
+            </div>
+
+            <div class="card">
+              <label class="field">
+                <span class="field-label">Título da decisão</span>
+                <input type="text" id="f-title" placeholder="Ex.: Automatizar o atendimento de primeiro nível com agentes de IA" />
+              </label>
+              <label class="field">
+                <span class="field-label">Abordagem (opcional)</span>
+                <select id="f-approach">
+                  <option>Não diagnosticada</option>
+                  <option>Comprar SaaS pronto</option>
+                  <option>Híbrido (APIs + camada própria)</option>
+                  <option>Construir interno</option>
+                  <option>Piloto pago com fornecedor</option>
+                  <option>Preparar dados primeiro</option>
+                  <option>Esperar e monitorar</option>
+                </select>
+              </label>
+              <label class="field" style="margin-bottom:0">
+                <span class="field-label">Contexto breve</span>
+                <textarea id="f-context" placeholder="Área, tamanho da operação, prazo, quem pediu e por quê. Duas ou três linhas bastam."></textarea>
+              </label>
+            </div>
+
+            <div class="card block">
+              <div class="block-head"><span class="block-time">MINUTOS 1–2</span><span class="block-title">Processo e donos</span></div>
+              <p class="block-guide">Descreva o processo como ele é hoje, sem atribuir intenções. Quem decide, quem executa, quem é afetado? Qual o volume atual e o custo de hoje (tempo, pessoas, retrabalho)?</p>
+              <textarea id="b1" placeholder="Ex.: 1.200 chamados/mês, 4 analistas, tempo médio de primeira resposta de 3h, retrabalho de 18%…"></textarea>
+            </div>
+
+            <div class="card block">
+              <div class="block-head"><span class="block-time">MINUTOS 3–4</span><span class="block-title">Dados e incertezas</span></div>
+              <p class="block-guide">Quais dados a IA vai usar e onde eles moram? Qualidade, acesso e LGPD. O que é fato medido, o que é promessa de fornecedor e o que você admite não saber?</p>
+              <textarea id="b2" placeholder="Ex.: Base de conhecimento desatualizada desde 2023; histórico de chamados no CRM, acesso ok; dado pessoal envolvido: sim…"></textarea>
+            </div>
+
+            <div class="card block">
+              <div class="block-head"><span class="block-time">MINUTOS 5–6</span><span class="block-title">Economia e horizonte</span></div>
+              <p class="block-guide">Faça a conta completa: licença e API em dólar, integração, treinamento, manutenção. Em quanto tempo se paga? Haverá próximas rodadas (escala para outros processos) ou é uso único?</p>
+              <textarea id="b3" placeholder="Ex.: Licença US$ 800/mês + integração de R$ 40 mil; payback estimado em 7 meses; escala prevista para mais 2 áreas…"></textarea>
+            </div>
+
+            <div class="card block">
+              <div class="block-head"><span class="block-time">MINUTOS 7–8</span><span class="block-title">Alternativa, restrições e pior cenário</span></div>
+              <p class="block-guide">Qual é a sua alternativa realista se não fizer nada (ou se o projeto falhar)? O que trava: orçamento, segurança, jurídico, sistemas legados? Qual o pior cenário aceitável — e o que o tornaria inaceitável?</p>
+              <textarea id="b4" placeholder="Ex.: Alternativa: reforçar a equipe com 1 analista. Trava: aprovação de segurança. Inaceitável: vazar dado de cliente…"></textarea>
+            </div>
+
+            <div class="card block">
+              <div class="block-head"><span class="block-time">MINUTOS 9–10</span><span class="block-title">Piloto reversível &amp; previsão falsificável</span></div>
+              <p class="block-guide">Escolha um piloto pequeno e verificável que gere evidência real antes de qualquer contrato grande. Depois registre uma previsão que possa ser testada.</p>
+              <label class="field">
+                <span class="field-label">Próximo piloto pequeno / ação reversível</span>
+                <input type="text" id="f-pilot" placeholder="Ex.: Piloto de 45 dias na triagem de e-mails, com 2 analistas e métrica semanal" />
+              </label>
+              <label class="field">
+                <span class="field-label">Previsão falsificável (com prazo)</span>
+                <input type="text" id="f-prediction" placeholder="Ex.: Reduzir 30% do tempo de primeira resposta em 60 dias, sem queda na satisfação" />
+              </label>
+              <label class="field" style="margin-bottom:0">
+                <span class="field-label">O que faria você mudar de ideia?</span>
+                <input type="text" id="f-change" placeholder="Ex.: Se a taxa de reabertura de chamados subir mais de 10% no piloto" />
+              </label>
+            </div>
+
+            <div class="actions-row">
+              <button class="btn btn-accent" id="btnSaveDiary">Salvar no Diário de Previsões</button>
+              <button class="btn" id="btnCopyMd">Copiar Resumo (Markdown)</button>
+              <button class="btn btn-ghost" id="btnClear">Limpar Campos</button>
+            </div>
+            <p class="feedback" id="auditFeedback" role="status"></p>
+
+            <div class="email-capture">
+              <h3>Receba seu relatório e acompanhe sua previsão</h3>
+              <p>O relatório completo da sua auditoria sai por e-mail para assinantes da PapayaNews — e, na Fase 2, a PapayaNews avisa você no prazo da sua previsão para registrar se ela se confirmou. Informe seu e-mail e conclua a assinatura na página do Substack que abrirá em seguida.</p>
+              <div class="email-row">
+                <input type="email" id="captureEmail" placeholder="seu@email.com" autocomplete="email" aria-label="Seu e-mail" />
+                <a class="btn btn-accent" href="https://thepapayanews.substack.com/subscribe" target="_blank" rel="noopener">Assinar a PapayaNews e receber o relatório</a>
+              </div>
+              <p class="email-consent">Usamos seu e-mail só para a PapayaNews. As previsões no Placar da Comunidade são sempre anônimas.</p>
+              <p style="font-size:13px">Prefere guardar agora? Use <strong>“Copiar Resumo (Markdown)”</strong> acima — continua disponível como opção secundária.</p>
+            </div>
+          </section>
+
+          <!-- ================= MÓDULO 02 · PASSO 1: DIAGNÓSTICO ================= -->
+          <section class="module visible" id="module-2">
+            <p class="kicker">Passo 1 · Diagnóstico em 60 segundos — comece aqui</p>
+            <h1>Diagnóstico &amp; Alavancas</h1>
+            <p class="lede">Em cerca de 60 segundos, seis perguntas identificam a estrutura da sua decisão e apontam a abordagem. Depois, a <strong>Auditoria de 10 Minutos (Passo 2)</strong> testa essa decisão em profundidade — já pré-preenchida com o que você responder aqui. Seis perguntas honestas valem mais que dez reuniões com fornecedor: a resposta certa depende de como o seu processo é, não de qual modelo está na moda.</p>
+
+            <div class="card">
+              <div id="diagQuestions"></div>
+              <div class="diag-result">
+                <span class="field-label">Diagnóstico atual · Passo 1 de 2</span>
+                <div class="diag-name" id="diagName">Não diagnosticado</div>
+                <div class="diag-approach" id="diagApproach"></div>
+                <p class="diag-why" id="diagWhy">Responda às perguntas acima — a recomendação aparece aqui, com a regra que a gerou.</p>
+                <div class="actions-row" style="margin-top:16px">
+                  <button class="btn btn-accent" id="btnGoAudit" type="button">Continuar para a Auditoria (Passo 2) →</button>
+                </div>
+                <p style="font-size:13px;color:var(--muted);margin:10px 0 0;line-height:1.5">Ao concluir o Diagnóstico, a abordagem diagnosticada já vem selecionada no campo “ABORDAGEM” da Auditoria e um resumo das suas respostas entra no campo “CONTEXTO BREVE” (editável).</p>
+              </div>
+            </div>
+
+            <div class="section-head">
+              <h2>As seis abordagens</h2>
+              <p class="lede" style="margin-bottom:0">Cada estrutura de decisão pede uma abordagem. Leia a sua — e a leitura rápida que a acompanha.</p>
+            </div>
+            <div class="grid-2" id="approachGrid"></div>
+
+            <div class="section-head">
+              <h2>4 alavancas para mudar o jogo</h2>
+              <p class="lede" style="margin-bottom:0">Quando a estrutura não favorece você, não force a decisão: mude as regras do jogo.</p>
+            </div>
+            <div class="grid-2">
+              <div class="card lever-card">
+                <div class="lever-num">01</div>
+                <h3 style="margin-top:8px">Mude a economia</h3>
+                <p>Comece onde o retorno se mede em semanas, não em promessas anuais. O comportamento segue o payoff, não a intenção.</p>
+                <div class="ex"><strong>Na prática:</strong> automatizar primeiro o processo de maior volume e menor risco; medir a economia antes de expandir.</div>
+              </div>
+              <div class="card lever-card">
+                <div class="lever-num">02</div>
+                <h3 style="margin-top:8px">Aumente a previsibilidade</h3>
+                <p>Pilotos com métrica pública e linha de base medida antes. Confiança nasce de número comparável.</p>
+                <div class="ex"><strong>Na prática:</strong> publicar a linha de base do processo; revisar o piloto em reunião fixa de 30 dias.</div>
+              </div>
+              <div class="card lever-card">
+                <div class="lever-num">03</div>
+                <h3 style="margin-top:8px">Mude o horizonte</h3>
+                <p>Jogue o jogo repetido sem ficar preso: contratos curtos, dados portáveis, cláusula de saída.</p>
+                <div class="ex"><strong>Na prática:</strong> contrato de 12 meses com saída em 90 dias; exigir exportação completa dos dados.</div>
+              </div>
+              <div class="card lever-card">
+                <div class="lever-num">04</div>
+                <h3 style="margin-top:8px">Revele informação</h3>
+                <p>Reduza a assimetria: avalie o fornecedor nos seus dados, nunca na demo dele.</p>
+                <div class="ex"><strong>Na prática:</strong> teste cego com 100 casos reais seus; pedir referências do seu setor e ligar para elas.</div>
+              </div>
+            </div>
+            <p class="note-line"><strong>Alavanca não é truque: é desenho de regras.</strong> Use-as para criar acordos melhores, não para assinar mais rápido.</p>
+          </section>
+
+          <!-- ================= MÓDULO 03 ================= -->
+          <section class="module" id="module-3">
+            <p class="kicker">Módulo 03</p>
+            <h2>Ferramentas Visuais</h2>
+            <p class="lede">Três formas de ver a decisão: matriz, negociação e cenários. Os números são seus — edite, arraste e veja a leitura mudar.</p>
+
+            <div class="tabs" role="tablist">
+              <button class="tab-btn active" data-tab="A">A · Matriz de Payoffs</button>
+              <button class="tab-btn" data-tab="B">B · Negociação (BATNA &amp; ZOPA)</button>
+              <button class="tab-btn" data-tab="C">C · Cenários &amp; Sensibilidade</button>
+            </div>
+
+            <!-- A: Matriz -->
+            <div class="tool-panel visible" id="panel-A">
+              <div class="card">
+                <h3>Corrida da automação</h3>
+                <p class="block-guide">Você e seu principal concorrente decidindo ao mesmo tempo. Cada célula mostra <strong>Seu payoff | Payoff do concorrente</strong> (escala livre, ex.: 0–5). Edite os números para refletir o seu mercado.</p>
+                <div class="matrix-wrap">
+                  <table class="matrix" aria-label="Matriz de payoffs">
+                    <tr>
+                      <th></th>
+                      <th>Concorrente:<br />Automatizar agora</th>
+                      <th>Concorrente:<br />Esperar</th>
+                    </tr>
+                    <tr>
+                      <th class="row-h">Você:<br />Automatizar agora</th>
+                      <td class="cell" id="cell-aa"><div class="cell-vals"><input type="number" id="m-aa-you" value="3" step="1" aria-label="Seu payoff, ambos automatizam" /><span class="sep">|</span><input type="number" id="m-aa-other" value="3" step="1" aria-label="Payoff do concorrente, ambos automatizam" /></div><small>Os dois automatizam</small></td>
+                      <td class="cell" id="cell-aw"><div class="cell-vals"><input type="number" id="m-aw-you" value="5" step="1" aria-label="Seu payoff, você automatiza e o concorrente espera" /><span class="sep">|</span><input type="number" id="m-aw-other" value="0" step="1" aria-label="Payoff do concorrente, você automatiza e ele espera" /></div><small>Você sai na frente</small></td>
+                    </tr>
+                    <tr>
+                      <th class="row-h">Você:<br />Esperar</th>
+                      <td class="cell" id="cell-wa"><div class="cell-vals"><input type="number" id="m-wa-you" value="0" step="1" aria-label="Seu payoff, você espera e o concorrente automatiza" /><span class="sep">|</span><input type="number" id="m-wa-other" value="5" step="1" aria-label="Payoff do concorrente, você espera e ele automatiza" /></div><small>Você fica para trás</small></td>
+                      <td class="cell" id="cell-ww"><div class="cell-vals"><input type="number" id="m-ww-you" value="1" step="1" aria-label="Seu payoff, ambos esperam" /><span class="sep">|</span><input type="number" id="m-ww-other" value="1" step="1" aria-label="Payoff do concorrente, ambos esperam" /></div><small>Ninguém se move</small></td>
+                    </tr>
+                  </table>
+                </div>
+                <div class="slider-row">
+                  <label for="probSlider">Probabilidade de o concorrente automatizar antes <output id="probOut">50%</output></label>
+                  <input type="range" id="probSlider" min="0" max="100" step="5" value="50" />
+                  <div class="presets">
+                    <button data-prob="20">Baixa (20%)</button>
+                    <button data-prob="50">Moderada (50%)</button>
+                    <button data-prob="80">Alta (80%)</button>
+                  </div>
+                </div>
+                <div class="results">
+                  <div class="result-box"><div class="r-label">Payoff esperado — Automatizar agora</div><div class="r-value" id="evAuto">—</div></div>
+                  <div class="result-box"><div class="r-label">Payoff esperado — Esperar</div><div class="r-value" id="evWait">—</div></div>
+                  <div class="result-box"><div class="r-label">Vantagem de automatizar</div><div class="r-value" id="evDiff">—</div></div>
+                </div>
+                <p class="verdict" id="matrixVerdict"></p>
+              </div>
+            </div>
+
+            <!-- B: BATNA & ZOPA -->
+            <div class="tool-panel" id="panel-B">
+              <div class="card">
+                <h3>Negociação com fornecedor: BATNA &amp; ZOPA</h3>
+                <p class="block-guide">Sua <strong>BATNA</strong> é o valor da sua melhor alternativa fora da mesa (ex.: manter o processo manual). A <strong>ZOPA</strong> é a faixa onde um acordo faz sentido para você. Valores na mesma unidade da proposta (pontos, R$ mil, % de desconto — o que fizer sentido na sua negociação).</p>
+                <div class="zopa-labels" id="zopaLabels"></div>
+                <div class="zopa-bar" id="zopaBar">
+                  <div class="zopa-seg z-batna" id="segBatna"></div>
+                  <div class="zopa-seg z-mid" id="segZopa"></div>
+                  <div class="zopa-seg z-top" id="segTop"></div>
+                  <div class="zopa-marker" id="zopaMarker"></div>
+                </div>
+                <div class="zopa-scale"><span>0</span><span>100</span><span>200</span></div>
+                <div class="slider-row">
+                  <label for="batnaSlider">Minha BATNA (valor da alternativa atual) <output id="batnaOut">60</output></label>
+                  <input type="range" id="batnaSlider" min="0" max="200" step="5" value="60" />
+                </div>
+                <div class="slider-row">
+                  <label for="propSlider">Proposta atual do fornecedor <output id="propOut">80</output></label>
+                  <input type="range" id="propSlider" min="0" max="200" step="5" value="80" />
+                </div>
+                <div class="slider-row">
+                  <label for="metaSlider">Meta ambiciosa <output id="metaOut">120</output></label>
+                  <input type="range" id="metaSlider" min="0" max="200" step="5" value="120" />
+                </div>
+                <div class="results">
+                  <div class="result-box"><div class="r-label">Margem de negociação (proposta − BATNA)</div><div class="r-value" id="negMargin">—</div></div>
+                  <div class="result-box"><div class="r-label">Sua BATNA</div><div class="r-value" id="negBatna">—</div></div>
+                  <div class="result-box"><div class="r-label">Proposta atual</div><div class="r-value" id="negProp">—</div></div>
+                  <div class="result-box"><div class="r-label">Valor da proposta vs. meta</div><div class="r-value" id="negVsMeta">—</div></div>
+                </div>
+                <p class="verdict" id="zopaVerdict"></p>
+                <p class="note-line" style="margin-top:14px">Regra da casa: <strong>se a proposta estiver abaixo da sua BATNA, recuse. Se estiver dentro da ZOPA, negocie. Se estiver acima da meta, feche rápido.</strong></p>
+              </div>
+            </div>
+
+            <!-- C: Cenários -->
+            <div class="tool-panel" id="panel-C">
+              <div class="card">
+                <h3>Qual decisão resiste ao pior cenário?</h3>
+                <p class="block-guide">Informe o custo base do projeto e a economia anual esperada em três cenários. A média ponderada usa pesos 25% (melhor), 50% (provável) e 25% (pior).</p>
+                <div class="slider-row">
+                  <label for="costSlider">Custo base do projeto <output id="costOut">R$ 100 mil</output></label>
+                  <input type="range" id="costSlider" min="10" max="500" step="10" value="100" />
+                </div>
+                <div class="slider-row">
+                  <label for="bestSlider">Economia no melhor cenário (por ano) <output id="bestOut">R$ 140 mil</output></label>
+                  <input type="range" id="bestSlider" min="0" max="500" step="10" value="140" />
+                </div>
+                <div class="slider-row">
+                  <label for="likelySlider">Economia no cenário provável (por ano) <output id="likelyOut">R$ 110 mil</output></label>
+                  <input type="range" id="likelySlider" min="0" max="500" step="10" value="110" />
+                </div>
+                <div class="slider-row">
+                  <label for="worstSlider">Economia no pior cenário (por ano) <output id="worstOut">R$ 60 mil</output></label>
+                  <input type="range" id="worstSlider" min="0" max="500" step="10" value="60" />
+                </div>
+                <div class="results">
+                  <div class="result-box"><div class="r-label">Média ponderada da economia / ano</div><div class="r-value" id="scAvg">—</div></div>
+                  <div class="result-box"><div class="r-label">Custo base</div><div class="r-value" id="scCost">—</div></div>
+                  <div class="result-box"><div class="r-label">Amplitude (melhor − pior)</div><div class="r-value" id="scSpread">—</div></div>
+                  <div class="result-box"><div class="r-label">Payback no cenário provável</div><div class="r-value" id="scPayback">—</div></div>
+                </div>
+                <p class="verdict" id="scenarioVerdict"></p>
+                <p class="note-line" style="margin-top:14px">A decisão certa nem sempre é a de maior retorno esperado — <strong>é a que você consegue sustentar se o pior cenário acontecer.</strong></p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= MÓDULO 04 ================= -->
+          <section class="module" id="module-4">
+            <p class="kicker">Módulo 04</p>
+            <h2>Régua PapayaNews, Erros &amp; Glossário</h2>
+            <p class="lede">Use a régua da PapayaNews: fato antes de promessa. Quatro princípios para qualquer decisão de IA — e os dez erros que mais destroem projetos, com o antídoto de cada um.</p>
+
+            <div class="grid-2">
+              <div class="card principle-card"><span class="p-num">RÉGUA 01</span><h3 style="margin-top:6px">Fato antes de promessa</h3><p>Separe o que já foi medido do que o fornecedor promete. Demo não é evidência.</p></div>
+              <div class="card principle-card"><span class="p-num">RÉGUA 02</span><h3 style="margin-top:6px">Piloto antes de escala</h3><p>Nenhum contrato grande antes de um piloto pequeno com critério de sucesso escrito.</p></div>
+              <div class="card principle-card"><span class="p-num">RÉGUA 03</span><h3 style="margin-top:6px">Conta em real</h3><p>Licença em dólar, integração, treinamento e manutenção entram na mesma conta, em reais, no horizonte do contrato.</p></div>
+              <div class="card principle-card"><span class="p-num">RÉGUA 04</span><h3 style="margin-top:6px">Saída antes da entrada</h3><p>Dados portáveis e cláusula de saída se negociam antes de assinar, nunca depois.</p></div>
+            </div>
+
+            <div class="section-head">
+              <h2>10 erros que destroem projetos de IA</h2>
+              <p class="lede" style="margin-bottom:0">Toque em cada erro para ver o antídoto.</p>
+            </div>
+            <div id="errorsList"></div>
+
+            <div class="section-head">
+              <h2>Glossário do gestor</h2>
+              <p class="lede" style="margin-bottom:0">Doze termos, em linguagem de quem assina o contrato — não de quem vende o modelo.</p>
+            </div>
+            <div id="glossaryList"></div>
+          </section>
+
+          <!-- ================= MÓDULO 05 ================= -->
+          <section class="module" id="module-5">
+            <p class="kicker">Módulo 05</p>
+            <h2>Diário de Previsões</h2>
+            <p class="lede">Registre previsões falsificáveis e aprenda com seus acertos e erros. Previsão sem prazo e sem número não é previsão — é torcida. As entradas vivem nesta sessão do navegador; use o resumo em Markdown da auditoria como registro permanente. A entrada marcada como <strong>EXEMPLO</strong> é só ilustrativa e <strong>não entra nas estatísticas</strong> abaixo — taxa de acerto, confiança média e total contam apenas previsões reais.</p>
+
+            <div class="stats">
+              <div class="stat-box"><div class="s-value" id="statRate">—</div><div class="s-label">Taxa de acerto (verificadas)</div></div>
+              <div class="stat-box"><div class="s-value" id="statConf">—</div><div class="s-label">Média de confiança</div></div>
+              <div class="stat-box"><div class="s-value" id="statTotal">0</div><div class="s-label">Total registrado</div></div>
+            </div>
+
+            <button class="btn btn-accent" id="btnNewEntry">+ Nova Previsão</button>
+
+            <div class="card diary-form" id="diaryForm" style="margin-top:14px">
+              <label class="field">
+                <span class="field-label">Título</span>
+                <input type="text" id="d-title" placeholder="Ex.: Automatizar a triagem de e-mails do suporte" />
+              </label>
+              <label class="field">
+                <span class="field-label">Previsão (com número e prazo)</span>
+                <textarea id="d-prediction" placeholder="Ex.: Reduzir 30% do tempo de primeira resposta em 60 dias, sem queda na satisfação"></textarea>
+              </label>
+              <div class="form-grid">
+                <label class="field">
+                  <span class="field-label">Confiança (%)</span>
+                  <input type="number" id="d-confidence" min="1" max="99" placeholder="65" />
+                </label>
+                <label class="field">
+                  <span class="field-label">Data de verificação</span>
+                  <input type="date" id="d-date" />
+                </label>
+              </div>
+              <label class="field">
+                <span class="field-label">O que faria você mudar de ideia?</span>
+                <input type="text" id="d-change" placeholder="Ex.: Se a taxa de reabertura de chamados subir mais de 10% no piloto" />
+              </label>
+              <div class="actions-row" style="margin-top:4px">
+                <button class="btn btn-accent" id="btnAddEntry">Adicionar ao Diário</button>
+                <button class="btn btn-ghost" id="btnCancelEntry">Cancelar</button>
+              </div>
+              <p class="feedback" id="diaryFeedback" role="status"></p>
+            </div>
+
+            <div id="entriesList" style="margin-top:20px"></div>
+
+            <p class="note-line"><strong>Dica de calibração:</strong> registre previsões antes de decidir. Revise em 30 dias: sua confiança estava calibrada ou você foi otimista demais?</p>
+          </section>
+
+          <footer class="site">
+            <a class="wordmark" href="https://thepapayanews.com" target="_blank" rel="noopener"><img class="foot-fruit" src="/logo-mamao.png" alt="Mamão, símbolo da PapayaNews"><span class="wm">Papaya<span class="news">News</span></span></a>
+            <p>PapayaNews · por Igor Castroviejo — Toda semana, o que realmente mudou em IA (big techs, startups, China, pesquisa e ferramentas) e o que fazer com isso no Brasil, sem hype.</p>
+            <div class="foot-links">
+              <a class="btn btn-accent btn-small" href="https://thepapayanews.substack.com/subscribe" target="_blank" rel="noopener">Assinar a PapayaNews</a>
+              <a class="btn btn-small" href="https://thepapayanews.com" target="_blank" rel="noopener">thepapayanews.com</a>
+            </div>
+            <div class="foot-channels">
+              <a href="https://thepapayanews.com">Site</a> ·
+              <a href="https://substack.com/@ppapayanews" target="_blank" rel="noopener">Substack</a> ·
+              <a href="https://www.instagram.com/papayanews2025" target="_blank" rel="noopener">Instagram</a> ·
+              <a href="https://www.threads.com/@papayanews2025" target="_blank" rel="noopener">Threads</a> ·
+              <a href="https://www.linkedin.com/company/papaya-news-ai/" target="_blank" rel="noopener">LinkedIn</a> ·
+              <a href="https://open.spotify.com/show/0HSRUOzS1BqeVwc2KEwnZQ" target="_blank" rel="noopener">Spotify</a> ·
+              <a href="https://thepapayanews.com">Comunidade no WhatsApp (link no site)</a>
+            </div>
+            <p class="assinatura"><strong>Igor Castroviejo</strong> · PapayaNews · The Collective AI · São Paulo</p>
+          </footer>
+
+        </div>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+      (function(){
+        "use strict";
+        var $ = function(id){ return document.getElementById(id); };
+        var toastTimer = null;
+        function toast(msg){
+          var t = $("toast"); t.textContent = msg; t.classList.add("show");
+          if(toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
+        }
+
+        /* ---------- Navegação entre módulos ---------- */
+        var navItems = document.querySelectorAll(".nav-item");
+        function goToModule(n){
+          document.querySelectorAll(".module").forEach(function(m){ m.classList.remove("visible"); });
+          $("module-" + n).classList.add("visible");
+          navItems.forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-module") === String(n)); });
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        navItems.forEach(function(b){
+          b.addEventListener("click", function(){ goToModule(b.getAttribute("data-module")); });
+        });
+        $("brandHome").addEventListener("click", function(e){ e.preventDefault(); goToModule(2); });
+
+        /* ---------- MÓDULO 01: Timer ---------- */
+        var TOTAL = 600, remaining = TOTAL, timerId = null;
+        function fmt(s){ var m = Math.floor(s/60), r = s%60; return (m<10?"0":"")+m+":"+(r<10?"0":"")+r; }
+        function renderTimer(){
+          var d = $("timerDisplay");
+          d.textContent = fmt(remaining);
+          d.classList.toggle("done", remaining === 0);
+        }
+        function stopTimer(){
+          if(timerId){ clearInterval(timerId); timerId = null; }
+          $("timerToggle").textContent = "Iniciar";
+        }
+        $("timerToggle").addEventListener("click", function(){
+          if(timerId){ stopTimer(); return; }
+          if(remaining === 0) remaining = TOTAL;
+          $("timerToggle").textContent = "Pausar";
+          timerId = setInterval(function(){
+            remaining--;
+            renderTimer();
+            if(remaining <= 0){ stopTimer(); toast("Tempo! Feche a auditoria com o piloto e a previsão."); }
+          }, 1000);
+        });
+        $("timerReset").addEventListener("click", function(){ stopTimer(); remaining = TOTAL; renderTimer(); });
+        renderTimer();
+
+        /* ---------- MÓDULO 01: Barra de progresso (5 blocos) ---------- */
+        function updateProgress(){
+          function filled(id){ var el = $(id); return el && el.value.trim().length > 0; }
+          var blocks = [
+            filled("b1"),
+            filled("b2"),
+            filled("b3"),
+            filled("b4"),
+            (filled("f-pilot") || filled("f-prediction") || filled("f-change"))
+          ];
+          var done = blocks.filter(Boolean).length;
+          var pct = Math.round(done / 5 * 100);
+          $("progressFill").style.width = pct + "%";
+          $("progressText").textContent = done + " de 5 blocos · " + pct + "%";
+          var wrap = $("progressBarWrap");
+          if(wrap) wrap.setAttribute("aria-valuenow", String(done));
+        }
+        ["b1","b2","b3","b4","f-pilot","f-prediction","f-change","f-title","f-context"].forEach(function(id){
+          var el = $(id);
+          if(el){ el.addEventListener("input", updateProgress); el.addEventListener("change", updateProgress); }
+        });
+        updateProgress();
+
+        /* ---------- MÓDULO 05: Diário (estado em memória da sessão) ---------- */
+        var entries = [];
+        var entrySeq = 0;
+        function addEntry(data){
+          entrySeq++;
+          entries.unshift({
+            id: entrySeq,
+            title: data.title || "Previsão sem título",
+            prediction: data.prediction || "",
+            confidence: (data.confidence === null || data.confidence === undefined || data.confidence === "") ? null : Number(data.confidence),
+            date: data.date || "",
+            change: data.change || "",
+            status: "pending",
+            example: !!data.example
+          });
+          renderDiary();
+        }
+        function fmtDate(iso){
+          if(!iso) return "";
+          var p = iso.split("-");
+          if(p.length !== 3) return iso;
+          return p[2] + "/" + p[1] + "/" + p[0];
+        }
+        function statusBadge(e){
+          if(e.status === "ok") return '<span class="badge badge-ok">Confirmada</span>';
+          if(e.status === "no") return '<span class="badge badge-no">Refutada</span>';
+          return '<span class="badge badge-pending">Não verificado</span>';
+        }
+        function esc(s){
+          return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+        }
+        function renderDiary(){
+          var list = $("entriesList");
+          if(!entries.length){
+            list.innerHTML = '<p class="empty-note">Nenhuma previsão registrada ainda. Salve uma auditoria (Passo 2) ou crie uma previsão nova.</p>';
+          } else {
+            list.innerHTML = entries.map(function(e){
+              var meta = [];
+              if(e.confidence !== null) meta.push("Confiança: " + e.confidence + "%");
+              if(e.date) meta.push("Verificar em: " + fmtDate(e.date));
+              var html = '<article class="entry">';
+              html += '<div class="entry-top"><span class="entry-title">' + esc(e.title) + '</span><span>' +
+                (e.example ? '<span class="badge badge-ex">Exemplo</span> ' : '') + statusBadge(e) + '</span></div>';
+              if(e.prediction) html += '<p><span class="lbl">Previsão:</span> ' + esc(e.prediction) + '</p>';
+              if(e.change) html += '<p><span class="lbl">O que faria você mudar de ideia?</span> ' + esc(e.change) + '</p>';
+              if(meta.length) html += '<p class="entry-meta">' + esc(meta.join(" · ")) + '</p>';
+              html += '<div class="entry-actions">' +
+                '<button data-act="ok" data-id="' + e.id + '">Marcar confirmada</button>' +
+                '<button data-act="no" data-id="' + e.id + '">Marcar refutada</button>' +
+                '<button data-act="pending" data-id="' + e.id + '">Voltar a não verificado</button>' +
+                '</div>';
+              html += '</article>';
+              return html;
+            }).join("");
+            list.querySelectorAll("button[data-act]").forEach(function(btn){
+              btn.addEventListener("click", function(){
+                var id = Number(btn.getAttribute("data-id"));
+                entries.forEach(function(e){ if(e.id === id) e.status = btn.getAttribute("data-act"); });
+                renderDiary();
+              });
+            });
+          }
+          var realEntries = entries.filter(function(e){ return !e.example; });
+          var verified = realEntries.filter(function(e){ return e.status === "ok" || e.status === "no"; });
+          var confirmed = realEntries.filter(function(e){ return e.status === "ok"; });
+          $("statRate").textContent = verified.length ? Math.round(confirmed.length / verified.length * 100) + "%" : "—";
+          var withConf = realEntries.filter(function(e){ return e.confidence !== null; });
+          $("statConf").textContent = withConf.length ? Math.round(withConf.reduce(function(a,e){ return a + e.confidence; }, 0) / withConf.length) + "%" : "—";
+          $("statTotal").textContent = realEntries.length;
+        }
+        addEntry({
+          title: "EXEMPLO — Automatizar a triagem de e-mails do suporte",
+          prediction: "Reduzir 30% do tempo de primeira resposta em 60 dias, sem queda na satisfação.",
+          confidence: 65,
+          change: "Se a taxa de reabertura de chamados subir mais de 10% no piloto.",
+          example: true
+        });
+
+        $("btnNewEntry").addEventListener("click", function(){ $("diaryForm").classList.toggle("open"); });
+        $("btnCancelEntry").addEventListener("click", function(){ $("diaryForm").classList.remove("open"); });
+        $("btnAddEntry").addEventListener("click", function(){
+          var title = $("d-title").value.trim();
+          var prediction = $("d-prediction").value.trim();
+          if(!title && !prediction){ $("diaryFeedback").textContent = "Dê um título ou escreva a previsão antes de adicionar."; return; }
+          addEntry({
+            title: title, prediction: prediction,
+            confidence: $("d-confidence").value,
+            date: $("d-date").value,
+            change: $("d-change").value.trim()
+          });
+          $("d-title").value = ""; $("d-prediction").value = ""; $("d-confidence").value = ""; $("d-date").value = ""; $("d-change").value = "";
+          $("diaryFeedback").textContent = "";
+          $("diaryForm").classList.remove("open");
+          toast("Previsão registrada no Diário.");
+        });
+
+        /* ---------- MÓDULO 01: ações ---------- */
+        function auditFields(){
+          return {
+            title: $("f-title").value.trim(),
+            approach: $("f-approach").value,
+            context: $("f-context").value.trim(),
+            b1: $("b1").value.trim(), b2: $("b2").value.trim(), b3: $("b3").value.trim(), b4: $("b4").value.trim(),
+            pilot: $("f-pilot").value.trim(),
+            prediction: $("f-prediction").value.trim(),
+            change: $("f-change").value.trim()
+          };
+        }
+        $("btnSaveDiary").addEventListener("click", function(){
+          var f = auditFields();
+          if(!f.title && !f.prediction){ $("auditFeedback").textContent = "Preencha ao menos o título da decisão ou a previsão falsificável."; return; }
+          addEntry({ title: f.title, prediction: f.prediction, change: f.change });
+          $("auditFeedback").textContent = "Salvo no Diário de Previsões.";
+          toast("Auditoria salva no Diário de Previsões.");
+          goToModule(5);
+        });
+        $("btnCopyMd").addEventListener("click", function(){
+          var f = auditFields();
+          var md = "# Auditoria de IA em 10 Minutos — PapayaNews\n\n" +
+            "**Decisão:** " + (f.title || "(sem título)") + "\n" +
+            "**Abordagem:** " + f.approach + "\n\n" +
+            "## Contexto\n" + (f.context || "—") + "\n\n" +
+            "## Minutos 1–2 · Processo e donos\n" + (f.b1 || "—") + "\n\n" +
+            "## Minutos 3–4 · Dados e incertezas\n" + (f.b2 || "—") + "\n\n" +
+            "## Minutos 5–6 · Economia e horizonte\n" + (f.b3 || "—") + "\n\n" +
+            "## Minutos 7–8 · Alternativa, restrições e pior cenário\n" + (f.b4 || "—") + "\n\n" +
+            "## Minutos 9–10 · Piloto reversível & previsão falsificável\n" +
+            "- **Piloto / ação reversível:** " + (f.pilot || "—") + "\n" +
+            "- **Previsão falsificável:** " + (f.prediction || "—") + "\n" +
+            "- **O que faria mudar de ideia:** " + (f.change || "—") + "\n";
+          function done(){ $("auditFeedback").textContent = "Resumo copiado em Markdown. Cole onde quiser guardar."; toast("Resumo copiado (Markdown)."); }
+          function fallback(){
+            var ta = document.createElement("textarea");
+            ta.value = md; ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand("copy"); done(); }
+            catch(e){ $("auditFeedback").textContent = "Não foi possível copiar automaticamente. Selecione os campos e copie manualmente."; }
+            document.body.removeChild(ta);
+          }
+          if(navigator.clipboard && navigator.clipboard.writeText){
+            navigator.clipboard.writeText(md).then(done, fallback);
+          } else { fallback(); }
+        });
+        $("btnClear").addEventListener("click", function(){
+          ["f-title","f-context","b1","b2","b3","b4","f-pilot","f-prediction","f-change"].forEach(function(id){ $(id).value = ""; });
+          $("f-approach").selectedIndex = 0;
+          if(typeof lastAutoContext !== "undefined") lastAutoContext = "";
+          $("auditFeedback").textContent = "Campos limpos.";
+          updateProgress();
+        });
+
+        /* ---------- MÓDULO 02: Diagnóstico ---------- */
+        var QUESTIONS = [
+          "O processo é repetitivo e de alto volume?",
+          "Os dados necessários já estão organizados e acessíveis?",
+          "Um erro da IA nesse processo é barato e reversível?",
+          "Existe uma alternativa viável fora da mesa (processo manual, BPO, não fazer)?",
+          "A solução precisa escalar para outros processos depois?",
+          "O fornecedor conhece o seu processo melhor do que você?"
+        ];
+        var answers = [null, null, null, null, null, null];
+        var qWrap = $("diagQuestions");
+        QUESTIONS.forEach(function(q, i){
+          var row = document.createElement("div");
+          row.className = "q-row";
+          row.innerHTML = '<div class="q-text"><span class="q-num">Q' + (i+1) + '</span>' + esc(q) + '</div>' +
+            '<div class="seg" role="group" aria-label="Resposta da pergunta ' + (i+1) + '">' +
+            '<button data-q="' + i + '" data-v="unknown">Não sei</button>' +
+            '<button data-q="' + i + '" data-v="no">Não</button>' +
+            '<button data-q="' + i + '" data-v="yes">Sim</button></div>';
+          qWrap.appendChild(row);
+        });
+        qWrap.querySelectorAll(".seg button").forEach(function(btn){
+          btn.addEventListener("click", function(){
+            var i = Number(btn.getAttribute("data-q"));
+            answers[i] = btn.getAttribute("data-v");
+            qWrap.querySelectorAll('.seg button[data-q="' + i + '"]').forEach(function(b){ b.classList.toggle("sel", b === btn); });
+            runDiagnosis();
+          });
+        });
+        var APPROACH_INFO = {
+          buy:   { catchy: "Use o que já existe", name: "Comprar SaaS pronto", selectValue: "Comprar SaaS pronto", why: "Processo comum, dados em ordem e erro barato: o mercado já resolveu esse problema. Pague pela velocidade — e negocie a saída antes de assinar." },
+          hybrid:{ catchy: "Alugue a inteligência, construa o entorno", name: "Híbrido (APIs + camada própria)", selectValue: "Híbrido (APIs + camada própria)", why: "O processo importa e precisa escalar, mas o modelo em si é commodity. Alugue a inteligência e construa o entorno: seus dados e seu fluxo são o diferencial." },
+          build: { catchy: "Construa: é o seu fosso", name: "Construir interno", selectValue: "Construir interno", why: "Processo central, dados prontos e você conhece o processo melhor que qualquer fornecedor. Custo alto, controle total — só se sustenta com time dedicado." },
+          pilot: { catchy: "Pronto para piloto", name: "Piloto pago curto com fornecedor", selectValue: "Piloto pago com fornecedor", why: "Há incerteza demais para um contrato grande — inclusive sobre quem conhece melhor o processo. Um piloto de 30–60 dias com critério de sucesso escrito compra a informação que falta." },
+          data:  { catchy: "Arrume os dados antes", name: "Preparar os dados primeiro", selectValue: "Preparar dados primeiro", why: "Sem dados organizados e acessíveis, qualquer IA amplifica a bagunça. O primeiro projeto é de dados, não de IA — o resto vem depois, mais barato." },
+          wait:  { catchy: "Não automatize ainda", name: "Esperar e monitorar", selectValue: "Esperar e monitorar", why: "O custo do erro é alto e a alternativa atual funciona. Esperar com gatilhos definidos (preço, regulação, caso no seu setor) é uma decisão — não omissão." }
+        };
+        var lastAutoContext = "";
+        var ANSWER_LABEL = { yes: "Sim", no: "Não", unknown: "Não sei" };
+        function buildDiagSummary(info){
+          var lines = [];
+          lines.push("Diagnóstico (60s): " + info.catchy + " — " + info.name + ".");
+          var parts = [];
+          QUESTIONS.forEach(function(q, i){
+            if(answers[i] !== null) parts.push(q.replace(/\?$/, "") + ": " + ANSWER_LABEL[answers[i]] + ".");
+          });
+          lines.push(parts.join(" "));
+          lines.push(info.why);
+          return lines.join("\n");
+        }
+        function prefillAuditFromDiagnosis(info){
+          var sel = $("f-approach");
+          for(var i = 0; i < sel.options.length; i++){
+            if(sel.options[i].text === info.selectValue){ sel.selectedIndex = i; break; }
+          }
+          var summary = buildDiagSummary(info);
+          var ctx = $("f-context");
+          if(!ctx.value.trim() || ctx.value === lastAutoContext){
+            ctx.value = summary;
+            lastAutoContext = summary;
+          }
+          updateProgress();
+        }
+        function runDiagnosis(){
+          var answered = answers.filter(function(a){ return a !== null; }).length;
+          if(answered < 3){
+            $("diagName").textContent = "Não diagnosticado";
+            var apEl = $("diagApproach"); if(apEl) apEl.textContent = "";
+            $("diagWhy").textContent = "Responda ao menos 3 das 6 perguntas — faltam " + (3 - answered) + ". A recomendação aparece aqui, com a regra que a gerou.";
+            return;
+          }
+          var score = { buy:0, hybrid:0, build:0, pilot:0, data:0, wait:0 };
+          if(answers[0] === "yes"){ score.buy += 1; score.hybrid += 1; score.build += 1; }
+          if(answers[0] === "no"){ score.wait += 1; score.pilot += 1; }
+          if(answers[1] === "no"){ score.data += 3; }
+          if(answers[1] === "yes"){ score.buy += 1; score.hybrid += 1; score.build += 1; }
+          if(answers[2] === "no"){ score.wait += 2; score.pilot += 1; }
+          if(answers[2] === "yes"){ score.buy += 1; score.hybrid += 1; }
+          if(answers[3] === "yes"){ score.wait += 1; score.pilot += 1; }
+          if(answers[3] === "no"){ score.buy += 1; }
+          if(answers[4] === "yes"){ score.hybrid += 2; score.build += 2; }
+          if(answers[4] === "no"){ score.buy += 1; score.pilot += 1; }
+          if(answers[5] === "yes"){ score.pilot += 3; score.data += 1; }
+          if(answers[5] === "no"){ score.build += 1; score.hybrid += 1; }
+          var order = ["data", "pilot", "wait", "hybrid", "build", "buy"];
+          var best = order[0];
+          order.forEach(function(k){ if(score[k] > score[best]) best = k; });
+          var info = APPROACH_INFO[best];
+          $("diagName").textContent = info.catchy;
+          var approachEl = $("diagApproach");
+          if(approachEl) approachEl.textContent = info.name;
+          $("diagWhy").textContent = info.why + " (Regra transparente: cada resposta soma pontos às abordagens; dados desorganizados e assimetria a favor do fornecedor pesam mais, porque travam todo o resto.)";
+          prefillAuditFromDiagnosis(info);
+        }
+        var goAuditBtn = $("btnGoAudit");
+        if(goAuditBtn) goAuditBtn.addEventListener("click", function(){ goToModule(1); });
+
+        var APPROACHES = [
+          { catchy: "Use o que já existe", name: "Comprar SaaS pronto", structure: "O problema é comum e o mercado já resolveu. Você paga pela velocidade e transfere a manutenção.", reading: "O que acontece se o fornecedor dobrar o preço ou descontinuar?", example: "Transcrição e resumo de reuniões." },
+          { catchy: "Alugue a inteligência, construa o entorno", name: "Híbrido (APIs + camada própria)", structure: "O modelo é commodity; o seu diferencial está nos dados e no fluxo. Você aluga a inteligência e constrói o entorno.", reading: "Onde está o seu fosso: no modelo ou nos seus dados?", example: "Agente de atendimento treinado na sua base de conhecimento." },
+          { catchy: "Construa: é o seu fosso", name: "Construir interno", structure: "O processo é o coração do negócio e ninguém vende isso pronto. Custo alto, controle total.", reading: "Você tem time e dados para sustentar isso por anos?", example: "Precificação dinâmica no varejo." },
+          { catchy: "Pronto para piloto", name: "Piloto pago curto", structure: "Incerteza alta dos dois lados. Um piloto de 30–60 dias com critério de sucesso escrito compra informação.", reading: "Qual métrica, medida antes, decide se vira contrato?", example: "Triagem de e-mails do suporte por 45 dias." },
+          { catchy: "Arrume os dados antes", name: "Preparar os dados primeiro", structure: "Sem dados organizados, qualquer IA amplifica a bagunça. O primeiro projeto é de dados, não de IA.", reading: "Quem é o dono dos dados e qual o padrão mínimo?", example: "Unificar o cadastro de clientes antes do CRM inteligente." },
+          { catchy: "Não automatize ainda", name: "Esperar e monitorar", structure: "Custo de erro alto e tecnologia mudando rápido. Esperar com gatilhos definidos é uma decisão, não omissão.", reading: "Que sinal concreto (preço, regulação, caso no seu setor) muda a decisão?", example: "Aguardar a regulamentação setorial antes de automatizar crédito." }
+        ];
+        $("approachGrid").innerHTML = APPROACHES.map(function(a){
+          return '<div class="card approach-card"><h3>' + esc(a.catchy) + '</h3><p style="font-size:13px;font-weight:700;color:var(--muted);margin:2px 0 0">' + esc(a.name) + '</p><dl>' +
+            '<dt>Estrutura</dt><dd>' + esc(a.structure) + '</dd>' +
+            '<dt>Leitura rápida</dt><dd><strong>' + esc(a.reading) + '</strong></dd>' +
+            '<dt>Exemplo</dt><dd>' + esc(a.example) + '</dd></dl></div>';
+        }).join("");
+
+        /* ---------- MÓDULO 03: Tabs ---------- */
+        document.querySelectorAll(".tab-btn").forEach(function(btn){
+          btn.addEventListener("click", function(){
+            document.querySelectorAll(".tab-btn").forEach(function(b){ b.classList.toggle("active", b === btn); });
+            document.querySelectorAll(".tool-panel").forEach(function(p){ p.classList.remove("visible"); });
+            $("panel-" + btn.getAttribute("data-tab")).classList.add("visible");
+          });
+        });
+
+        /* ---------- MÓDULO 03A: Matriz ---------- */
+        function num(id){ var v = parseFloat($(id).value); return isNaN(v) ? 0 : v; }
+        function fmtNum(v){ return (Math.round(v * 10) / 10).toString().replace(".", ","); }
+        function runMatrix(){
+          var p = Number($("probSlider").value) / 100;
+          $("probOut").textContent = $("probSlider").value + "%";
+          var evAuto = p * num("m-aa-you") + (1 - p) * num("m-aw-you");
+          var evWait = p * num("m-wa-you") + (1 - p) * num("m-ww-you");
+          $("evAuto").textContent = fmtNum(evAuto);
+          $("evWait").textContent = fmtNum(evWait);
+          var diff = evAuto - evWait;
+          $("evDiff").textContent = (diff > 0 ? "+" : "") + fmtNum(diff);
+          ["cell-aa","cell-aw","cell-wa","cell-ww"].forEach(function(id){ $(id).classList.remove("hl"); });
+          if(diff > 0.001){ $("cell-aa").classList.add("hl"); $("cell-aw").classList.add("hl"); }
+          else if(diff < -0.001){ $("cell-wa").classList.add("hl"); $("cell-ww").classList.add("hl"); }
+          var txt;
+          if(diff > 0.001){
+            txt = "<strong>Automatizar agora tem o maior payoff esperado</strong> com essa probabilidade (" + fmtNum(evAuto) + " contra " + fmtNum(evWait) + "). Mas payoff esperado não é decisão: teste os extremos — o que acontece se o concorrente automatizar e o seu projeto atrasar seis meses?";
+          } else if(diff < -0.001){
+            txt = "<strong>Esperar tem o maior payoff esperado</strong> com essa probabilidade (" + fmtNum(evWait) + " contra " + fmtNum(evAuto) + "). Cuidado com o viés inverso: se a chance de o concorrente se mover for maior que a estimada, a conta vira rápido. Teste os extremos antes de concluir.";
+          } else {
+            txt = "<strong>Empate no payoff esperado.</strong> Quando os números empatam, decide o que a matriz não mostra: reversibilidade, custo de erro e velocidade de aprendizado. Um piloto pequeno desempata melhor que uma reunião longa.";
+          }
+          txt += " Atenção: matriz é fotografia de incentivos, não previsão — revise os payoffs com quem conhece o mercado, não com quem vende a ferramenta.";
+          $("matrixVerdict").innerHTML = txt;
+        }
+        ["m-aa-you","m-aa-other","m-aw-you","m-aw-other","m-wa-you","m-wa-other","m-ww-you","m-ww-other"].forEach(function(id){
+          $(id).addEventListener("input", runMatrix);
+        });
+        $("probSlider").addEventListener("input", runMatrix);
+        document.querySelectorAll("[data-prob]").forEach(function(btn){
+          btn.addEventListener("click", function(){ $("probSlider").value = btn.getAttribute("data-prob"); runMatrix(); });
+        });
+        runMatrix();
+
+        /* ---------- MÓDULO 03B: BATNA & ZOPA ---------- */
+        function runZopa(){
+          var batna = Number($("batnaSlider").value);
+          var prop = Number($("propSlider").value);
+          var meta = Number($("metaSlider").value);
+          if(meta < batna) meta = batna;
+          $("batnaOut").textContent = batna;
+          $("propOut").textContent = prop;
+          $("metaOut").textContent = meta;
+          $("segBatna").style.width = (batna / 200 * 100) + "%";
+          $("segZopa").style.width = ((meta - batna) / 200 * 100) + "%";
+          $("segTop").style.width = ((200 - meta) / 200 * 100) + "%";
+          $("zopaMarker").style.left = "calc(" + (prop / 200 * 100) + "% - 1px)";
+          $("zopaLabels").innerHTML =
+            '<div style="width:' + (batna / 200 * 100) + '%"><strong>Zona BATNA</strong><br />Abaixo de ' + batna + ': pior que a sua alternativa</div>' +
+            '<div style="width:' + ((meta - batna) / 200 * 100) + '%"><strong>Zona ZOPA</strong> (acordo possível)<br />' + batna + '–' + meta + '</div>' +
+            '<div style="width:' + ((200 - meta) / 200 * 100) + '%"><strong>Zona de excesso / ambição</strong><br />Acima de ' + meta + '</div>';
+          var margin = prop - batna;
+          $("negMargin").textContent = (margin > 0 ? "+" : "") + margin;
+          $("negBatna").textContent = batna;
+          $("negProp").textContent = prop;
+          $("negVsMeta").textContent = (prop - meta > 0 ? "+" : "") + (prop - meta);
+          var txt;
+          if(prop < batna){
+            txt = "<strong>A proposta está abaixo da sua BATNA (" + batna + "). Recuse.</strong> Aceitar significa pagar para ficar pior do que a sua alternativa atual. Fortaleça a alternativa — ou deixe o fornecedor melhorar a oferta.";
+          } else if(prop <= meta){
+            txt = "<strong>A proposta está dentro da ZOPA (" + batna + "–" + meta + "): acordo possível.</strong> Margem de " + margin + " sobre a sua BATNA. Negocie os termos que não aparecem no número: prazo, cláusula de saída, portabilidade dos dados e reajuste em dólar.";
+          } else {
+            txt = "<strong>A proposta supera a sua meta ambiciosa (" + meta + "). Feche rápido</strong> — mas confira o que está embutido: escopo, prazo de implantação e o que acontece na renovação. Oferta boa demais costuma cobrar depois.";
+          }
+          $("zopaVerdict").innerHTML = txt;
+        }
+        ["batnaSlider","propSlider","metaSlider"].forEach(function(id){ $(id).addEventListener("input", runZopa); });
+        runZopa();
+
+        /* ---------- MÓDULO 03C: Cenários ---------- */
+        function fmtBRL(v){ return "R$ " + v + " mil"; }
+        function runScenarios(){
+          var cost = Number($("costSlider").value);
+          var best = Number($("bestSlider").value);
+          var likely = Number($("likelySlider").value);
+          var worst = Number($("worstSlider").value);
+          $("costOut").textContent = fmtBRL(cost);
+          $("bestOut").textContent = fmtBRL(best);
+          $("likelyOut").textContent = fmtBRL(likely);
+          $("worstOut").textContent = fmtBRL(worst);
+          var avg = 0.25 * best + 0.5 * likely + 0.25 * worst;
+          $("scAvg").textContent = "R$ " + (Math.round(avg * 10) / 10).toString().replace(".", ",") + " mil";
+          $("scCost").textContent = fmtBRL(cost);
+          $("scSpread").textContent = fmtBRL(best - worst);
+          $("scPayback").textContent = likely > 0 ? (Math.round(cost / likely * 10) / 10).toString().replace(".", ",") + " anos" : "—";
+          var txt;
+          if(worst >= cost){
+            txt = "<strong>Defensável:</strong> mesmo no pior cenário, a economia anual (" + fmtBRL(worst) + ") cobre o custo base (" + fmtBRL(cost) + "). A decisão resiste ao estresse — avance com piloto e métrica pública.";
+          } else if(avg >= cost){
+            txt = "<strong>Defensável com ressalvas:</strong> a média ponderada (" + $("scAvg").textContent + ") cobre o custo, mas o pior cenário não cobre. Só avance com piloto pequeno, contrato curto e cláusula de saída — o plano B precisa existir antes do plano A.";
+          } else {
+            txt = "<strong>Não defensável nesses números:</strong> nem a média ponderada (" + $("scAvg").textContent + ") cobre o custo base (" + fmtBRL(cost) + "). Reduza o escopo, renegocie o preço ou volte ao Diagnóstico (Passo 1) — talvez a abordagem certa seja outra.";
+          }
+          $("scenarioVerdict").innerHTML = txt;
+        }
+        ["costSlider","bestSlider","likelySlider","worstSlider"].forEach(function(id){ $(id).addEventListener("input", runScenarios); });
+        runScenarios();
+
+        /* ---------- MÓDULO 04: Erros & Glossário ---------- */
+        var ERRORS = [
+          { t: "Comprar a demo, não o processo", a: "Avalie com 100 casos reais seus, em teste cego, antes de qualquer proposta." },
+          { t: "Ignorar a qualidade dos dados", a: "Antes do modelo, audite a base: completude, duplicidade e dono definido. IA sobre dado ruim só acelera o erro." },
+          { t: "Não medir a linha de base antes", a: "Fotografe o processo hoje (tempo, custo, erro). Sem o “antes”, todo “depois” é opinião." },
+          { t: "Automatizar o processo quebrado", a: "Conserte e simplifique o fluxo manual primeiro; automatizar bagunça produz bagunça em escala." },
+          { t: "Esquecer o câmbio e o custo recorrente em dólar", a: "Projete o custo em reais com o dólar 20% mais caro e o uso crescendo. Se a conta quebra no estresse, renegocie antes de assinar." },
+          { t: "Aceitar lock-in sem cláusula de saída", a: "Exija exportação completa dos dados e saída em até 90 dias, por escrito, antes de assinar — depois, ninguém concede." },
+          { t: "Piloto sem critério de sucesso", a: "Escreva a métrica, a meta e a data da decisão antes de começar. Piloto sem critério vira contrato por inércia." },
+          { t: "Ignorar LGPD e segurança", a: "Mapeie quais dados pessoais entram no modelo e onde são processados antes do piloto, com jurídico e segurança na mesa." },
+          { t: "Tratar IA como projeto de TI, não de operação", a: "O dono do projeto é quem responde pelo processo no dia a dia. Tecnologia apoia; a operação decide e colhe." },
+          { t: "Não registrar a previsão", a: "Escreva o que você espera, com número e prazo, antes de decidir — use o Diário de Previsões (Módulo 05). É o único jeito de aprender com o resultado." }
+        ];
+        $("errorsList").innerHTML = ERRORS.map(function(e, i){
+          return '<details class="acc"><summary><span class="n">' + (i + 1 < 10 ? "0" : "") + (i + 1) + '</span>' + esc(e.t) + '</summary><div class="acc-body"><strong>Antídoto:</strong> ' + esc(e.a) + '</div></details>';
+        }).join("");
+
+        var GLOSSARY = [
+          { t: "Agente de IA", d: "Software que usa um modelo de IA para executar uma sequência de tarefas com alguma autonomia — buscar dados, decidir o próximo passo, agir — em vez de só responder a uma pergunta." },
+          { t: "LLM", d: "Modelo de linguagem de grande escala (como GPT, Claude ou Qwen): sistema treinado em enormes volumes de texto que interpreta e gera linguagem. É o “motor” por trás da maioria das ferramentas de IA generativa." },
+          { t: "RAG", d: "Técnica que conecta o modelo aos seus documentos na hora de responder, para ele usar as suas fontes — e citá-las — em vez de depender só do que memorizou no treinamento." },
+          { t: "Fine-tuning", d: "Treinamento adicional de um modelo com exemplos seus, para ajustar o comportamento a um domínio, formato ou estilo específico. Poderoso, mas raramente é o primeiro passo certo." },
+          { t: "Token", d: "A unidade em que os modelos contam texto: pedaços de palavras. É por token que se mede — e se cobra — o uso das APIs; textos longos custam mais, sempre." },
+          { t: "Janela de contexto", d: "A quantidade máxima de texto que o modelo consegue “enxergar” de uma vez numa conversa ou documento. Passou da janela, ele esquece o começo." },
+          { t: "Alucinação", d: "Quando o modelo gera uma informação falsa com tom de certeza. Acontece em todos os modelos; processos críticos precisam de verificação humana ou de fonte." },
+          { t: "Inferência", d: "O momento em que o modelo já treinado gera uma resposta. É a inferência que você paga a cada chamada de API — e é onde mora o custo recorrente em dólar." },
+          { t: "Piloto (POC)", d: "Teste pequeno, com prazo e critério de sucesso escritos antes de começar, para gerar evidência real antes de qualquer contrato maior. POC sem critério é só uma demo longa." },
+          { t: "TCO", d: "Custo total de propriedade: licença, API, integração, treinamento, manutenção e o tempo da sua equipe, somados em reais no horizonte inteiro do contrato." },
+          { t: "Lock-in", d: "Dependência que torna caro ou inviável trocar de fornecedor: dados presos, formatos proprietários, contrato longo sem saída. Negocia-se antes de entrar, nunca depois." },
+          { t: "Linha de base", d: "A foto medida do processo antes da IA: tempo, custo e taxa de erro de hoje. É contra ela — e só contra ela — que qualquer resultado se compara." }
+        ];
+        $("glossaryList").innerHTML = GLOSSARY.map(function(g){
+          return '<details class="acc"><summary>' + esc(g.t) + '</summary><div class="acc-body" style="padding-left:18px">' + esc(g.d) + '</div></details>';
+        }).join("");
+      })();
+    </script>
+  </body>
+</html>
