@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PapayaNews · Lo que cambió en IA esta semana, para Brasil</title>
+<meta name="description" content="Newsletter gratuita de los domingos con lo que realmente cambió en IA: grandes tecnológicas, startups, China, investigación y herramientas. Con fuente y fecha en todo, sin exageración.">
+<link rel="canonical" href="https://thepapayanews.com/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://thepapayanews.com/">
+<link rel="alternate" hreflang="en" href="https://thepapayanews.com/en/">
+<link rel="alternate" hreflang="es" href="https://thepapayanews.com/es/">
+<link rel="alternate" hreflang="x-default" href="https://thepapayanews.com/">
+<link rel="icon" type="image/png" href="/logo-mamao.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thepapayanews.com/es/">
+<meta property="og:title" content="PapayaNews · Lo que cambió en IA esta semana, para Brasil">
+<meta property="og:description" content="Gratis todos los domingos. Grandes tecnológicas, startups, China, investigación y herramientas, sin exageración.">
+<meta property="og:image" content="https://thepapayanews.com/mascotes.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#FF7300; --orange-dark:#E05F00; --black:#111111; --ink:#1c1c1c;
+    --gray:#5c5c5c; --line:#e8e4de; --bg:#fffdf9; --card:#ffffff; --soft:#FFF4E8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;background:rgba(255,253,249,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:10}
+  .bar{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}
+  .logo{font-weight:900;font-size:24px;letter-spacing:-.5px;text-decoration:none;display:inline-flex;align-items:center;gap:9px;color:var(--black)}
+  .logo span{color:var(--orange)}
+  .logo-mark{height:36px;width:auto;display:block}
+  .foot-mark{height:20px;width:auto;vertical-align:-5px;margin-right:7px}
+  .flogo{font-weight:900;color:var(--black)}
+  .flogo em{font-style:normal;color:var(--orange)}
+  nav{display:flex;gap:22px;font-size:15px;font-weight:600}
+  nav a{text-decoration:none;color:var(--ink)}
+  nav a:hover{color:var(--orange-dark)}
+  .lang{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;white-space:nowrap}
+  .lang a{text-decoration:none;color:var(--gray)}
+  .lang a:hover{color:var(--orange-dark)}
+  .lang a.on{color:var(--orange-dark);text-decoration:underline;text-underline-offset:3px}
+  .lang .lsep{color:var(--line);font-weight:400}
+  .btn{display:inline-block;background:var(--orange);color:#fff;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:999px;font-size:15px;border:2px solid var(--orange);transition:.15s}
+  .btn:hover{background:var(--orange-dark);border-color:var(--orange-dark)}
+  .btn.ghost{background:transparent;color:var(--black);border-color:var(--black)}
+  .btn.ghost:hover{background:var(--black);color:#fff}
+  .btn.small{padding:8px 16px;font-size:14px}
+  .hero{padding:56px 0 40px;border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+  .kicker{color:var(--orange-dark);font-weight:800;text-transform:uppercase;letter-spacing:1.5px;font-size:13px;margin-bottom:14px}
+  h1{font-family:"Playfair Display",Georgia,serif;font-size:42px;line-height:1.1;letter-spacing:-.5px;font-weight:900;color:var(--black)}
+  h1 em{font-style:normal;color:var(--orange)}
+  .hero p.lead{margin:18px 0 22px;font-size:19px;color:var(--gray);max-width:34em}
+  .embedbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;max-width:520px}
+  .embedbox iframe{width:100%;height:150px;border:0;border-radius:10px;display:block}
+  .proof{margin-top:14px;font-size:15px;color:var(--ink)}
+  .proof b{color:var(--black)}
+  .hero .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px}
+  .hero img{width:100%;border-radius:20px;border:1px solid var(--line);display:block}
+  .stats{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
+  .stat b{display:block;font-size:22px;color:var(--black)}
+  .stat span{font-size:13px;color:var(--gray)}
+  section{padding:52px 0}
+  section[id],div[id="topo"]{scroll-margin-top:118px}
+  section h2{font-family:"Playfair Display",Georgia,serif;font-size:30px;font-weight:800;letter-spacing:-.3px;color:var(--black);margin-bottom:8px}
+  section .sub{color:var(--gray);font-size:17px;margin-bottom:28px;max-width:46em}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px}
+  .card .tag{align-self:flex-start;background:var(--soft);color:var(--orange-dark);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:1px;padding:4px 10px;border-radius:999px}
+  .card .tag.premium{background:var(--black);color:#fff}
+  .card h3{font-size:20px;font-weight:800;color:var(--black)}
+  .card p{color:var(--gray);font-size:15px;flex:1}
+  .card a.more{font-weight:700;color:var(--orange-dark);text-decoration:none}
+  .front{flex-direction:row;gap:16px;align-items:stretch;padding:20px}
+  .fday{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:74px;border-radius:12px;color:#fff;padding:14px 6px;text-align:center}
+  .fday b{font-size:19px;letter-spacing:.5px;line-height:1}
+  .fday span{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;opacity:.95}
+  .f1 .fday{background:var(--orange)}
+  .f2 .fday{background:var(--black)}
+  .f3 .fday{background:var(--orange-dark)}
+  .fbody{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+  .fbody p{flex:1}
+  .prod-img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+  .plans{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .plan h3{font-size:22px}
+  .plan h3 small{font-size:15px;color:var(--gray);font-weight:600}
+  .plan ul{list-style:none;display:flex;flex-direction:column;gap:8px;flex:1}
+  .plan li{font-size:15px;color:var(--gray)}
+  .plan li b{color:var(--black)}
+  .plan li.no{opacity:.55}
+  .plan .btn{margin-top:14px;text-align:center}
+  .plan.destaque-plano{border:2px solid var(--orange)}
+  .anchor{font-size:17px;color:var(--gray);margin-bottom:28px;max-width:46em}
+  .anchor b{color:var(--orange-dark)}
+  .previa-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px}
+  .previa-item{border-top:1px solid var(--line);padding:16px 0}
+  .previa-item h4{font-size:18px;color:var(--black);margin-bottom:4px}
+  .previa-item .src{font-size:13px;color:var(--orange-dark);font-weight:700;margin-bottom:4px}
+  .previa-item p{font-size:15px;color:var(--gray)}
+  .fp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+  .fp div{background:var(--soft);border-radius:12px;padding:16px}
+  .fp h5{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--orange-dark);margin-bottom:6px}
+  .fp p{font-size:14px;color:var(--ink)}
+  .trigger{margin-top:22px;font-size:16px;color:var(--gray)}
+  .trigger a{color:var(--orange-dark);font-weight:700}
+  .quote{font-size:18px;color:var(--black);font-weight:600;line-height:1.45;flex:1}
+  .bigstat{font-size:34px;font-weight:900;color:var(--orange-dark)}
+  @media (max-width:760px){.plans{grid-template-columns:1fr}.fp{grid-template-columns:1fr}.previa-card{padding:22px}}
+  .card a.more:hover{text-decoration:underline}
+  .price{font-size:26px;font-weight:900;color:var(--black)}
+  .price small{font-size:14px;color:var(--gray);font-weight:600}
+  .cross{font-size:14px;color:var(--gray)}
+  .cross a{color:var(--orange-dark);font-weight:700}
+  .feature{background:var(--black);color:#fff;border-radius:20px;padding:36px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+  .feature .kicker{color:var(--orange)}
+  .feature h3{font-size:28px;font-weight:900;line-height:1.2;margin-bottom:10px}
+  .feature p{color:#cfcfcf;max-width:38em}
+  .feature .btn{white-space:nowrap}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .duo-card{border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+  .duo-card h3{font-size:24px;font-weight:900;line-height:1.2}
+  .duo-card p{flex:1;font-size:15.5px}
+  .duo-card.dark{background:var(--black);color:#fff}
+  .duo-card.dark p{color:#cfcfcf}
+  .duo-card.orange{background:var(--orange);color:#fff}
+  .duo-card.orange p{color:#fff}
+  .duo-card.light{background:var(--card);border:1px solid var(--line);color:var(--black)}
+  .duo-card.light p{color:var(--gray)}
+  .tag-duo{font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:1px;background:var(--soft);color:var(--orange-dark);padding:4px 10px;border-radius:999px}
+  .tag-duo.light{background:rgba(255,255,255,.22);color:#fff}
+  .btn.white{background:#fff;color:var(--black);border-color:#fff}
+  .btn.white:hover{background:var(--black);color:#fff;border-color:var(--black)}
+  .ed-date{font-size:13px;color:var(--orange-dark);font-weight:700}
+  .sel-wrap{display:flex;gap:22px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 30px;flex-wrap:wrap}
+  .sel-logos{display:flex;gap:10px;align-items:center}
+  .sel-logos img{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);object-fit:cover;background:#fff;display:block}
+  .sel-txt{flex:1;min-width:240px}
+  .sel-txt h3{font-size:23px;font-weight:900;color:var(--black);margin-bottom:6px}
+  .sel-txt p{color:var(--gray);font-size:15.5px}
+  @media (max-width:760px){.sel-wrap{padding:20px}}
+  .duo.trio{grid-template-columns:repeat(3,1fr)}
+  @media (max-width:820px){.duo.trio{grid-template-columns:1fr}}
+  .cards.loja{grid-template-columns:repeat(4,1fr)}
+  @media (max-width:1000px){.cards.loja{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.cards.loja{grid-template-columns:1fr}}
+  .author-strip{border-bottom:1px solid var(--line);background:#fff}
+  .author-in{display:flex;gap:16px;align-items:center;padding-top:18px;padding-bottom:18px}
+  .author-in img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid var(--orange);flex:none}
+  .author-in p{font-size:15.5px;color:var(--gray)}
+  .author-in p b{color:var(--black)}
+  .author-in a{color:var(--orange-dark);font-weight:700;text-decoration:none}
+  .author-in a:hover{text-decoration:underline}
+  .band{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .socials{display:flex;gap:12px;flex-wrap:wrap}
+  .socials a{border:1.5px solid var(--black);border-radius:999px;padding:10px 18px;font-weight:700;text-decoration:none;font-size:15px;background:#fff}
+  .socials a:hover{background:var(--black);color:#fff}
+  .about{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start}
+  .about .photo{width:150px;height:150px;border-radius:50%;object-fit:cover;border:3px solid var(--orange)}
+  .about p{color:var(--gray);font-size:16.5px;max-width:46em;margin-bottom:12px}
+  .about p b{color:var(--ink)}
+  .final-cta{text-align:center}
+  .final-cta .embedbox{margin:18px auto 0}
+  .final-cta .proof{text-align:center}
+  footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--gray);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  @media (max-width:820px){
+    .hero-grid,.feature,.about,.duo{grid-template-columns:1fr}
+    .cards{grid-template-columns:1fr}
+    h1{font-size:32px}
+    .bar{flex-wrap:wrap;flex-direction:row;align-items:center;padding:10px 0 4px;gap:10px}
+    .logo{font-size:21px}
+    .logo-mark{height:30px}
+    nav{order:3;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:15px;font-size:13.5px;padding:4px 2px 8px;white-space:nowrap;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 93%,transparent);mask-image:linear-gradient(to right,#000 93%,transparent)}
+    nav::-webkit-scrollbar{display:none}
+    .lang{font-size:12px;gap:5px}
+    .about .photo{width:110px;height:110px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="/es/"><img class="logo-mark" src="/logo-mamao.png" alt="Papaya, símbolo de PapayaNews"><span class="wm">Papaya<span>News</span></span></a>
+    <nav>
+      <a href="#frentes">Frentes</a>
+      <a href="#comecar">Ediciones</a>
+      <a href="/selecao">Selección</a>
+      <a href="#podcast">Podcast</a>
+      <a href="#lojinha">Tiendita</a>
+      <a href="#sobre">Acerca</a>
+    </nav>
+    <div class="lang" aria-label="Idioma"><a href="/">PT</a><span class="lsep">|</span><a href="/en/">EN</a><span class="lsep">|</span><a href="/es/" class="on">ES</a></div>
+    <a class="btn small" href="https://thepapayanews.substack.com/subscribe" target="_blank" rel="noopener">Suscribirse gratis</a>
+  </div>
+</header>
+
+<div class="hero" id="topo">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker">Newsletter · Podcast · Curaduría práctica</div>
+      <h1>Lo que realmente cambió en IA esta semana, y qué hacer con eso <em>en Brasil</em>.</h1>
+      <p class="lead">Grandes tecnológicas, startups, China, investigación y herramientas, con fuente y fecha en todo y sin exageración. Gratis todos los domingos, para quienes venden, construyen y deciden con tecnología.</p>
+      <div class="embedbox">
+        <iframe src="https://thepapayanews.substack.com/embed" title="Suscribirse a PapayaNews" loading="lazy"></iframe>
+      </div>
+      <p class="proof">Únete a <b>más de 2.000 lectores</b>. Una edición cada domingo, cancela cuando quieras.</p>
+      <div class="cta-row">
+        <a class="btn ghost" href="https://thepapayanews.substack.com/p/ligado-por-padrao-a-ia-chegou-como" target="_blank" rel="noopener">Leer la edición de esta semana</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>2.000+</b><span>lectores en PapayaNews</span></div>
+        <div class="stat"><b>3×</b><span>ediciones por semana</span></div>
+        <div class="stat"><b>120+</b><span>herramientas curadas en Garimpo Pro</span></div>
+      </div>
+    </div>
+    <div>
+      <video id="heroLoop" poster="/loop-poster.jpg" muted loop playsinline preload="metadata" aria-label="Pixel, el gato naranja con auriculares de realidad virtual, y Bento, el shih tzu con corona dorada, jugando videojuegos en el sofá — las mascotas de PapayaNews" style="width:100%;border-radius:20px;border:1px solid var(--line);display:block"></video>
+      <script>
+        (function(){
+          var v=document.getElementById('heroLoop');
+          if(!v) return;
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if(reduce) return;
+          var parts=['/loop-mascotes.mp4.part0','/loop-mascotes.mp4.part1','/loop-mascotes.mp4.part2','/loop-mascotes.mp4.part3','/loop-mascotes.mp4.part4'];
+          Promise.all(parts.map(function(p){ return fetch(p).then(function(r){ return r.arrayBuffer(); }); }))
+            .then(function(bufs){
+              v.src = URL.createObjectURL(new Blob(bufs, {type:'video/mp4'}));
+              if('IntersectionObserver' in window){
+                new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ v.play().catch(function(){}); } else { v.pause(); } }); },{threshold:.15}).observe(v);
+              } else { v.play().catch(function(){}); }
+            })
+            .catch(function(){});
+        })();
+      </script>
+    </div>
+  </div>
+</div>
+
+<div class="author-strip">
+  <div class="wrap author-in">
+    <img src="/igor.jpg" alt="Foto de Igor Castroviejo, fundador de PapayaNews" width="54" height="54">
+    <p><b>Igor Castroviejo</b> · Más de 15 años vendiendo tecnología e IA a grandes empresas en Brasil y América Latina. Fundador de PapayaNews y líder del capítulo São Paulo/Brasil de The Collective AI. <a href="#sobre">Conocer al autor →</a></p>
+  </div>
+</div>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Quien lee, recomienda</h2>
+    <p class="sub">Testimonios reales de lectores de PapayaNews, diciembre de 2026.</p>
+    <style>
+      .reco-stage{display:grid}
+      .reco-item{grid-area:1/1;opacity:0;transform:translateY(8px);transition:opacity .7s ease,transform .7s ease;pointer-events:none;text-align:center;padding:8px 12px;align-self:start}
+      .reco-item.on{opacity:1;transform:none;pointer-events:auto}
+      .reco-item .q{font-family:"Playfair Display",serif;font-size:clamp(18px,3.2vw,27px);line-height:1.45;font-style:italic}
+      .reco-item .a{margin-top:14px;font-size:14px;letter-spacing:.02em;opacity:.75}
+      .reco-dots{display:flex;gap:8px;justify-content:center;margin:6px 0 26px}
+      .reco-dots button{width:9px;height:9px;border-radius:50%;border:1px solid #FF7300;background:transparent;cursor:pointer;padding:0}
+      .reco-dots button.on{background:#FF7300}
+      @media (prefers-reduced-motion: reduce){.reco-item{transition:none}}
+    </style>
+    <div class="reco-stage" id="recoStage">
+      <div class="reco-item on">
+        <p class="q">“Es la newsletter de IA que realmente abro. Directa, sin exageración y con lo que cambia en la práctica para quien construye de verdad.”</p>
+        <p class="a">Gustavo Lopes · Estratega de Marketing B2B y cofundador de PersonaLab</p>
+      </div>
+      <div class="reco-item">
+        <p class="q">“Lo que me gusta de PapayaNews es que va más allá de las noticias y lanzamientos de IA, aportando contexto y una visión más amplia de lo que está pasando en el mercado. Es una buena forma de seguir el área sin quedarse solo en la exageración.”</p>
+        <p class="a">Elisa Terumi · Investigadora y creadora de contenido sobre IA · PhD · LinkedIn Top Voice</p>
+      </div>
+      <div class="reco-item">
+        <p class="q">“PapayaNews es una newsletter que conduce a un viaje hacia atrás y hacia adelante en el tiempo, conectando temas del pasado, el presente y el futuro de la Inteligencia Artificial.”</p>
+        <p class="a">Wendell Barreto · AI Engineer &amp; Forward Deployed Engineer</p>
+      </div>
+      <div class="reco-item">
+        <p class="q">“Me gusta mucho la forma en que traes la información: se pueden ver los diferentes puntos de vista y analizar las consecuencias de cada elección en el corto y el largo plazo.”</p>
+        <p class="a">Agnaldo de Souza Gabriel · Analista de Sistemas Sénior en Empro</p>
+      </div>
+      <div class="reco-item">
+        <p class="q">“Sigue con este trabajo, porque generas mucho valor para el lector.”</p>
+        <p class="a">Lector de PapayaNews · área de Marketing y contenido</p>
+      </div>
+    </div>
+    <div class="reco-dots" id="recoDots"></div>
+    <script>
+      (function(){
+        var items=[].slice.call(document.querySelectorAll('#recoStage .reco-item'));
+        var dots=document.getElementById('recoDots'); var cur=0,timer=null;
+        items.forEach(function(_,i){var b=document.createElement('button');b.setAttribute('aria-label','Testimonio '+(i+1));if(i===0)b.className='on';b.addEventListener('click',function(){go(i);restart();});dots.appendChild(b);});
+        function go(i){items[cur].classList.remove('on');dots.children[cur].classList.remove('on');cur=i;items[cur].classList.add('on');dots.children[cur].classList.add('on');}
+        function restart(){if(timer)clearInterval(timer);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){timer=setInterval(function(){go((cur+1)%items.length);},6000);}}
+        var st=document.getElementById('recoStage');st.addEventListener('mouseenter',function(){if(timer)clearInterval(timer);});st.addEventListener('mouseleave',restart);
+        restart();
+      })();
+    </script>
+    <div class="cards" style="grid-template-columns:repeat(2,1fr)">
+      <div class="card">
+        <div class="bigstat">9,7 de 10</div>
+        <p>es la probabilidad media de que un lector recomiende PapayaNews a un colega.</p>
+      </div>
+      <div class="card">
+        <p class="quote">Curaduría práctica de herramientas y casos de Brasil.</p>
+        <p>Es lo que los lectores dicen valorar más en PapayaNews — por eso las herramientas verificadas y los casos brasileños aparecen en toda la programación.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="frentes">
+  <div class="wrap">
+    <h2>Los tres frentes</h2>
+    <p class="sub">El domingo es gratis para todos. Miércoles y viernes son del Premium.</p>
+    <div class="cards">
+      <div class="card front f1">
+        <div class="fday"><b>DOM</b><span>Gratis</span></div>
+        <div class="fbody">
+          <h3>PapayaNews</h3>
+          <p>La semana de la IA en una sola lectura: grandes tecnológicas, startups, investigación, herramientas y cursos — siempre con el ángulo de lo que cambia en Brasil.</p>
+          <a class="more" href="https://thepapayanews.substack.com" target="_blank" rel="noopener">Leer en Substack →</a>
+        </div>
+      </div>
+      <div class="card front f2">
+        <div class="fday"><b>MIÉ</b><span>Premium</span></div>
+        <div class="fbody">
+          <h3>AI Venture</h3>
+          <p>Startups de IA evaluadas con nota y criterio: fundador verificable, producto real y lo que la tesis significa para quien vende tecnología en América Latina.</p>
+          <a class="more" href="https://thepapayanews.substack.com/subscribe" target="_blank" rel="noopener">Conocer el Premium →</a>
+        </div>
+      </div>
+      <div class="card front f3">
+        <div class="fday"><b>VIE</b><span>Premium</span></div>
+        <div class="fbody">
+          <h3>China Dispatch</h3>
+          <p>La newsletter brasileña dedicada a la IA china: una tesis por edición, citas con fuente y fecha, un caso brasileño concreto y las señales a monitorear.</p>
+          <a class="more" href="https://thepapayanews.substack.com/subscribe" target="_blank" rel="noopener">Conocer el Premium →</a>
+        </div>
+      </div>
+    </div>
+    <style>
+      #frentes .front{transition:transform .6s ease,box-shadow .6s ease,border-color .6s ease,opacity .6s ease}
+      #frentes .front.lit{border-color:#FF7300;box-shadow:0 14px 34px rgba(255,115,0,.20);transform:translateY(-4px)}
+      #frentes.cycling .front:not(.lit){opacity:.78}
+      @media (prefers-reduced-motion: reduce){#frentes .front{transition:none}}
+    </style>
+    <script>
+      (function(){
+        var sec=document.getElementById('frentes');
+        if(!sec) return;
+        var fronts=[].slice.call(sec.querySelectorAll('.front'));
+        if(fronts.length<2) return;
+        if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var i=0, timer=null;
+        function light(){ fronts.forEach(function(f,j){ f.classList.toggle('lit', j===i); }); sec.classList.add('cycling'); }
+        function step(){ i=(i+1)%fronts.length; light(); }
+        function start(){ if(!timer){ light(); timer=setInterval(step,3000); } }
+        function stop(){ if(timer){ clearInterval(timer); timer=null; } fronts.forEach(function(f){ f.classList.remove('lit'); }); sec.classList.remove('cycling'); }
+        sec.addEventListener('mouseenter', stop);
+        sec.addEventListener('mouseleave', start);
+        sec.addEventListener('focusin', stop);
+        sec.addEventListener('focusout', start);
+        document.addEventListener('visibilitychange', function(){ document.hidden ? stop() : start(); });
+        start();
+      })();
+    </script>
+  </div>
+</section>
+
+<section id="planos" style="padding-top:0">
+  <div class="wrap">
+    <h2>Gratis × Premium</h2>
+    <p class="anchor">Solo el <b>Garimpo Pro cuesta R$ 29,90</b> por separado. En el Premium — mensual o anual — viene <b>incluido</b>, junto con las ediciones de miércoles y viernes.</p>
+    <div class="plans">
+      <div class="card plan">
+        <span class="tag">Gratis</span>
+        <h3>R$ 0</h3>
+        <ul>
+          <li><b>✓</b> PapayaNews — la edición del domingo</li>
+          <li><b>✓</b> Podcast en Spotify</li>
+          <li><b>✓</b> Comunidad en WhatsApp</li>
+          <li class="no">— AI Venture (miércoles)</li>
+          <li class="no">— China Dispatch (viernes)</li>
+          <li class="no">— Garimpo Pro</li>
+        </ul>
+        <a class="btn ghost" href="https://thepapayanews.substack.com/subscribe" target="_blank" rel="noopener">Suscribirse gratis</a>
+      </div>
+      <div class="card plan destaque-plano">
+        <span class="tag premium">Premium</span>
+        <h3>R$ 15/mes <small>o R$ 150/año</small></h3>
+        <p class="cross">En el anual, 2 meses gratis. Y el Garimpo Pro (R$ 29,90) viene incluido en todo el Premium, mensual o anual.</p>
+        <ul>
+          <li><b>✓</b> Todo lo del plan gratis</li>
+          <li><b>✓</b> AI Venture — startups con nota y criterio</li>
+          <li><b>✓</b> China Dispatch — la IA china, con caso brasileño</li>
+          <li><b>✓</b> Garimpo Pro incluido</li>
+          <li><b>✓</b> Material Premium mensual</li>
+        </ul>
+        <a class="btn" href="https://thepapayanews.substack.com/subscribe" target="_blank" rel="noopener">Probar 7 días gratis</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="comecar" style="padding-top:0">
+  <div class="wrap">
+    <h2>Lee las ediciones</h2>
+    <p class="sub">Una lectura abierta de cada frente: la del domingo es gratis para siempre; las de miércoles y viernes son muestras abiertas del Premium.</p>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">DOM · Gratis</span>
+        <h3>Encendida por defecto: la IA llegó como regalo con las pilas incluidas</h3>
+        <p class="ed-date">20 de diciembre de 2026</p>
+        <p>Microsoft, Google, OpenAI y Adobe activaron la IA por defecto en la misma semana — los plazos de enero y qué hacer el lunes en Brasil.</p>
+        <a class="more" href="https://thepapayanews.substack.com/p/ligado-por-padrao-a-ia-chegou-como" target="_blank" rel="noopener">Leer la edición →</a>
+      </div>
+      <div class="card">
+        <span class="tag">AI Venture · Premium — muestra abierta</span>
+        <h3>Wellness, el mercado de R$ 712 mil millones que la IA está empezando a organizar</h3>
+        <p class="ed-date">15 de diciembre de 2026 · edición especial, publicada el martes</p>
+        <p>La edición especial de AI Venture, abierta para todos: sueño, nutrición, salud mental, longevidad y bienestar en el interior — 5 negocios de IA evaluados con nota y criterio.</p>
+        <a class="more" href="https://thepapayanews.substack.com/p/wellness-o-mercado-de-r-712-bilhoes" target="_blank" rel="noopener">Leer la edición abierta →</a>
+      </div>
+      <div class="card">
+        <span class="tag">VIE · China Dispatch #08 · edición abierta</span>
+        <h3>Huawei abrió la puerta del centro de datos. Pero solo una rendija.</h3>
+        <p class="ed-date">18 de diciembre de 2026</p>
+        <p>Huawei superó el millón de chips de IA y ya alquila sus clústeres fuera de China. El detalle que importa para Brasil está en lo que no está vendiendo.</p>
+        <a class="more" href="https://thepapayanews.substack.com/p/a-huawei-abriu-a-porta-do-data-center" target="_blank" rel="noopener">Leer la edición →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="feature">
+      <div>
+        <div class="kicker">Destacado · Edición del domingo</div>
+        <h3>Encendida por defecto: la IA llegó como regalo con las pilas incluidas</h3>
+        <p>Microsoft, Google, OpenAI y Adobe activaron la IA por defecto en la misma semana — los plazos de enero y qué hacer el lunes en Brasil.</p>
+      </div>
+      <a class="btn" href="https://thepapayanews.substack.com/p/ligado-por-padrao-a-ia-chegou-como" target="_blank" rel="noopener">Leer la edición</a>
+    </div>
+  </div>
+</section>
+<section id="selecao" style="padding-top:0">
+  <div class="wrap">
+    <h2>Selección de la semana</h2>
+    <p class="sub">La curaduría abierta de PapayaNews en Hugging Face y GitHub: cinco proyectos verificados cada martes, para leer y consultar cuando quieras.</p>
+    <div class="sel-wrap">
+      <div class="sel-logos">
+        <img src="/selecao-01/assets/amazon.jpg" alt="Logo de Amazon" width="44" height="44" loading="lazy">
+        <img src="/selecao-01/assets/thinkingmachines.png" alt="Logo de Thinking Machines Lab" width="44" height="44" loading="lazy">
+        <img src="/selecao-01/assets/hindsight.png" alt="Logo de Hindsight AI" width="44" height="44" loading="lazy">
+        <img src="/selecao-01/assets/langbot.png" alt="Logo de LangBot" width="44" height="44" loading="lazy">
+        <img src="/selecao-01/assets/weave.png" alt="Logo de Weave" width="44" height="44" loading="lazy">
+      </div>
+      <div class="sel-txt">
+        <h3>Selección PapayaNews — cada martes</h3>
+        <p>Cinco proyectos abiertos de Hugging Face y GitHub, verificados uno a uno, con caso de uso en Brasil y el punto débil de cada uno. Lectura abierta, para siempre, aquí en el sitio.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn" href="/selecao-01">Leer la edición de la semana</a>
+        <a class="btn ghost" href="/selecao">Ver todas las ediciones</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ferramentas" style="padding-top:0">
+  <div class="wrap">
+    <h2>Para ir más allá de la lectura</h2>
+    <p class="sub">PapayaNews también trabaja para ti: audita tu decisión de IA y premia a quien trae lectores.</p>
+    <div class="duo trio">
+      <div class="duo-card dark">
+        <span class="tag-duo">Herramienta · Gratis</span>
+        <h3>¿Vas a decidir sobre IA? Audítalo en 10 minutos</h3>
+        <p>Diagnóstico en 60 segundos y la auditoría completa de tu decisión, con la vara de PapayaNews: hecho antes que promesa, piloto antes que escala, la cuenta en reales.</p>
+        <a class="btn" href="https://thepapayanews.com/auditoria">Hacer la auditoría →</a>
+      </div>
+      <div class="duo-card light">
+        <span class="tag-duo">Programa de referidos</span>
+        <h3>Recomienda y gana Premium</h3>
+        <p>Comparte tu enlace personal: con 3 referidos, 1 mes de Premium; con 10, 3 meses + el Garimpo Pro; con 25, un año entero.</p>
+        <a class="btn" href="https://thepapayanews.com/indicar">Ver cómo funciona →</a>
+      </div>
+      <div class="duo-card light">
+        <span class="tag-duo">Para empresas</span>
+        <h3>PapayaNews para tu empresa</h3>
+        <p>La newsletter de IA como beneficio y capacitación continua para tus empleados — con piloto gratuito de 60 días para un equipo de tu empresa.</p>
+        <a class="btn" href="https://thepapayanews.com/empresas">Conocer la propuesta →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>El estándar de cada edición</h2>
+    <p class="sub">Cada edición de PapayaNews sale con el mismo compromiso, punto por punto — es lo que separa la curaduría del ruido.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Fuente y fecha en todo</h3>
+        <p>Cada punto dice de dónde vino y cuándo pasó. Sin fuente, no entra; con fecha vieja, entra marcado como antiguo.</p>
+      </div>
+      <div class="card">
+        <h3>Hecho × promesa</h3>
+        <p>Lo que ya es hecho queda separado de lo que todavía es promesa, para que no decidas sobre un anuncio de escenario.</p>
+      </div>
+      <div class="card">
+        <h3>“Lo que importa para ti”</h3>
+        <p>Cada punto cierra con la consecuencia práctica para quien vende, construye y decide con tecnología en Brasil.</p>
+      </div>
+    </div>
+    <div class="previa-card" style="margin-top:22px">
+      <div class="previa-item" style="border-top:none;padding-top:0">
+        <div class="src">Muestra real · Edición del domingo, 13 de diciembre de 2026</div>
+        <h4>California ordena a los organismos públicos tener un plan para apagar la IA en hasta 72 horas</h4>
+        <p class="src">11 de diciembre de 2026 · TokenPost y decreto N-16-26 del gobierno de California</p>
+        <p>El gobernador Gavin Newsom firmó un decreto que obliga a las agencias estatales a preparar protocolos de apagado de emergencia de sistemas de IA, con una ventana de 72 horas, a medir señales de automejora recursiva y a reforzar el cifrado de los sistemas del gobierno. El decreto vale solo para el propio estado y no otorga ningún poder nuevo para apagar modelos de empresas privadas.</p>
+        <p style="margin-top:10px"><b style="color:var(--black)">💡 Lo que importa para ti:</b> la pregunta que California hizo a los organismos públicos cabe en tu empresa: si un agente de IA se sale de control hoy, ¿quién lo apaga y en cuánto tiempo?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="podcast" class="band">
+  <div class="wrap">
+    <h2>PapayaNews en Spotify</h2>
+    <p class="sub">Pixel y Bento presentan los temas de la semana en episodios de unos 10 minutos — uno escéptico, uno entusiasmado, y tú decides quién tiene razón.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn" href="https://open.spotify.com/show/0HSRUOzS1BqeVwc2KEwnZQ" target="_blank" rel="noopener">Escuchar el podcast</a>
+      <a class="btn ghost" href="https://open.spotify.com/episode/6Qo0pnKzezClvFfqcfzNwL" target="_blank" rel="noopener">Episodio más reciente</a>
+    </div>
+
+    <h2 style="margin-top:44px">Comunidad y redes</h2>
+    <p class="sub">La conversación continúa fuera de la bandeja de entrada. La comunidad en WhatsApp está abierta a todos los lectores.</p>
+    <div class="socials">
+      <a href="https://chat.whatsapp.com/JZvYGiKcFuJGQWofQ2LKdB" target="_blank" rel="noopener">Comunidad en WhatsApp</a>
+      <a href="https://www.instagram.com/papayanews2025" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.threads.com/@papayanews2025" target="_blank" rel="noopener">Threads</a>
+      <a href="https://www.linkedin.com/company/papaya-news-ai/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://thepapayanews.substack.com" target="_blank" rel="noopener">Substack</a>
+    </div>
+  </div>
+</section>
+
+<section id="lojinha">
+  <div class="wrap">
+    <h2>Tiendita PapayaNews</h2>
+    <p class="sub">Productos de la casa, sin inventario y sin vueltas: lo digital se entrega al instante; lo físico se hace bajo demanda.</p>
+    <div class="cards loja">
+      <div class="card">
+        <span class="tag">Digital · Entrega inmediata</span>
+        <img class="prod-img" src="/garimpo.jpg" alt="Pixel, con auriculares blancos, y Bento, con corona dorada, examinando un mapa del tesoro con una lupa — portada del Garimpo PapayaNews Pro" loading="lazy">
+        <h3>Garimpo PapayaNews Pro</h3>
+        <p>120 herramientas, repositorios, modelos y cursos de IA verificados uno a uno, en planilla viva + guía en PDF.</p>
+        <div class="price">R$ 29,90 <small>pago único</small></div>
+        <p class="cross">o <a href="https://thepapayanews.substack.com/subscribe" target="_blank" rel="noopener">recíbelo junto con el Premium</a>, con 7 días gratis.</p>
+        <a class="btn" href="https://pay.kiwify.com.br/38RXbbU" target="_blank" rel="noopener">Comprar el Garimpo</a>
+      </div>
+      <div class="card">
+        <span class="tag">Linha Tech · Muy pronto</span>
+        <img class="prod-img" src="/camiseta-loop.jpg" alt="Modelo vistiendo la camiseta humano no loop. en gris liso" loading="lazy">
+        <h3>Camiseta humano no loop.</h3>
+        <p>Tres palabras y un punto naranja: el manifiesto silencioso de quien trabaja con IA. En negro y gris.</p>
+        <div class="price">R$ 99,90</div>
+        <a class="more" href="https://docs.google.com/forms/d/e/1FAIpQLScfLs_bOm2nr-UFZZKAfxxljnsC_U69aSvCoFGuBPIoL3u4rQ/viewform" target="_blank" rel="noopener">Entrar en la lista de espera →</a>
+      </div>
+      <div class="card">
+        <span class="tag">Linha Tech · Muy pronto</span>
+        <img class="prod-img" src="/camiseta-producao.jpg" alt="Modelo vistiendo la camiseta ambiente de produção., con Pixel y Bento en el centro de datos, en negro liso" loading="lazy">
+        <h3>Camiseta ambiente de produção.</h3>
+        <p>Bento apretó el botón que no debía apretar — y ahora Pixel tiene que sostenerlo. La pieza de las mascotas de la colección, en negro y gris.</p>
+        <div class="price">R$ 99,90</div>
+        <a class="more" href="https://docs.google.com/forms/d/e/1FAIpQLScfLs_bOm2nr-UFZZKAfxxljnsC_U69aSvCoFGuBPIoL3u4rQ/viewform" target="_blank" rel="noopener">Entrar en la lista de espera →</a>
+      </div>
+      <div class="card">
+        <span class="tag">Linha Tech · Muy pronto</span>
+        <img class="prod-img" src="/camiseta-clube.jpg" alt="Pareja de modelos vistiendo la camiseta Clube dos que desligam e ligam de novo en negro y gris lisos" loading="lazy">
+        <h3>Camiseta Clube dos que desligam e ligam de novo</h3>
+        <p>El sello vintage del soporte técnico desde siempre. En negro y gris.</p>
+        <div class="price">R$ 99,90</div>
+        <a class="more" href="https://docs.google.com/forms/d/e/1FAIpQLScfLs_bOm2nr-UFZZKAfxxljnsC_U69aSvCoFGuBPIoL3u4rQ/viewform" target="_blank" rel="noopener">Entrar en la lista de espera →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="wrap about">
+    <img class="photo" src="/igor.jpg" alt="Foto de Igor Castroviejo, fundador de PapayaNews" width="150" height="150" loading="lazy">
+    <div>
+      <h2>Acerca de</h2>
+      <p>Hola, soy <b>Igor Castroviejo</b>.</p>
+      <p>Hace más de 15 años vendo tecnología e IA a grandes empresas en Brasil y América Latina. Todos los días veo lo mismo: muchas noticias de IA, poca gente sabiendo qué cambió de verdad y qué hacer con eso aquí.</p>
+      <p>Creé PapayaNews en 2025, en São Paulo, para resolver eso. Cada semana separo lo que es hecho de lo que todavía es promesa, pongo fuente y fecha en todo y digo qué cambia para quien vende, construye y decide con tecnología en Brasil. A mi lado, <b>Pixel</b>, el gato escéptico con auriculares, y <b>Bento</b>, el shih tzu entusiasmado con corona, abren y cierran cada edición — uno duda de todo, el otro cree en todo, y tú decides quién tiene razón.</p>
+      <p>Tengo certificaciones en IA por <b>Harvard (CS50AI)</b>, <b>DeepLearning.AI</b> y <b>Google</b>, y lidero el capítulo São Paulo/Brasil de <b>The Collective AI</b>. Si quieres recibir la próxima edición, <a href="https://thepapayanews.substack.com" target="_blank" rel="noopener" style="color:var(--orange-dark);font-weight:700">solo tienes que suscribirte</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band final-cta">
+  <div class="wrap">
+    <h2>Recíbela el domingo, gratis</h2>
+    <p class="sub" style="margin:0 auto">Lo que realmente cambió en IA, traducido para Brasil, en tu bandeja de entrada.</p>
+    <div class="embedbox">
+      <iframe src="https://thepapayanews.substack.com/embed" title="Suscribirse a PapayaNews" loading="lazy"></iframe>
+    </div>
+    <p class="proof">Gratis, cada semana. <b>Cancela cuando quieras.</b></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><img class="foot-mark" src="/logo-mamao.png" alt="Papaya, símbolo de PapayaNews"><span class="flogo"><span class="wm">Papaya<em>News</em></span></span></div>
+    <div class="foot-channels" style="margin-top:10px;font-size:14px;line-height:1.9">
+      <a href="https://thepapayanews.com/es/" style="color:var(--orange-dark);font-weight:700;text-decoration:none">Sitio</a> ·
+      <a href="https://thepapayanews.substack.com" target="_blank" rel="noopener" style="color:var(--orange-dark);font-weight:700;text-decoration:none">Substack</a> ·
+      <a href="https://www.instagram.com/papayanews2025" target="_blank" rel="noopener" style="color:var(--orange-dark);font-weight:700;text-decoration:none">Instagram</a> ·
+      <a href="https://www.threads.com/@papayanews2025" target="_blank" rel="noopener" style="color:var(--orange-dark);font-weight:700;text-decoration:none">Threads</a> ·
+      <a href="https://www.linkedin.com/company/papaya-news-ai/" target="_blank" rel="noopener" style="color:var(--orange-dark);font-weight:700;text-decoration:none">LinkedIn</a> ·
+      <a href="https://open.spotify.com/show/0HSRUOzS1BqeVwc2KEwnZQ" target="_blank" rel="noopener" style="color:var(--orange-dark);font-weight:700;text-decoration:none">Spotify</a> ·
+      <a href="https://chat.whatsapp.com/JZvYGiKcFuJGQWofQ2LKdB" target="_blank" rel="noopener" style="color:var(--orange-dark);font-weight:700;text-decoration:none">Comunidad en WhatsApp</a>
+    </div>
+    <div style="margin-top:10px"><b>Igor Castroviejo</b> · PapayaNews · The Collective AI · São Paulo</div>
+  </div>
+</footer>
+
+</body>
+</html>

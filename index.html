@@ -6,6 +6,10 @@
 <title>PapayaNews · O que mudou em IA esta semana, para o Brasil</title>
 <meta name="description" content="Newsletter grátis de domingo com o que realmente mudou em IA: big techs, startups, China, pesquisa e ferramentas. Com fonte e data, sem hype.">
 <link rel="canonical" href="https://thepapayanews.com/">
+<link rel="alternate" hreflang="pt-BR" href="https://thepapayanews.com/">
+<link rel="alternate" hreflang="en" href="https://thepapayanews.com/en/">
+<link rel="alternate" hreflang="es" href="https://thepapayanews.com/es/">
+<link rel="alternate" hreflang="x-default" href="https://thepapayanews.com/">
 <link rel="icon" type="image/png" href="logo-mamao.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thepapayanews.com/">
@@ -37,6 +41,11 @@
   nav{display:flex;gap:22px;font-size:15px;font-weight:600}
   nav a{text-decoration:none;color:var(--ink)}
   nav a:hover{color:var(--orange-dark)}
+  .lang{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;white-space:nowrap}
+  .lang a{text-decoration:none;color:var(--gray)}
+  .lang a:hover{color:var(--orange-dark)}
+  .lang a.on{color:var(--orange-dark);text-decoration:underline;text-underline-offset:3px}
+  .lang .lsep{color:var(--line);font-weight:400}
   .btn{display:inline-block;background:var(--orange);color:#fff;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:999px;font-size:15px;border:2px solid var(--orange);transition:.15s}
   .btn:hover{background:var(--orange-dark);border-color:var(--orange-dark)}
   .btn.ghost{background:transparent;color:var(--black);border-color:var(--black)}
@@ -169,6 +178,7 @@
     .logo-mark{height:30px}
     nav{order:3;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:15px;font-size:13.5px;padding:4px 2px 8px;white-space:nowrap;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 93%,transparent);mask-image:linear-gradient(to right,#000 93%,transparent)}
     nav::-webkit-scrollbar{display:none}
+    .lang{font-size:12px;gap:5px}
     .about .photo{width:110px;height:110px}
   }
 </style>
@@ -186,6 +196,7 @@
       <a href="#lojinha">Lojinha</a>
       <a href="#sobre">Sobre</a>
     </nav>
+    <div class="lang" aria-label="Idioma"><a href="/" class="on">PT</a><span class="lsep">|</span><a href="/en/">EN</a><span class="lsep">|</span><a href="/es/">ES</a></div>
     <a class="btn small" href="https://thepapayanews.substack.com/subscribe" target="_blank" rel="noopener">Assinar grátis</a>
   </div>
 </header>
@@ -235,7 +246,7 @@
 <div class="author-strip">
   <div class="wrap author-in">
     <img src="igor.jpg" alt="Foto de Igor Castroviejo, fundador da PapayaNews" width="54" height="54">
-    <p><b>Igor Castroviejo</b> · Há mais de 15 anos vendendo tecnologia e IA para grandes empresas no Brasil e na América Latina. Fundador da PapayaNews e da comunidade The Collective AI. <a href="#sobre">Conhecer o autor →</a></p>
+    <p><b>Igor Castroviejo</b> · Há mais de 15 anos vendendo tecnologia e IA para grandes empresas no Brasil e na América Latina. Fundador da PapayaNews e líder do capítulo São Paulo/Brasil da The Collective AI. <a href="#sobre">Conhecer o autor →</a></p>
   </div>
 </div>
 
@@ -591,7 +602,7 @@
       <p>Oi, eu sou o <b>Igor Castroviejo</b>.</p>
       <p>Há mais de 15 anos eu vendo tecnologia e IA para grandes empresas no Brasil e na América Latina. Todo dia vejo a mesma coisa: muita notícia de IA, pouca gente sabendo o que de fato mudou e o que fazer com isso aqui.</p>
       <p>Criei a PapayaNews em 2025, em São Paulo, para resolver isso. Toda semana eu separo o que é fato do que ainda é promessa, coloco fonte e data em tudo e digo o que muda para quem vende, constrói e decide com tecnologia no Brasil. Ao meu lado, <b>Pixel</b>, o gato cético de headset, e <b>Bento</b>, o shih tzu entusiasmado de coroa, abrem e fecham cada edição — um duvida de tudo, o outro acredita em tudo, e você decide quem tem razão.</p>
-      <p>Tenho certificações em IA por <b>Harvard (CS50AI)</b>, <b>DeepLearning.AI</b> e <b>Google</b>, e fundei a comunidade <b>The Collective AI</b>. Se quiser receber a próxima edição, <a href="https://thepapayanews.substack.com" target="_blank" rel="noopener" style="color:var(--orange-dark);font-weight:700">é só assinar</a>.</p>
+      <p>Tenho certificações em IA por <b>Harvard (CS50AI)</b>, <b>DeepLearning.AI</b> e <b>Google</b>, e lidero o capítulo São Paulo/Brasil da <b>The Collective AI</b>. Se quiser receber a próxima edição, <a href="https://thepapayanews.substack.com" target="_blank" rel="noopener" style="color:var(--orange-dark);font-weight:700">é só assinar</a>.</p>
     </div>
   </div>
 </section>

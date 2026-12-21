@@ -10,6 +10,8 @@ TEAM = "team_brldN0h06T8gjVWhjOauF6ny"
 PROJECT = "prj_VrdNUSfpmcr4jbR2i9Zvlg1x96cx"
 FILES = [
     "index.html",
+    "en/index.html",
+    "es/index.html",
     "auditoria/index.html",
     "indicar/index.html",
     "selecao/index.html",
