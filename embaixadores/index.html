@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Embaixadores PapayaNews · Quem ensina IA, constrói junto · PapayaNews</title>
+<meta name="description" content="O programa de Embaixadores PapayaNews: líderes técnicos que ensinam a comunidade, dão profundidade técnica ao conteúdo e abrem a frente B2B de treinamentos e consultoria. Turma 1 com 5 a 8 pessoas. Inscreva-se.">
+<link rel="canonical" href="https://thepapayanews.com/embaixadores">
+<link rel="icon" type="image/png" href="/embaixadores/assets/logo-mamao.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thepapayanews.com/embaixadores">
+<meta property="og:title" content="Embaixadores PapayaNews">
+<meta property="og:description" content="Líderes técnicos que ensinam a comunidade, dão profundidade técnica à PapayaNews e levam IA para dentro de empresas. Turma 1: 5 a 8 pessoas.">
+<meta property="og:image" content="https://thepapayanews.com/embaixadores/assets/mascotes.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#FF7300; --orange-dark:#E05F00; --black:#111111; --ink:#1c1c1c;
+    --gray:#5c5c5c; --line:#e8e4de; --bg:#fffdf9; --card:#ffffff; --soft:#FFF4E8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;background:rgba(255,253,249,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:10}
+  .bar{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}
+  .logo{font-weight:900;font-size:24px;letter-spacing:-.5px;text-decoration:none;display:inline-flex;align-items:center;gap:9px;color:var(--black)}
+  .logo span{color:var(--orange)}
+  .logo-mark{height:36px;width:auto;display:block}
+  .foot-mark{height:20px;width:auto;vertical-align:-5px;margin-right:7px}
+  .flogo{font-weight:900;color:var(--black)}
+  .flogo em{font-style:normal;color:var(--orange)}
+  nav{display:flex;gap:22px;font-size:15px;font-weight:600}
+  nav a{text-decoration:none;color:var(--ink)}
+  nav a:hover{color:var(--orange-dark)}
+  .btn{display:inline-block;background:var(--orange);color:#fff;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:999px;font-size:15px;border:2px solid var(--orange);transition:.15s}
+  .btn:hover{background:var(--orange-dark);border-color:var(--orange-dark)}
+  .btn.ghost{background:transparent;color:var(--black);border-color:var(--black)}
+  .btn.ghost:hover{background:var(--black);color:#fff}
+  .btn.small{padding:8px 16px;font-size:14px}
+  .hero{padding:56px 0 40px;border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+  .kicker{color:var(--orange-dark);font-weight:800;text-transform:uppercase;letter-spacing:1.5px;font-size:13px;margin-bottom:14px}
+  h1{font-family:"Playfair Display",Georgia,serif;font-size:42px;line-height:1.1;letter-spacing:-.5px;font-weight:900;color:var(--black)}
+  h1 em{font-style:normal;color:var(--orange)}
+  .hero p.lead{margin:18px 0 22px;font-size:19px;color:var(--gray);max-width:34em}
+  .hero .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px}
+  .hero img{width:100%;height:auto;border-radius:20px;border:1px solid var(--line);display:block}
+  .proof{margin-top:14px;font-size:15px;color:var(--ink)}
+  .proof b{color:var(--black)}
+  section{padding:52px 0}
+  section h2{font-family:"Playfair Display",Georgia,serif;font-size:30px;font-weight:800;letter-spacing:-.3px;color:var(--black);margin-bottom:8px}
+  section .sub{color:var(--gray);font-size:17px;margin-bottom:28px;max-width:46em}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px}
+  .card .tag{align-self:flex-start;background:var(--soft);color:var(--orange-dark);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:1px;padding:4px 10px;border-radius:999px}
+  .card .tag.premium{background:var(--black);color:#fff}
+  .card h3{font-size:20px;font-weight:800;color:var(--black)}
+  .card p{color:var(--gray);font-size:15px;flex:1}
+  .card a.more{font-weight:700;color:var(--orange-dark);text-decoration:none}
+  .card a.more:hover{text-decoration:underline}
+  .obj-num{font-size:34px;font-weight:900;color:var(--orange-dark);font-family:"Playfair Display",Georgia,serif}
+  .step-num{font-size:34px;font-weight:900;color:var(--orange-dark)}
+  .steps{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .pilot{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .pilot .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:6px}
+  .honest{max-width:52em;margin-top:22px;background:var(--card);border:1px dashed var(--orange);border-radius:16px;padding:20px 24px}
+  .honest h3{font-size:17px;font-weight:800;color:var(--black);margin-bottom:6px}
+  .honest p{color:var(--gray);font-size:15.5px}
+  .faq{display:flex;flex-direction:column;gap:14px;max-width:52em}
+  .faq .q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+  .faq .q h3{font-size:18px;font-weight:800;color:var(--black);margin-bottom:6px}
+  .faq .q p{color:var(--gray);font-size:15.5px}
+  .final-cta{text-align:center}
+  .embedbox{max-width:520px;margin:22px auto 0}
+  .embedbox iframe{width:100%;height:150px;border:0;border-radius:10px;display:block}
+  .socials{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+  .socials a{font-weight:700;font-size:14px;text-decoration:none;border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:999px}
+  .socials a:hover{color:var(--orange-dark);border-color:var(--orange)}
+  footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--gray);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  @media (max-width:820px){
+    .hero-grid{grid-template-columns:1fr}
+    .cards{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    h1{font-size:32px}
+    nav{gap:12px;font-size:13px;justify-content:center}
+    .bar{flex-wrap:wrap;flex-direction:column;align-items:center;text-align:center}
+  }
+</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="30563fa0-38b1-4c62-8876-2149440c2df4"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="/"><img class="logo-mark" src="/embaixadores/assets/logo-mamao.png" alt="Mamão, símbolo da PapayaNews">Papaya<span>News</span></a>
+    <nav>
+      <a href="/#frentes">Frentes</a>
+      <a href="/#comecar">Comece por aqui</a>
+      <a href="/#podcast">Podcast</a>
+      <a href="/#lojinha">Lojinha</a>
+      <a href="/#sobre">Sobre</a>
+    </nav>
+    <a class="btn small" href="https://thepapayanews.substack.com/subscribe" target="_blank" rel="noopener" data-umami-event="assinar-substack">Assinar grátis</a>
+  </div>
+</header>
+
+<div class="hero" id="topo">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker">Programa de Embaixadores</div>
+      <h1>Quem ensina IA, constrói a Papaya<em>News</em> junto.</h1>
+      <p class="lead">A PapayaNews lê a IA como negócio. Os embaixadores entram com a outra metade: a mão na massa. Uma turma pequena de líderes técnicos para ensinar a comunidade, dar profundidade técnica ao conteúdo e levar a IA para dentro de empresas.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSetb8i1BIS1vtUTOad5wlLL12qPHJkZiFJK2z6q15Ui_Yuo4g/viewform" target="_blank" rel="noopener" data-umami-event="formulario">Quero me inscrever →</a>
+        <a class="btn ghost" href="#como-funciona">Como funciona a seleção</a>
+      </div>
+      <p class="proof">Turma 1 com <b>5 a 8 pessoas</b>, escolhidas por formulário, conversa e uma atividade piloto — turma pequena se escolhe com calma.</p>
+    </div>
+    <div>
+      <img src="/embaixadores/assets/mascotes.jpg" alt="Pixel, o gato laranja de headset de realidade virtual, e Bento, o shih tzu de coroa dourada — os mascotes da PapayaNews" width="440" height="248">
+    </div>
+  </div>
+</div>
+
+<section id="por-que">
+  <div class="wrap">
+    <h2>Por que ser embaixador</h2>
+    <p class="sub">Você já ensina em público: posta, grava, palestra, contribui. O programa coloca isso na frente de uma audiência maior e transforma parte desse trabalho em renda, sem pedir exclusividade nem mudar o que você já faz nos seus canais.</p>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">Palco</span>
+        <h3>Palco garantido</h3>
+        <p>Uma live sua por trimestre, divulgada na newsletter e no LinkedIn da PapayaNews, para um público que mistura quem constrói e quem decide.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Vitrine</span>
+        <h3>Sua página no site</h3>
+        <p>Uma página com seu perfil, sua trilha e um botão para empresas contratarem treinamento com você.</p>
+      </div>
+      <div class="card">
+        <span class="tag premium">Receita</span>
+        <h3>Renda pelo que você entrega</h3>
+        <p>A maior parte da receita fica com você — e pelo menos uma oficina paga sua é agendada e divulgada pela PapayaNews no ano.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Rede</span>
+        <h3>Gente certa</h3>
+        <p>Apresentações a leitores executivos interessados no seu tema e acesso a uma turma pequena de outros embaixadores.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Independência</span>
+        <h3>Seu nome continua seu</h3>
+        <p>Você fala por si, pode discordar da PapayaNews e o material que você cria continua sendo seu.</p>
+      </div>
+      <div class="card">
+        <span class="tag">O combinado</span>
+        <h3>O que pedimos de volta</h3>
+        <p>Uma atividade pública por trimestre, a régua de qualidade da casa (fonte, data, fato separado de promessa) e transparência sobre os seus vínculos.</p>
+      </div>
+    </div>
+    <div class="honest">
+      <h3>O que o programa não é</h3>
+      <p>Não é emprego, não tem salário fixo, horário nem exclusividade. É uma colaboração independente, <b>paga por entrega</b> — com divisão de receita, prazo de repasse e extrato combinados antes, por escrito.</p>
+    </div>
+  </div>
+</section>
+
+<section id="objetivos" style="padding-top:0">
+  <div class="wrap">
+    <h2>Por que este programa existe</h2>
+    <p class="sub">Quatro objetivos, ditos com todas as letras — inclusive o de negócio. Programa de embaixador que esconde a intenção não merece a confiança de ninguém.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="obj-num">1</div>
+        <h3>Profundidade técnica</h3>
+        <p>A PapayaNews é forte em mercado, negócio e Brasil — e honesta sobre o que não é: uma redação de engenharia. Os embaixadores cobrem esse ponto com quem constrói de verdade: código ao vivo, ferramenta por dentro, demonstração sem slide mágico.</p>
+      </div>
+      <div class="card">
+        <div class="obj-num">2</div>
+        <h3>Comunidade</h3>
+        <p>Leitor aprende melhor com gente do que com texto. Os embaixadores respondem dúvidas técnicas, puxam conversas e viram rostos conhecidos da comunidade — no WhatsApp, no YouTube e nos encontros.</p>
+      </div>
+      <div class="card">
+        <div class="obj-num">3</div>
+        <h3>B2B e consultoria</h3>
+        <p>A PapayaNews está abrindo uma frente para empresas PME. Os embaixadores são a cara técnica dessa frente: treinamentos corporativos, consultoria de adoção de IA e encontros patrocinados — com participação na receita do que entregarem ou trouxerem.</p>
+      </div>
+      <div class="card">
+        <div class="obj-num">4</div>
+        <h3>Distribuição</h3>
+        <p>Cada embaixador traz a própria rede e audiência. A PapayaNews passa a circular nas comunidades técnicas onde hoje não chega — e o embaixador ganha um palco maior que o dele.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="o-que-faz" style="padding-top:0">
+  <div class="wrap">
+    <h2>O que o embaixador faz</h2>
+    <p class="sub">Cinco frentes possíveis. Ninguém precisa fazer todas: o desenho é por tema e disponibilidade, combinado na entrada — com um compromisso mínimo de uma atividade pública por trimestre.</p>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">Ao vivo</span>
+        <h3>Lives e treinamentos</h3>
+        <p>Lives no YouTube e sessões no Zoom para a comunidade: tutoriais, oficinas e demonstrações no tema da sua trilha — agentes, IA generativa aplicada, dados, automação, ferramentas, modelos abertos, segurança.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Comunidade</span>
+        <h3>Presença que ajuda</h3>
+        <p>Responder dúvidas técnicas na comunidade, comentar as edições com a visão de quem constrói e propor pautas que só quem está no campo enxerga.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Conteúdo</span>
+        <h3>Assinatura técnica</h3>
+        <p>Participações pontuais nas frentes da PapayaNews — uma análise na Seleção, um contraponto técnico, uma coautoria — sempre assinadas e com independência de opinião.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Encontros</span>
+        <h3>Comunidade ao vivo</h3>
+        <p>Encontros da comunidade, online e presenciais: dos gratuitos aos pagos e patrocinados, em que o embaixador pode ser a atração técnica principal.</p>
+      </div>
+      <div class="card">
+        <span class="tag premium">B2B</span>
+        <h3>Portas para empresas</h3>
+        <p>Originar e entregar treinamentos e consultorias para PMEs: você entra com a autoridade técnica; a PapayaNews divulga e apresenta você para as empresas, com a marca e a audiência da casa.</p>
+      </div>
+      <div class="card">
+        <span class="tag">No seu ritmo</span>
+        <h3>Desenho sob medida</h3>
+        <p>Quem tem agenda para uma live por trimestre entra por essa frente; quem quer construir a frente B2B junto entra por ela. O que não muda é a régua: qualidade, constância e nada de hype.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="o-que-recebe" style="padding-top:0">
+  <div class="wrap">
+    <h2>O que o embaixador recebe</h2>
+    <p class="sub">Benefícios concretos, em ordem de valor — cada um é um compromisso da PapayaNews, não uma possibilidade. Brinde vem por último, porque programa sério não se sustenta com camiseta.</p>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">Palco</span>
+        <h3>Palco garantido</h3>
+        <p>Uma live sua em destaque por trimestre, divulgada na newsletter de domingo e no LinkedIn da PapayaNews.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Vitrine</span>
+        <h3>Página própria, com botão de contratação</h3>
+        <p>Seu perfil por trilha no site, com links para os seus canais e um botão <b>“Contratar treinamento”</b>: o pedido da empresa chega para você e para a PapayaNews.</p>
+      </div>
+      <div class="card">
+        <span class="tag premium">Receita</span>
+        <h3>Primeira entrega paga no ano</h3>
+        <p>Pelo menos uma oficina paga sua é agendada e divulgada pela PapayaNews em cada ciclo. Se não atingir o mínimo de inscritos, você escolhe: cachê mínimo ou remarcação.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Rede</span>
+        <h3>Apresentação a decisores</h3>
+        <p>O Igor apresenta você a leitores executivos e empresas interessados no seu tema — sempre com o consentimento dos dois lados.</p>
+      </div>
+      <div class="card">
+        <span class="tag premium">Receita</span>
+        <h3>A maior parte da receita fica com você</h3>
+        <p>Do que você entregar ou trouxer — treinamento, consultoria, encontro pago —, a maior parte da receita é sua. Divisão, prazo de repasse e extrato: tudo combinado antes, por escrito. Sem letra miúda.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Carreira</span>
+        <h3>Carta de recomendação</h3>
+        <p>Ao fim de cada ciclo cumprido, uma carta de recomendação do Igor — e recomendação no LinkedIn, se você quiser.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Título</span>
+        <h3>Embaixador PapayaNews</h3>
+        <p>O título oficial e o selo da marca para usar no LinkedIn e na sua bio, com diretório público de embaixadores organizado por trilha. Turma pequena e seletiva é o que faz o título valer alguma coisa.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Rede</span>
+        <h3>Uma turma, não uma lista</h3>
+        <p>Grupo fechado só dos embaixadores e um encontro mensal de 30 minutos com o Igor para trocar sobre a turma e o mercado.</p>
+      </div>
+      <div class="card">
+        <span class="tag premium">Premium</span>
+        <h3>Tudo da PapayaNews</h3>
+        <p>Assinatura Premium completa enquanto estiver ativo no programa — edição de domingo, AI Venture, China Dispatch, Seleção e Garimpo Pro.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Kit</span>
+        <h3>Kit do embaixador</h3>
+        <p>Camiseta da casa e materiais da marca. Complemento bem-vindo — nunca o motivo para entrar.</p>
+      </div>
+    </div>
+    <div class="honest">
+      <h3>Transparência, como tudo aqui</h3>
+      <p>Isto <b>não é emprego, salário nem exclusividade</b>: é colaboração independente. E a regra de ouro: o embaixador fala por si, não pela PapayaNews — pode discordar de nós em público, inclusive. É essa independência que torna a presença dele crível, para os dois lados.</p>
+    </div>
+  </div>
+</section>
+
+<section id="como-funciona" style="padding-top:0">
+  <div class="wrap">
+    <h2>Como funciona a seleção</h2>
+    <p class="sub">Quatro passos, sem atalho — o título vem depois da prova, não antes.</p>
+    <div class="steps">
+      <div class="card">
+        <div class="step-num">1</div>
+        <h3>Formulário</h3>
+        <p>Você conta quem é e responde à pergunta que importa: <b>qual tema de IA você domina e gostaria de ensinar para a comunidade — numa live, treinamento ou encontro?</b></p>
+      </div>
+      <div class="card">
+        <div class="step-num">2</div>
+        <h3>Triagem de evidências</h3>
+        <p>Conferimos o seu rastro público: conteúdo, palestras, projetos e constância nos últimos 12 meses. Consistência vale mais que um pico de audiência.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">3</div>
+        <h3>Conversa</h3>
+        <p>Trinta minutos de vídeo com o Igor: expectativas dos dois lados na mesa — o que o programa é, o que não é, e onde você quer atuar.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">4</div>
+        <h3>Atividade piloto e oficialização</h3>
+        <p>Antes do título, uma atividade real: uma live, uma oficina ou um conteúdo assinado. Passou bem para os dois lados? Você entra na turma — com anúncio público, selo e diretório.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pilot" id="inscricao">
+  <div class="wrap">
+    <h2>Inscrições abertas para a turma 1</h2>
+    <p class="sub">São 5 a 8 vagas. O formulário leva poucos minutos — a pergunta sobre o tema que você ensinaria é a parte que mais pesa, então responda com o mesmo cuidado com que você ensinaria.</p>
+    <div class="cta-row">
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSetb8i1BIS1vtUTOad5wlLL12qPHJkZiFJK2z6q15Ui_Yuo4g/viewform" target="_blank" rel="noopener" data-umami-event="formulario">Preencher o formulário de inscrição →</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <p class="sub">O essencial, sem rodeio. Outra dúvida? Pergunte pelo formulário de inscrição.</p>
+    <div class="faq">
+      <div class="q">
+        <h3>Preciso ser famoso ou ter muitos seguidores?</h3>
+        <p>Não. O critério é rastro público de ensino e prática — conteúdo, palestras, projetos, constância. Uma audiência pequena e consistente vale mais que um perfil grande e parado.</p>
+      </div>
+      <div class="q">
+        <h3>É um emprego ou um trabalho pago?</h3>
+        <p>Não é emprego nem salário: é colaboração independente, com mandato de um ano renovável. O que é pago é a entrega: treinamentos, consultorias e encontros pagos têm participação na receita — a maior parte fica com quem entrega — combinada antes, por escrito. E cada embaixador tem pelo menos uma oficina paga agendada pela PapayaNews no ano.</p>
+      </div>
+      <div class="q">
+        <h3>Quanto tempo o programa exige?</h3>
+        <p>O mínimo é uma atividade pública por trimestre — uma live, um treinamento, um encontro ou um conteúdo assinado. Quem quiser fazer mais, especialmente na frente B2B, encontra espaço; ninguém é obrigado a fazer tudo.</p>
+      </div>
+      <div class="q">
+        <h3>Posso criticar uma ferramenta ou discordar da PapayaNews?</h3>
+        <p>Pode — e deve, quando for a sua leitura. O embaixador fala por si, com independência total de opinião. O que pedimos dentro das nossas páginas é a régua da casa: fonte, data e fato separado de promessa.</p>
+      </div>
+      <div class="q">
+        <h3>Posso usar o programa para divulgar meu produto ou curso?</h3>
+        <p>Não. O palco do programa é para ensinar a comunidade, não para captar cliente por fora — a originação de trabalhos pagos acontece pelos canais do programa, que é de onde nasce a participação na receita. Vínculos com empresas e patrocínios são sempre declarados.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta" style="padding-top:0">
+  <div class="wrap">
+    <h2>Ensinar é a melhor forma de liderar</h2>
+    <p class="sub" style="margin:0 auto">Inscreva-se para a turma 1 — ou assine a PapayaNews grátis e conheça a comunidade que você pode vir a ensinar.</p>
+    <div class="embedbox">
+      <iframe src="https://thepapayanews.substack.com/embed" title="Assinar a PapayaNews" loading="lazy"></iframe>
+    </div>
+    <div class="socials">
+      <a href="https://chat.whatsapp.com/JZvYGiKcFuJGQWofQ2LKdB" target="_blank" rel="noopener" data-umami-event="whatsapp-comunidade">Comunidade no WhatsApp</a>
+      <a href="https://www.instagram.com/papayanews2025" target="_blank" rel="noopener" data-umami-event="instagram">Instagram</a>
+      <a href="https://www.threads.com/@papayanews2025" target="_blank" rel="noopener" data-umami-event="threads">Threads</a>
+      <a href="https://www.linkedin.com/company/papaya-news-ai/" target="_blank" rel="noopener" data-umami-event="linkedin-pagina">LinkedIn</a>
+      <a href="https://thepapayanews.substack.com" target="_blank" rel="noopener">Substack</a>
+      <a href="https://open.spotify.com/show/0HSRUOzS1BqeVwc2KEwnZQ" target="_blank" rel="noopener" data-umami-event="spotify-podcast">Podcast no Spotify</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><img class="foot-mark" src="/embaixadores/assets/logo-mamao.png" alt="Mamão, símbolo da PapayaNews"><span class="flogo">Papaya<em>News</em></span> · Igor Castroviejo · PapayaNews · The Collective AI · São Paulo</div>
+    <div><a href="https://thepapayanews.substack.com/subscribe" target="_blank" rel="noopener" style="color:var(--orange-dark);font-weight:700;text-decoration:none" data-umami-event="assinar-substack">Assinar a newsletter</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
