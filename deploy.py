@@ -47,6 +47,9 @@ FILES = [
     "garimpo.jpg",
     "mascotes-cena.jpg",
     "selecao-01/assets/capa-selecao.jpg",
+    "selecao-02/index.html",
+    "selecao-02/assets/logo-mamao.png",
+    "selecao-02/assets/capa-selecao.jpg",
 ]
 
 def call_tool(name, args):
